@@ -209,7 +209,7 @@
 
     .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 15px;
       margin-bottom: 25px;
     }
@@ -232,6 +232,7 @@
     .dash-card.orange { border-left-color: var(--pastel-durazno); }
     .dash-card.purple { border-left-color: var(--pastel-lila); }
     .dash-card.red { border-left-color: var(--pastel-rosa); }
+    .dash-card.cyan { border-left-color: var(--pastel-cyan); }
 
     .dash-card h4 {
       font-size: 0.8rem;
@@ -270,11 +271,11 @@
       background: var(--pastel-azul);
       color: #161524;
       border: none;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 12px;
       font-weight: bold;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       box-shadow: 0 3px 10px rgba(0,0,0,0.08);
       transition: all 0.2s ease;
     }
@@ -287,6 +288,48 @@
     .btn-credit { background: var(--pastel-amarillo); color: #4A3B00; }
     .btn-stats { background: linear-gradient(135deg, var(--pastel-lila) 0%, var(--pastel-cyan) 100%); color: #1F1535; }
     .btn-logout { background: var(--pastel-durazno); color: #5C0E18; }
+    .btn-whatsapp { background: #25D366; color: #FFFFFF; }
+    .btn-combo { background: linear-gradient(135deg, var(--pastel-malva) 0%, var(--pastel-amarillo) 100%); color: #3A1D2B; }
+
+    /* Barra de Productos Frecuentes / Hotkeys */
+    .quick-bar {
+      background: var(--bg-tarjeta);
+      padding: 12px 15px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-tarjeta);
+      margin-bottom: 15px;
+      border: 1px solid var(--borde-suave);
+    }
+    .quick-bar-title {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: var(--pastel-lila);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quick-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hotkey-btn {
+      background: var(--bg-secundario);
+      color: var(--texto-principal);
+      border: 1px solid var(--borde-suave);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hotkey-btn:hover {
+      background: var(--pastel-azul);
+      color: #161524;
+      transform: translateY(-2px);
+    }
 
     .search-box {
       width: 100%;
@@ -366,6 +409,10 @@
       background: linear-gradient(180deg, var(--bg-tarjeta) 85%, rgba(250, 240, 202, 0.3) 100%);
     }
 
+    .product-card.combo-card {
+      border-color: var(--pastel-lila);
+    }
+
     .product-card:hover {
       border-color: var(--pastel-lila);
       transform: translateY(-5px);
@@ -392,6 +439,12 @@
       color: var(--pastel-verde);
       font-weight: bold;
       font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .product-cost-tag {
+      font-size: 0.75rem;
+      color: var(--texto-secundario);
       margin-bottom: 6px;
     }
 
@@ -551,6 +604,28 @@
     .calculator-section h2 { color: var(--pastel-amarillo); margin-bottom: 12px; font-size: 1.25rem; }
     .calc-box { display: flex; flex-direction: column; gap: 10px; }
 
+    .service-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .svc-tab-btn {
+      background: var(--bg-secundario);
+      color: var(--texto-principal);
+      border: 1px solid var(--borde-suave);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .svc-tab-btn.active {
+      background: var(--pastel-lila);
+      color: #161524;
+      border-color: transparent;
+    }
+
     .cart-section {
       background: var(--bg-tarjeta);
       padding: 22px;
@@ -606,6 +681,7 @@
       background: var(--bg-secundario);
       padding: 10px;
       border-radius: 12px;
+      flex-wrap: wrap;
     }
 
     .change-box {
@@ -731,6 +807,18 @@
       border-top: 1px dashed var(--borde-suave);
     }
 
+    .combo-item-checkboxes {
+      max-height: 170px;
+      overflow-y: auto;
+      background: var(--bg-secundario);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--borde-suave);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     footer {
       text-align: center;
       padding: 20px;
@@ -774,10 +862,10 @@
   <!-- Modal Salida / Gasto de Caja -->
   <div id="expense-modal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
-      <h2>💸 Registrar Gasto de Caja</h2>
+      <h2>💸 Registrar Gasto / Compra Proveedor</h2>
       <div class="form-group">
-        <label>Concepto / Motivo:</label>
-        <input type="text" id="expense-reason" placeholder="Ej: Pago de botellón de agua, cambio, papelería rápida">
+        <label>Concepto / Proveedor:</label>
+        <input type="text" id="expense-reason" placeholder="Ej: Compra de libretas proveedor, botellón agua">
       </div>
       <div class="form-group">
         <label>Monto Retirado ($):</label>
@@ -792,7 +880,7 @@
 
   <!-- Modal Libreta Digital (Fiados / Créditos) -->
   <div id="credit-modal" class="modal-overlay" style="display: none;">
-    <div class="modal-card" style="max-width: 650px;">
+    <div class="modal-card" style="max-width: 720px;">
       <div class="inventory-header">
         <h2>📖 Libreta Digital - Cuentas por Cobrar</h2>
         <button class="delete-btn" style="padding: 4px 10px;" onclick="closeModal('credit-modal')">✕ Cerrar</button>
@@ -802,7 +890,7 @@
         <h4 style="font-size:0.9rem; margin-bottom:8px; color:var(--pastel-lila);">➕ Registrar Nueva Cuenta de Crédito</h4>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
           <input type="text" id="cred-name" placeholder="Nombre del Cliente" style="padding:8px; border-radius:8px; border:1px solid var(--borde-suave);">
-          <input type="text" id="cred-phone" placeholder="Teléfono" style="padding:8px; border-radius:8px; border:1px solid var(--borde-suave);">
+          <input type="text" id="cred-phone" placeholder="Teléfono (ej. 9611234567)" style="padding:8px; border-radius:8px; border:1px solid var(--borde-suave);">
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top:8px;">
           <input type="text" id="cred-desc" placeholder="Detalle (Ej: 2 cuadernos, impresiones)" style="padding:8px; border-radius:8px; border:1px solid var(--borde-suave);">
@@ -811,14 +899,14 @@
         <button class="btn-action btn-create" style="width:100%; margin-top:8px; padding:8px;" onclick="addManualCredit()">Guardar en Libreta</button>
       </div>
 
-      <div style="max-height: 300px; overflow-y: auto;">
+      <div style="max-height: 320px; overflow-y: auto;">
         <table class="credit-table">
           <thead>
             <tr>
               <th>Cliente</th>
               <th>Detalle</th>
-              <th>Deuda Pendiente</th>
-              <th>Acción</th>
+              <th>Deuda</th>
+              <th>Acciones</th>
             </tr>
           </thead>
           <tbody id="credits-list-body">
@@ -826,6 +914,29 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Crear Paquete / Combo Escolar -->
+  <div id="combo-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="inventory-header">
+        <h2>🎁 Crear Paquete / Combo Escolar</h2>
+        <button class="delete-btn" style="padding: 4px 10px;" onclick="closeModal('combo-modal')">✕ Cerrar</button>
+      </div>
+      <div class="form-group">
+        <label>Nombre del Combo:</label>
+        <input type="text" id="combo-name" placeholder="Ej: Kit Básico Secundaria">
+      </div>
+      <div class="form-group">
+        <label>Precio del Combo ($):</label>
+        <input type="number" id="combo-price" placeholder="0.00" step="0.50">
+      </div>
+      <div class="form-group">
+        <label>Selecciona productos incluidos (descontará 1 unidad de cada uno al vender):</label>
+        <div class="combo-item-checkboxes" id="combo-products-checklist"></div>
+      </div>
+      <button class="btn-action btn-combo" style="width: 100%; margin-top: 10px;" onclick="saveComboProduct()">Guardar Combo en Catálogo</button>
     </div>
   </div>
 
@@ -838,15 +949,16 @@
         <input type="text" id="job-client-name" placeholder="Ej: María López">
       </div>
       <div class="form-group">
-        <label>Teléfono de Contacto:</label>
+        <label>Teléfono WhatsApp del Cliente:</label>
         <input type="text" id="job-client-phone" placeholder="Ej: 961 123 4567">
       </div>
       <div class="form-group">
         <label>Anticipo Dejado en Caja ($):</label>
         <input type="number" id="job-advance" placeholder="0.00" step="0.50" min="0">
       </div>
-      <div style="display: flex; gap: 10px; margin-top: 15px;">
-        <button class="btn-action btn-create" style="flex:1;" onclick="processPendingJob()">Imprimir Ticket de Encargo</button>
+      <div style="display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap;">
+        <button class="btn-action btn-create" style="flex:1;" onclick="processPendingJob(false)">Imprimir Ticket</button>
+        <button class="btn-action btn-whatsapp" style="flex:1;" onclick="processPendingJob(true)">📲 WhatsApp + Ticket</button>
         <button class="btn-action" style="background:#888; color:#fff;" onclick="closeModal('pending-job-modal')">Cancelar</button>
       </div>
     </div>
@@ -860,18 +972,22 @@
         <button class="delete-btn" style="padding: 4px 10px;" onclick="closeModal('stats-admin-modal')">✕ Cerrar</button>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 20px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 20px;">
         <div style="background:var(--bg-secundario); padding:12px; border-radius:12px; border:1px solid var(--borde-suave); text-align:center;">
           <small style="color:var(--texto-secundario);">Total Ventas Históricas</small>
-          <div id="stat-total-historical" style="font-size:1.3rem; font-weight:bold; color:var(--pastel-verde);">$0.00</div>
+          <div id="stat-total-historical" style="font-size:1.25rem; font-weight:bold; color:var(--pastel-verde);">$0.00</div>
+        </div>
+        <div style="background:var(--bg-secundario); padding:12px; border-radius:12px; border:1px solid var(--borde-suave); text-align:center;">
+          <small style="color:var(--texto-secundario);">Ganancia Neta Estimada</small>
+          <div id="stat-profit-historical" style="font-size:1.25rem; font-weight:bold; color:var(--pastel-cyan);">$0.00</div>
         </div>
         <div style="background:var(--bg-secundario); padding:12px; border-radius:12px; border:1px solid var(--borde-suave); text-align:center;">
           <small style="color:var(--texto-secundario);">Gastos Totales Retirados</small>
-          <div id="stat-expenses-historical" style="font-size:1.3rem; font-weight:bold; color:var(--pastel-rosa);">$0.00</div>
+          <div id="stat-expenses-historical" style="font-size:1.25rem; font-weight:bold; color:var(--pastel-rosa);">$0.00</div>
         </div>
         <div style="background:var(--bg-secundario); padding:12px; border-radius:12px; border:1px solid var(--borde-suave); text-align:center;">
-          <small style="color:var(--texto-secundario);">Cortes de Caja Registrados</small>
-          <div id="stat-closures-count" style="font-size:1.3rem; font-weight:bold; color:var(--pastel-lila);">0 cierres</div>
+          <small style="color:var(--texto-secundario);">Cortes de Caja</small>
+          <div id="stat-closures-count" style="font-size:1.25rem; font-weight:bold; color:var(--pastel-lila);">0 cierres</div>
         </div>
       </div>
 
@@ -930,6 +1046,10 @@
         <h4>Valor Inventario</h4>
         <div class="number" id="dash-inventory-val">$0.00</div>
       </div>
+      <div class="dash-card cyan" id="card-profit-val-box">
+        <h4>Ganancia Potencial</h4>
+        <div class="number" id="dash-profit-val">$0.00</div>
+      </div>
       <div class="dash-card green">
         <h4>Efectivo Neto en Caja</h4>
         <div class="number" id="dash-income-total">$0.00</div>
@@ -940,6 +1060,7 @@
       <h2 style="color: var(--pastel-lila); font-size: 1.05rem; margin: 0;" id="panel-title-text">Panel de Operaciones</h2>
       <div class="admin-actions">
         <button class="btn-action btn-stats" id="btn-admin-stats" onclick="openAdminStatsModal()" style="display: none;">📈 Reportes & Gráficas</button>
+        <button class="btn-action btn-combo" id="btn-admin-combo" onclick="openComboModal()" style="display: none;">🎁 Crear Combo</button>
         <button class="btn-action btn-expense" onclick="openModal('expense-modal')">💸 Registrar Gasto</button>
         <button class="btn-action btn-credit" onclick="openModal('credit-modal')">📖 Libreta Fiados</button>
         <button class="btn-action btn-excel" id="btn-export-excel" onclick="exportInventoryExcel()" style="display: none;">📊 Exportar Stock</button>
@@ -949,10 +1070,28 @@
       </div>
     </div>
 
-    <div class="search-box">
-      <input type="text" id="search-input" placeholder="🔍 Buscar producto o servicio (ej: tijeras, cuaderno, agua)..." oninput="renderProducts()">
+    <!-- Barra Rápida / Hotkeys -->
+    <div class="quick-bar" id="quick-bar-section">
+      <div class="quick-bar-title">
+        <span>⚡ Venta Rápida (1 Clic)</span>
+        <span style="font-size:0.75rem; opacity:0.8;">🔍 Escáner de código de barras activo en buscador</span>
+      </div>
+      <div class="quick-buttons">
+        <button class="hotkey-btn" onclick="quickAddService('Copia / Impresión B/N', 2, 1)">📄 Copia B/N ($2)</button>
+        <button class="hotkey-btn" onclick="quickAddService('Impresión Color', 5, 1)">🖨️ Color ($5)</button>
+        <button class="hotkey-btn" onclick="quickAddProductByName('Lápiz')">✏️ Lápiz</button>
+        <button class="hotkey-btn" onclick="quickAddProductByName('Lapicero')">🖊️ Lapicero</button>
+        <button class="hotkey-btn" onclick="quickAddProductByName('Cuaderno')">📓 Cuaderno</button>
+        <button class="hotkey-btn" onclick="quickAddProductByName('CURP')">🆔 CURP ($10)</button>
+      </div>
     </div>
 
+    <!-- Buscador / Escáner -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="🔍 Buscar producto, código de barras o servicio (ej: tijeras, cuaderno, CURP)..." oninput="renderProducts()" onkeydown="handleBarcodeEnter(event)">
+    </div>
+
+    <!-- Cajón Formulario: Surtir / Nuevo Producto -->
     <div class="modal-form" id="new-product-form">
       <div class="inventory-header">
         <h3>Surtir Nuevo Producto o Servicio</h3>
@@ -963,7 +1102,15 @@
         <input type="text" id="prod-name" placeholder="Ej: Tijeras, Sacapuntas, Cuaderno">
       </div>
       <div class="form-group">
-        <label>Precio Unitario ($):</label>
+        <label>Código de Barras (Opcional):</label>
+        <input type="text" id="prod-barcode" placeholder="Escanea o escribe código">
+      </div>
+      <div class="form-group">
+        <label>Costo Proveedor ($):</label>
+        <input type="number" id="prod-cost" placeholder="0.00" step="0.50" min="0">
+      </div>
+      <div class="form-group">
+        <label>Precio de Venta ($):</label>
         <input type="number" id="prod-price" placeholder="0.00" step="0.50">
       </div>
       <div class="form-group">
@@ -976,12 +1123,14 @@
           <option value="papeleria">Papelería</option>
           <option value="servicios">Servicios / Copias</option>
           <option value="computo">Cómputo / Accesorios</option>
+          <option value="combos">Paquetes / Combos</option>
         </select>
       </div>
       <div class="form-group">
         <label>Selecciona un Icono / Emoji:</label>
         <select id="prod-icon">
           <option value="📓">📓 Cuaderno / Libreta</option>
+          <option value="🎁">🎁 Paquete / Combo</option>
           <option value="✂️">✂️ Tijeras</option>
           <option value="✏️">✏️ Lápiz</option>
           <option value="🖊️">🖊️ Pluma / Lapicero</option>
@@ -989,7 +1138,6 @@
           <option value="🧹">🧹 Borrador / Goma</option>
           <option value="📁">📁 Carpeta / Archivero</option>
           <option value="🎞️">🎞️ Diurex / Cinta Adhesiva</option>
-          <option value="✏️">✏️ Sacapuntas</option>
           <option value="📄">📄 Hojas / Papel / Copia</option>
           <option value="📎">📎 Broche Baco / Clips</option>
           <option value="🗂️">🗂️ Broches de Pinza / Binder Clip</option>
@@ -998,7 +1146,6 @@
           <option value="🆔">🆔 CURP / Identificación</option>
           <option value="🔪">🔪 Cutter / Exacto</option>
           <option value="🖍️">🖍️ Corrector / Cinta</option>
-          <option value="🖊️">🖊️ Plumón / Marcador</option>
           <option value="🖨️">🖨️ Impresión</option>
           <option value="💡">💡 Recibo de Luz</option>
           <option value="💧">💧 Recibo de Agua</option>
@@ -1013,6 +1160,7 @@
       </div>
     </div>
 
+    <!-- Cajón Formulario: Gestión de Usuarios -->
     <div class="modal-form" id="new-user-form">
       <div class="inventory-header">
         <h3>Gestión Empresarial de Usuarios</h3>
@@ -1042,44 +1190,101 @@
       </div>
     </div>
 
+    <!-- Categorías -->
     <div class="category-menu">
       <button class="cat-btn active" onclick="filterCategory('todos', event)">Todos</button>
       <button class="cat-btn" onclick="filterCategory('papeleria', event)">Papelería</button>
       <button class="cat-btn" onclick="filterCategory('servicios', event)">Servicios / Copias</button>
       <button class="cat-btn" onclick="filterCategory('computo', event)">Cómputo / Accesorios</button>
+      <button class="cat-btn" onclick="filterCategory('combos', event)">🎁 Combos</button>
     </div>
 
+    <!-- Catálogo de Productos -->
     <div class="products-grid" id="products-container"></div>
 
+    <!-- Cotizador Especializado (Solo Vendedores) -->
     <section class="calculator-section" id="seller-calculator-section">
-      <h2>🖨️ Cotizador de Impresiones / Copias</h2>
-      <div class="calc-box">
+      <h2>🖨️ Cotizador de Copias, Acabados y Diseño</h2>
+      <div class="service-tabs">
+        <button class="svc-tab-btn active" id="tab-copies-btn" onclick="switchServiceTab('copies')">📄 Copias / Impresiones</button>
+        <button class="svc-tab-btn" id="tab-binding-btn" onclick="switchServiceTab('binding')">📚 Engargolado / Enmicado</button>
+        <button class="svc-tab-btn" id="tab-design-btn" onclick="switchServiceTab('design')">🎨 Diseño / Trámites</button>
+      </div>
+
+      <!-- Pestaña 1: Copias e Impresiones con Mayoreo Automático -->
+      <div class="calc-box" id="svc-panel-copies">
         <div class="form-group">
           <label for="page-type">Tipo de trabajo:</label>
           <select id="page-type">
             <option value="2">Copia / Impresión B/N ($2.00)</option>
             <option value="5">Impresión Color ($5.00)</option>
             <option value="10">Fotográfico A4 ($10.00)</option>
-            <option value="15">Engargolado ($15.00)</option>
-            <option value="20">Enmicado ($20.00)</option>
           </select>
         </div>
-
         <div class="form-group">
-          <label for="page-count">Cantidad:</label>
-          <input type="number" id="page-count" value="1" min="1">
+          <label for="page-count">Cantidad (50+ pzs: -5% | 100+ pzs: -10%):</label>
+          <input type="number" id="page-count" value="1" min="1" oninput="updateVolumeHint()">
         </div>
-
+        <div id="volume-discount-hint" style="font-size:0.82rem; color:var(--pastel-verde); font-weight:bold;"></div>
         <button class="add-btn" onclick="addPrintToCart()">+ Agregar Trabajo al Carrito</button>
+      </div>
+
+      <!-- Pestaña 2: Calculadora de Engargolado / Enmicado -->
+      <div class="calc-box" id="svc-panel-binding" style="display:none;">
+        <div class="form-group">
+          <label>Acabado:</label>
+          <select id="bind-type">
+            <option value="engargolado">Engargolado con Pasta ($18 base + $0.15/hoja)</option>
+            <option value="enmicado">Enmicado Térmico ($15 carta / $22 oficio)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tamaño / Hojas:</label>
+          <select id="bind-size">
+            <option value="carta">Tamaño Carta</option>
+            <option value="oficio">Tamaño Oficio</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Cantidad de hojas o piezas:</label>
+          <input type="number" id="bind-qty" value="1" min="1">
+        </div>
+        <button class="add-btn" onclick="addBindingToCart()">+ Calcular y Agregar Acabado</button>
+      </div>
+
+      <!-- Pestaña 3: Diseño / Edición / Trámites -->
+      <div class="calc-box" id="svc-panel-design" style="display:none;">
+        <div class="form-group">
+          <label>Tipo de servicio:</label>
+          <select id="design-type">
+            <option value="CV / Solicitud / Trámite">CV / Solicitud / Trámite en Línea</option>
+            <option value="Diseño / Edición de Imagen">Diseño / Edición de Imagen o Invitación</option>
+            <option value="Captura / Transcripción">Captura de Texto / Tarea</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tarifa acordada ($):</label>
+          <input type="number" id="design-price" placeholder="Ej: 30.00" step="1" min="1">
+        </div>
+        <button class="add-btn" onclick="addDesignToCart()">+ Agregar Servicio al Carrito</button>
       </div>
     </section>
 
+    <!-- Carrito / Venta (Solo Vendedores) -->
     <section class="cart-section" id="seller-cart-section">
       <h2>🛒 Pedido Actual</h2>
       <ul class="cart-items" id="cart-items-list">
         <li style="color: var(--texto-secundario);">No has agregado productos aún.</li>
       </ul>
 
+      <!-- Cliente Frecuente / Monedero de Puntos -->
+      <div class="discount-box">
+        <span style="font-size:0.85rem; font-weight:bold; color:var(--texto-secundario);">⭐ Cliente (Puntos):</span>
+        <input type="text" id="loyalty-phone" placeholder="Tel del cliente (opcional)" style="flex:1; padding:6px 10px; border-radius:8px; border:1px solid var(--borde-suave); background:var(--bg-tarjeta); color:var(--texto-principal);" oninput="checkLoyaltyPoints()">
+        <span id="loyalty-points-badge" style="font-size:0.8rem; font-weight:bold; color:var(--pastel-amarillo);"></span>
+      </div>
+
+      <!-- Descuento -->
       <div class="discount-box">
         <span style="font-size:0.85rem; font-weight:bold; color:var(--texto-secundario);">🏷️ Descuento:</span>
         <select id="discount-type" style="padding:6px; border-radius:8px; border:1px solid var(--borde-suave);" onchange="updateCartUI()">
@@ -1092,12 +1297,14 @@
         <input type="number" id="discount-fixed-val" placeholder="$0.00" value="0" min="0" style="width:80px; padding:6px; border-radius:8px; border:1px solid var(--borde-suave); display:none;" oninput="updateCartUI()">
       </div>
 
+      <!-- Totales -->
       <div class="cart-total-box">
         <div class="cart-total-row"><span>Subtotal:</span><span>$<span id="cart-subtotal">0.00</span></span></div>
         <div class="cart-total-row" id="row-discount" style="display:none; color:var(--pastel-rosa);"><span>Descuento:</span><span>-$<span id="cart-discount">0.00</span></span></div>
         <div class="cart-total-row final"><span>Total:</span><span>$<span id="cart-total-price">0.00</span></span></div>
       </div>
 
+      <!-- Calculadora de Cambio -->
       <div class="change-box">
         <label>Efectivo Recibido ($):</label>
         <input type="number" id="cash-received" placeholder="Ej: 100, 200, 500" oninput="calculateChange()">
@@ -1106,7 +1313,8 @@
 
       <div class="action-buttons-group">
         <button class="sell-btn" onclick="checkoutDirectSale()">🛍️ Registrar Venta Directa en Mostrador</button>
-        <button class="btn-ticket" onclick="printTicket()">🧾 Imprimir / Generar Ticket de Venta</button>
+        <button class="btn-ticket" onclick="printTicket(false)">🧾 Imprimir / Generar Ticket de Venta</button>
+        <button class="btn-whatsapp" style="padding:12px; border-radius:14px; border:none; font-weight:bold; cursor:pointer; font-size:1rem;" onclick="printTicket(true)">📲 Enviar Ticket por WhatsApp y Registrar</button>
         <button class="btn-job" onclick="openModal('pending-job-modal')">📌 Registrar Encargo / Trabajo Pendiente</button>
         <button class="btn-action btn-credit" style="padding:12px; font-size:1rem;" onclick="checkoutCreditSale()">📖 Cargar a Libreta (Vender a Crédito)</button>
         <button class="sell-btn" style="background: linear-gradient(135deg, var(--pastel-durazno) 0%, var(--pastel-rosa) 100%); color: #5C0E18; margin-top: 10px; box-shadow: 0 4px 12px rgba(255,139,167,0.4);" onclick="openClosureModal()">🔒 Cerrar Caja del Día</button>
@@ -1147,21 +1355,21 @@
     emailjs.init("0eBsCXChatbc349IZ");
 
     let defaultProducts = [
-      { id: 101, name: "Carpeta de Argollas", price: 50.00, stock: 16, category: "papeleria", icon: "📁" },
-      { id: 102, name: "Cuaderno Profesional", price: 35.00, stock: 25, category: "papeleria", icon: "📓" },
-      { id: 103, name: "Lápiz HB #2", price: 5.00, stock: 4, category: "papeleria", icon: "✏️" },
-      { id: 104, name: "Lapicero Tinta Azul", price: 8.00, stock: 40, category: "papeleria", icon: "🖊️" },
-      { id: 105, name: "Tijeras Escolares", price: 20.00, stock: 3, category: "papeleria", icon: "✂️" },
-      { id: 106, name: "Sacapuntas", price: 6.00, stock: 30, category: "papeleria", icon: "✏️" },
-      { id: 107, name: "Borrador / Goma", price: 5.00, stock: 35, category: "papeleria", icon: "🧹" },
-      { id: 201, name: "Recibo de Agua / Luz", price: 25.00, stock: 999, category: "servicios", icon: "💡" },
-      { id: 202, name: "Talón de Pago ISSTECH", price: 15.00, stock: 999, category: "servicios", icon: "🧾" },
-      { id: 203, name: "Talón de Pago IMSS", price: 15.00, stock: 999, category: "servicios", icon: "🧾" },
-      { id: 204, name: "Talón de Pago ISSSTE", price: 15.00, stock: 999, category: "servicios", icon: "🧾" },
-      { id: 205, name: "Imprimir / Descargar CURP", price: 10.00, stock: 999, category: "servicios", icon: "🆔" },
-      { id: 206, name: "Descargar Música (mp3)", price: 3.00, stock: 999, category: "servicios", icon: "🎵" },
-      { id: 207, name: "Escaneo Documento PDF", price: 5.00, stock: 999, category: "servicios", icon: "📄" },
-      { id: 301, name: "Memoria USB 32GB", price: 120.00, stock: 2, category: "computo", icon: "💾" }
+      { id: 101, name: "Carpeta de Argollas", barcode: "750101", cost: 30.00, price: 50.00, stock: 16, category: "papeleria", icon: "📁" },
+      { id: 102, name: "Cuaderno Profesional", barcode: "750102", cost: 20.00, price: 35.00, stock: 25, category: "papeleria", icon: "📓" },
+      { id: 103, name: "Lápiz HB #2", barcode: "750103", cost: 2.00, price: 5.00, stock: 4, category: "papeleria", icon: "✏️" },
+      { id: 104, name: "Lapicero Tinta Azul", barcode: "750104", cost: 4.00, price: 8.00, stock: 40, category: "papeleria", icon: "🖊️" },
+      { id: 105, name: "Tijeras Escolares", barcode: "750105", cost: 11.00, price: 20.00, stock: 3, category: "papeleria", icon: "✂️" },
+      { id: 106, name: "Sacapuntas", barcode: "750106", cost: 2.50, price: 6.00, stock: 30, category: "papeleria", icon: "✏️" },
+      { id: 107, name: "Borrador / Goma", barcode: "750107", cost: 2.00, price: 5.00, stock: 35, category: "papeleria", icon: "🧹" },
+      { id: 201, name: "Recibo de Agua / Luz", barcode: "", cost: 0, price: 25.00, stock: 999, category: "servicios", icon: "💡" },
+      { id: 202, name: "Talón de Pago ISSTECH", barcode: "", cost: 0, price: 15.00, stock: 999, category: "servicios", icon: "🧾" },
+      { id: 203, name: "Talón de Pago IMSS", barcode: "", cost: 0, price: 15.00, stock: 999, category: "servicios", icon: "🧾" },
+      { id: 204, name: "Talón de Pago ISSSTE", barcode: "", cost: 0, price: 15.00, stock: 999, category: "servicios", icon: "🧾" },
+      { id: 205, name: "Imprimir / Descargar CURP", barcode: "", cost: 0, price: 10.00, stock: 999, category: "servicios", icon: "🆔" },
+      { id: 206, name: "Descargar Música (mp3)", barcode: "", cost: 0, price: 3.00, stock: 999, category: "servicios", icon: "🎵" },
+      { id: 207, name: "Escaneo Documento PDF", barcode: "", cost: 0, price: 5.00, stock: 999, category: "servicios", icon: "📄" },
+      { id: 301, name: "Memoria USB 32GB", barcode: "750301", cost: 75.00, price: 120.00, stock: 2, category: "computo", icon: "💾" }
     ];
 
     let products = JSON.parse(localStorage.getItem('maki_products_backup') || 'null') || defaultProducts;
@@ -1172,6 +1380,7 @@
     let cashSessions = JSON.parse(localStorage.getItem('maki_sessions_backup') || '{}');
     let credits = JSON.parse(localStorage.getItem('maki_credits_backup') || '[]');
     let historicalClosures = JSON.parse(localStorage.getItem('maki_closures_backup') || '[]');
+    let loyaltyClients = JSON.parse(localStorage.getItem('maki_loyalty_backup') || '{}');
 
     let cart = [];
     let currentCategory = 'todos';
@@ -1186,6 +1395,7 @@
         localStorage.setItem('maki_sessions_backup', JSON.stringify(cashSessions));
         localStorage.setItem('maki_credits_backup', JSON.stringify(credits));
         localStorage.setItem('maki_closures_backup', JSON.stringify(historicalClosures));
+        localStorage.setItem('maki_loyalty_backup', JSON.stringify(loyaltyClients));
       } catch (e) {}
     }
 
@@ -1251,6 +1461,7 @@
       if (firebaseReady && db) {
         db.ref('maki_app/products').set(products).catch(() => {});
         db.ref('maki_app/users').set(users).catch(() => {});
+        db.ref('maki_app/loyalty').set(loyaltyClients).catch(() => {});
       }
     }
 
@@ -1266,7 +1477,7 @@
       saveLocalBackup();
       if (firebaseReady && db) {
         const uKey = username.toLowerCase();
-        const userCash = cashSessions[uKey] || { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+        const userCash = cashSessions[uKey] || { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
         db.ref(`maki_app/cash_sessions/${uKey}`).set(userCash).catch(() => {});
       }
     }
@@ -1289,6 +1500,9 @@
               }
             }
             users = { ...users, ...parsedUsers };
+          }
+          if (data.loyalty && typeof data.loyalty === 'object') {
+            loyaltyClients = { ...loyaltyClients, ...data.loyalty };
           }
           
           const remoteSessions = data.cash_sessions || {};
@@ -1375,6 +1589,7 @@
     function applyUserPermissions() {
       const currentUser = getActiveUser();
       const btnAdminStats = document.getElementById('btn-admin-stats');
+      const btnAdminCombo = document.getElementById('btn-admin-combo');
       const btnExportExcel = document.getElementById('btn-export-excel');
       const btnAdminCreate = document.getElementById('btn-admin-create');
       const btnAdminUsers = document.getElementById('btn-admin-users');
@@ -1382,18 +1597,22 @@
       
       const sellerCalc = document.getElementById('seller-calculator-section');
       const sellerCart = document.getElementById('seller-cart-section');
+      const quickBar = document.getElementById('quick-bar-section');
 
       const box1 = document.getElementById('card-prod-count-box');
       const boxLow = document.getElementById('card-low-stock-box');
       const box2 = document.getElementById('card-total-units-box');
       const box3 = document.getElementById('card-inventory-val-box');
+      const boxProfit = document.getElementById('card-profit-val-box');
 
       if (isAdmin) {
         box1.style.display = 'block';
         boxLow.style.display = 'block';
         box2.style.display = 'block';
         box3.style.display = 'block';
+        boxProfit.style.display = 'block';
         btnAdminStats.style.display = 'inline-block';
+        btnAdminCombo.style.display = 'inline-block';
         btnExportExcel.style.display = 'inline-block';
         btnAdminCreate.style.display = 'inline-block';
         btnAdminUsers.style.display = 'inline-block';
@@ -1401,12 +1620,15 @@
 
         sellerCalc.style.display = 'none';
         sellerCart.style.display = 'none';
+        quickBar.style.display = 'none';
       } else {
         box1.style.display = 'none';
         boxLow.style.display = 'none';
         box2.style.display = 'none';
         box3.style.display = 'none';
+        boxProfit.style.display = 'none';
         btnAdminStats.style.display = 'none';
+        btnAdminCombo.style.display = 'none';
         btnExportExcel.style.display = 'none';
         btnAdminCreate.style.display = 'none';
         btnAdminUsers.style.display = 'none';
@@ -1414,6 +1636,7 @@
 
         sellerCalc.style.display = 'block';
         sellerCart.style.display = 'block';
+        quickBar.style.display = 'block';
       }
       renderProducts();
       renderCreditsList();
@@ -1430,7 +1653,7 @@
 
       const now = new Date();
       if (!cashSessions[currentUser]) {
-        cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+        cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
       }
 
       cashSessions[currentUser].initialCash = initialCash;
@@ -1520,18 +1743,23 @@
 
       document.getElementById('dash-prod-count').textContent = products.length;
       
-      const lowStockItems = products.filter(p => p.category !== 'servicios' && p.stock <= 5);
+      const lowStockItems = products.filter(p => p.category !== 'servicios' && p.category !== 'combos' && p.stock <= 5);
       document.getElementById('dash-low-stock').textContent = `${lowStockItems.length} items`;
 
       const totalUnits = products
-        .filter(item => item.category !== 'servicios')
+        .filter(item => item.category !== 'servicios' && item.category !== 'combos')
         .reduce((sum, item) => sum + Number(item.stock), 0);
       document.getElementById('dash-total-units').textContent = `${totalUnits} pzs`;
 
-      const totalValue = products
-        .filter(item => item.category !== 'servicios')
-        .reduce((sum, item) => sum + (Number(item.price) * Number(item.stock)), 0);
+      const physicalItems = products.filter(item => item.category !== 'servicios' && item.category !== 'combos');
+      const totalValue = physicalItems.reduce((sum, item) => sum + (Number(item.price) * Number(item.stock)), 0);
+      const totalCostVal = physicalItems.reduce((sum, item) => sum + (Number(item.cost || 0) * Number(item.stock)), 0);
+      const potentialProfit = Math.max(0, totalValue - totalCostVal);
+
       document.getElementById('dash-inventory-val').textContent = `$${totalValue.toFixed(2)}`;
+      if (document.getElementById('dash-profit-val')) {
+        document.getElementById('dash-profit-val').textContent = `$${potentialProfit.toFixed(2)}`;
+      }
       
       let currentIncome = 0;
       if (isAdmin) {
@@ -1552,7 +1780,9 @@
 
     function saveNewProduct() {
       if (!isAdmin) return;
-      const name = document.getElementById('prod-name').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const barcode = document.getElementById('prod-barcode').value.trim();
+      const cost = parseFloat(document.getElementById('prod-cost').value) || 0;
       const price = parseFloat(document.getElementById('prod-price').value);
       const stock = parseInt(document.getElementById('prod-stock').value) || 0;
       const category = document.getElementById('prod-category').value;
@@ -1563,14 +1793,65 @@
         return;
       }
 
-      const newProd = { id: Date.now(), name, price, stock, category, icon };
+      const newProd = { id: Date.now(), name, barcode, cost, price, stock, category, icon };
       products.push(newProd);
       syncProductsAndUsers();
       
       document.getElementById('prod-name').value = '';
+      document.getElementById('prod-barcode').value = '';
+      document.getElementById('prod-cost').value = '';
       document.getElementById('prod-price').value = '';
       document.getElementById('prod-stock').value = '20';
       toggleSection('new-product-form');
+    }
+
+    // Crear Paquete / Combo Escolar que descuenta componentes
+    function openComboModal() {
+      if (!isAdmin) return;
+      const checklist = document.getElementById('combo-products-checklist');
+      const physical = products.filter(p => p.category !== 'servicios' && p.category !== 'combos');
+      checklist.innerHTML = physical.map(p => `
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+          <input type="checkbox" class="combo-prod-check" value="${p.id}">
+          <span>${p.icon} ${p.name} (Stock: ${p.stock})</span>
+        </label>
+      `).join('');
+      openModal('combo-modal');
+    }
+
+    function saveComboProduct() {
+      if (!isAdmin) return;
+      const name = document.getElementById('combo-name').value.trim();
+      const price = parseFloat(document.getElementById('combo-price').value);
+      const checked = Array.from(document.querySelectorAll('.combo-prod-check:checked')).map(el => Number(el.value));
+
+      if (!name || isNaN(price) || price <= 0 || checked.length === 0) {
+        alert('Ingresa nombre, precio válido y selecciona al menos 1 producto para el combo.');
+        return;
+      }
+
+      const comboItems = products.filter(p => checked.includes(Number(p.id)));
+      const comboCost = comboItems.reduce((sum, item) => sum + Number(item.cost || 0), 0);
+      const minStock = Math.min(...comboItems.map(item => Number(item.stock || 0)));
+
+      products.push({
+        id: Date.now(),
+        name: `Combo: ${name}`,
+        barcode: "",
+        cost: comboCost,
+        price: price,
+        stock: Math.max(0, minStock),
+        category: "combos",
+        icon: "🎁",
+        comboProductIds: checked
+      });
+
+      syncProductsAndUsers();
+      renderProducts();
+      closeModal('combo-modal');
+      document.getElementById('combo-name').value = '';
+      document.getElementById('combo-price').value = '';
+      alert(`🎁 Paquete "${name}" agregado al catálogo.`);
     }
 
     function editStock(id) {
@@ -1593,7 +1874,7 @@
       if (!isAdmin) return;
       const prod = products.find(p => Number(p.id) === Number(id));
       if (prod) {
-        const newPrice = prompt(`Nuevo precio para "${prod.name}":`, prod.price);
+        const newPrice = prompt(`Nuevo precio de venta para "${prod.name}" (Costo proveedor actual: $${Number(prod.cost || 0).toFixed(2)}):`, prod.price);
         if (newPrice !== null && !isNaN(parseFloat(newPrice))) {
           prod.price = parseFloat(newPrice);
           syncProductsAndUsers();
@@ -1610,19 +1891,20 @@
     }
 
     function exportInventoryExcel() {
-      const filteredStock = products.filter(p => p.category === 'papeleria' || p.category === 'computo');
+      const filteredStock = products.filter(p => p.category === 'papeleria' || p.category === 'computo' || p.category === 'combos');
 
       let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/1999/xlink">
       <head><meta charset="UTF-8"></head>
       <body>
-      <h2>Reporte de Existencias - Papelería Maki (Papelería y Cómputo)</h2>
+      <h2>Reporte de Existencias - Papelería Maki</h2>
       <table border="1">
         <thead>
           <tr style="background-color: #AEC6CF; color: #333;">
             <th>Nombre del Producto</th>
             <th>Categoría</th>
             <th>Existencia (Stock)</th>
-            <th>Precio Unitario ($)</th>
+            <th>Costo Proveedor ($)</th>
+            <th>Precio Venta ($)</th>
           </tr>
         </thead>
         <tbody>`;
@@ -1632,6 +1914,7 @@
           <td>${p.name}</td>
           <td style="text-transform: capitalize;">${p.category}</td>
           <td>${p.stock}</td>
+          <td>$${Number(p.cost || 0).toFixed(2)}</td>
           <td>$${Number(p.price).toFixed(2)}</td>
         </tr>`;
       });
@@ -1642,30 +1925,31 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Inventario_Papeleria_Computo_${new Date().toISOString().slice(0, 10)}.xls`;
+      a.download = `Inventario_Papeleria_Maki_${new Date().toISOString().slice(0, 10)}.xls`;
       a.click();
     }
 
     function renderProducts() {
       const container = document.getElementById('products-container');
-      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
       
       container.innerHTML = '';
 
       const filtered = products.filter(p => {
         const matchesCategory = (currentCategory === 'todos' || p.category === currentCategory);
-        const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+        const matchesSearch = p.name.toLowerCase().includes(searchTerm) || String(p.barcode || '').toLowerCase().includes(searchTerm);
         return matchesCategory && matchesSearch;
       });
 
       filtered.forEach((product, idx) => {
         const card = document.createElement('div');
         card.className = 'product-card';
+        if (product.category === 'combos') card.classList.add('combo-card');
         card.style.animationDelay = `${idx * 0.04}s`;
         
         const isService = product.category === 'servicios';
         const isOut = !isService && product.stock <= 0;
-        const isLowStock = !isService && product.stock > 0 && product.stock <= 5;
+        const isLowStock = !isService && product.category !== 'combos' && product.stock > 0 && product.stock <= 5;
 
         if (isLowStock) {
           card.classList.add('low-stock');
@@ -1678,6 +1962,7 @@
           <div class="product-icon">${product.icon}</div>
           <div class="product-title">${product.name}</div>
           <div class="product-price">$${Number(product.price).toFixed(2)}</div>
+          ${isAdmin && !isService ? `<div class="product-cost-tag">Costo: $${Number(product.cost || 0).toFixed(2)}</div>` : ''}
           <div class="product-stock ${stockClass}">
             ${isLowStock ? '⚠️ ' : ''}${stockDisplay}
           </div>
@@ -1695,6 +1980,34 @@
       });
 
       updateDashboard();
+    }
+
+    // Lectura automática con pistola lectora de código de barras (Enter)
+    function handleBarcodeEnter(event) {
+      if (event.key === 'Enter' && !isAdmin) {
+        const code = event.target.value.trim().toLowerCase();
+        if (!code) return;
+        const match = products.find(p => String(p.barcode || '').toLowerCase() === code || p.name.toLowerCase() === code);
+        if (match) {
+          addToCart(match.id);
+          event.target.value = '';
+          renderProducts();
+        }
+      }
+    }
+
+    function quickAddService(name, unitPrice, count) {
+      cart.push({ prodId: null, name: `${name} (${count} ud)`, price: unitPrice * count, cost: 0 });
+      updateCartUI();
+    }
+
+    function quickAddProductByName(keyword) {
+      const found = products.find(p => p.name.toLowerCase().includes(keyword.toLowerCase()));
+      if (found) {
+        addToCart(found.id);
+      } else {
+        alert(`No se encontró "${keyword}" en el catálogo.`);
+      }
     }
 
     function filterCategory(cat, e) {
@@ -1716,8 +2029,36 @@
         return;
       }
 
-      cart.push({ prodId: prod.id, name: prod.name, price: Number(prod.price) });
+      cart.push({
+        prodId: prod.id,
+        name: prod.name,
+        price: Number(prod.price),
+        cost: Number(prod.cost || 0),
+        comboProductIds: prod.comboProductIds || null
+      });
       updateCartUI();
+    }
+
+    function switchServiceTab(tab) {
+      document.getElementById('svc-panel-copies').style.display = (tab === 'copies') ? 'flex' : 'none';
+      document.getElementById('svc-panel-binding').style.display = (tab === 'binding') ? 'flex' : 'none';
+      document.getElementById('svc-panel-design').style.display = (tab === 'design') ? 'flex' : 'none';
+
+      document.getElementById('tab-copies-btn').classList.toggle('active', tab === 'copies');
+      document.getElementById('tab-binding-btn').classList.toggle('active', tab === 'binding');
+      document.getElementById('tab-design-btn').classList.toggle('active', tab === 'design');
+    }
+
+    function updateVolumeHint() {
+      const count = parseInt(document.getElementById('page-count').value) || 1;
+      const hint = document.getElementById('volume-discount-hint');
+      if (count >= 100) {
+        hint.textContent = '✨ Mayoreo 100+ unidades: 10% de descuento aplicado automáticamente.';
+      } else if (count >= 50) {
+        hint.textContent = '✨ Mayoreo 50+ unidades: 5% de descuento aplicado automáticamente.';
+      } else {
+        hint.textContent = '';
+      }
     }
 
     function addPrintToCart() {
@@ -1726,9 +2067,64 @@
       const unitPrice = parseFloat(select.value);
       const count = parseInt(document.getElementById('page-count').value) || 1;
 
-      const totalPrice = unitPrice * count;
-      cart.push({ prodId: null, name: `${optionName} (${count} uds)`, price: totalPrice });
+      let subtotal = unitPrice * count;
+      let labelExtra = '';
+      if (count >= 100) {
+        subtotal *= 0.90;
+        labelExtra = ' -10% Mayoreo';
+      } else if (count >= 50) {
+        subtotal *= 0.95;
+        labelExtra = ' -5% Mayoreo';
+      }
+
+      cart.push({ prodId: null, name: `${optionName} (${count} uds${labelExtra})`, price: Number(subtotal.toFixed(2)), cost: 0 });
+      document.getElementById('page-count').value = '1';
+      updateVolumeHint();
       updateCartUI();
+    }
+
+    function addBindingToCart() {
+      const type = document.getElementById('bind-type').value;
+      const size = document.getElementById('bind-size').value;
+      const qty = parseInt(document.getElementById('bind-qty').value) || 1;
+
+      let total = 0;
+      let desc = '';
+      if (type === 'engargolado') {
+        const sizeExtra = size === 'oficio' ? 4 : 0;
+        total = (18 + sizeExtra + (qty * 0.15));
+        desc = `Engargolado ${size.toUpperCase()} (${qty} hojas)`;
+      } else {
+        const unit = size === 'oficio' ? 22 : 15;
+        total = unit * qty;
+        desc = `Enmicado ${size.toUpperCase()} (${qty} pzs)`;
+      }
+
+      cart.push({ prodId: null, name: desc, price: Number(total.toFixed(2)), cost: 0 });
+      updateCartUI();
+    }
+
+    function addDesignToCart() {
+      const svcName = document.getElementById('design-type').value;
+      const price = parseFloat(document.getElementById('design-price').value);
+      if (isNaN(price) || price <= 0) {
+        alert('Ingresa una tarifa válida para el servicio de diseño o trámite.');
+        return;
+      }
+      cart.push({ prodId: null, name: `${svcName}`, price: Number(price.toFixed(2)), cost: 0 });
+      document.getElementById('design-price').value = '';
+      updateCartUI();
+    }
+
+    function checkLoyaltyPoints() {
+      const phone = document.getElementById('loyalty-phone').value.replace(/\D/g, '');
+      const badge = document.getElementById('loyalty-points-badge');
+      if (!phone || phone.length < 7) {
+        badge.textContent = '';
+        return;
+      }
+      const pts = loyaltyClients[phone] || 0;
+      badge.textContent = `🪙 ${pts} pts`;
     }
 
     function calculateCartTotals() {
@@ -1826,22 +2222,55 @@
       const { total } = calculateCartTotals();
       const totalSale = (overrideAmount !== null) ? overrideAmount : total;
       let itemsList = [];
+      let totalSaleCost = 0;
       
       cart.forEach(item => {
         itemsList.push({ name: item.name, price: item.price });
+        totalSaleCost += Number(item.cost || 0);
+
         if (item.prodId !== null) {
           const prod = products.find(p => Number(p.id) === Number(item.prodId));
-          if (prod && prod.category !== 'servicios' && prod.stock > 0) {
-            prod.stock -= 1;
+          if (prod && prod.category !== 'servicios') {
+            if (Array.isArray(prod.comboProductIds) && prod.comboProductIds.length > 0) {
+              prod.comboProductIds.forEach(subId => {
+                const subProd = products.find(sp => Number(sp.id) === Number(subId));
+                if (subProd && subProd.category !== 'servicios' && subProd.stock > 0) {
+                  subProd.stock = Math.max(0, Number(subProd.stock) - 1);
+                }
+              });
+            } else if (prod.stock > 0) {
+              prod.stock = Math.max(0, Number(prod.stock) - 1);
+            }
           }
         }
       });
 
-      if (!cashSessions[currentUser]) {
-        cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+      // Recalcular stock de combos si se vendió un componente
+      products.forEach(p => {
+        if (p.category === 'combos' && Array.isArray(p.comboProductIds) && p.comboProductIds.length > 0) {
+          const components = products.filter(sp => p.comboProductIds.includes(Number(sp.id)));
+          if (components.length > 0) {
+            p.stock = Math.max(0, Math.min(...components.map(c => Number(c.stock || 0))));
+          }
+        }
+      });
+
+      // Sumar puntos de cliente frecuente (1 punto por cada $10)
+      const phoneClean = (document.getElementById('loyalty-phone')?.value || '').replace(/\D/g, '');
+      if (phoneClean.length >= 7 && totalSale > 0) {
+        const earnedPts = Math.max(1, Math.floor(totalSale / 10));
+        loyaltyClients[phoneClean] = (loyaltyClients[phoneClean] || 0) + earnedPts;
+        document.getElementById('loyalty-phone').value = '';
+        checkLoyaltyPoints();
       }
 
+      if (!cashSessions[currentUser]) {
+        cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+      }
+
+      const itemProfit = Math.max(0, totalSale - totalSaleCost);
       cashSessions[currentUser].totalIncome = Number((cashSessions[currentUser].totalIncome || 0) + totalSale);
+      cashSessions[currentUser].totalProfit = Number((cashSessions[currentUser].totalProfit || 0) + itemProfit);
 
       const now = new Date();
       if (!cashSessions[currentUser].salesHistory) {
@@ -1851,9 +2280,11 @@
       cashSessions[currentUser].salesHistory.push({
         date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
         items: itemsList,
-        total: totalSale
+        total: totalSale,
+        profit: itemProfit
       });
 
+      const snapshotItems = [...itemsList];
       cart = [];
       document.getElementById('cash-received').value = '';
       if(document.getElementById('discount-type')) document.getElementById('discount-type').value = 'none';
@@ -1863,8 +2294,9 @@
       syncUserSession(currentUser);
 
       updateCartUI();
+      renderProducts();
       updateDashboard();
-      return totalSale;
+      return { amount: totalSale, items: snapshotItems };
     }
 
     function checkoutDirectSale() {
@@ -1873,19 +2305,33 @@
         return;
       }
 
-      const amount = processDeductions();
+      const { amount } = processDeductions();
       alert(`✅ ¡Venta registrada con éxito!\nSe cobraron $${amount.toFixed(2)} y se acumuló en caja.`);
     }
 
-    function printTicket() {
+    function sendWhatsAppMessage(phoneRaw, messageText) {
+      let clean = (phoneRaw || '').replace(/\D/g, '');
+      if (!clean) {
+        clean = prompt("Ingresa el número de WhatsApp del cliente (10 dígitos):") || '';
+        clean = clean.replace(/\D/g, '');
+      }
+      if (!clean) return;
+      if (clean.length === 10) clean = '52' + clean;
+      const url = `https://api.whatsapp.com/send?phone=${clean}&text=${encodeURIComponent(messageText)}`;
+      window.open(url, '_blank');
+    }
+
+    function printTicket(sendViaWhatsApp = false) {
       if (cart.length === 0) {
-        alert('No hay productos en el carrito para imprimir un ticket.');
+        alert('No hay productos en el carrito para generar un ticket.');
         return;
       }
 
       const now = new Date();
       const { subtotal, discount, total } = calculateCartTotals();
       const cash = parseFloat(document.getElementById('cash-received').value) || 0;
+      const change = cash > 0 ? (cash - total) : 0;
+      const phoneInput = document.getElementById('loyalty-phone')?.value || '';
 
       let ticketContent = `
         <div style="font-family: monospace; width: 280px; padding: 10px; color: #000; animation: ticketPrint 0.6s ease-out; transform-origin: top center;">
@@ -1894,6 +2340,8 @@
           <hr style="border-top: 1px dashed #000;">
       `;
 
+      let waLines = [`*PAPELERÍA MAKI* - Ticket de Compra`, `Fecha: ${now.toLocaleDateString()}`, `----------------`];
+
       cart.forEach(item => {
         ticketContent += `
           <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin: 4px 0;">
@@ -1901,9 +2349,8 @@
             <span>$${item.price.toFixed(2)}</span>
           </div>
         `;
+        waLines.push(`• ${item.name}: $${item.price.toFixed(2)}`);
       });
-
-      const change = cash > 0 ? (cash - total) : 0;
 
       ticketContent += `
           <hr style="border-top: 1px dashed #000;">
@@ -1928,7 +2375,13 @@
         </div>
       `;
 
+      waLines.push(`----------------`, `*TOTAL: $${total.toFixed(2)}*`, `¡Gracias por su compra!`);
+
       processDeductions();
+
+      if (sendViaWhatsApp) {
+        sendWhatsAppMessage(phoneInput, waLines.join('\n'));
+      }
 
       const printWin = window.open('', '_blank', 'width=350,height=500');
       printWin.document.write(`<html><head><title>Ticket de Venta</title></head><body>${ticketContent}</body></html>`);
@@ -1949,7 +2402,7 @@
 
       const currentUser = getActiveUser();
       if (!cashSessions[currentUser]) {
-        cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+        cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
       }
       if (!cashSessions[currentUser].expenses) {
         cashSessions[currentUser].expenses = [];
@@ -1970,7 +2423,7 @@
       alert(`💸 Gasto registrado: -$${amount.toFixed(2)} (${reason}). Se descontó de la caja.`);
     }
 
-    // MÓDULO DE FIADOS / LIBRETA DIGITAL AUTOMÁTICO
+    // MÓDULO DE FIADOS / LIBRETA DIGITAL AUTOMÁTICO + COBRO WHATSAPP
     function renderCreditsList() {
       const tbody = document.getElementById('credits-list-body');
       if (!tbody) return;
@@ -1985,11 +2438,19 @@
           <td><strong>${c.client}</strong><br><small>${c.phone || 'Sin tel'}</small></td>
           <td>${c.description}</td>
           <td style="color:var(--pastel-rosa); font-weight:bold;">$${Number(c.balance || 0).toFixed(2)}</td>
-          <td>
-            <button onclick="payCredit(${idx})" style="background:var(--pastel-verde); color:#0F3822; border:none; padding:4px 8px; border-radius:6px; font-size:0.75rem; font-weight:bold; cursor:pointer;">Abonar / Liquidar</button>
+          <td style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button onclick="payCredit(${idx})" style="background:var(--pastel-verde); color:#0F3822; border:none; padding:4px 8px; border-radius:6px; font-size:0.75rem; font-weight:bold; cursor:pointer;">Abonar</button>
+            <button onclick="remindCreditWhatsApp(${idx})" style="background:#25D366; color:#fff; border:none; padding:4px 8px; border-radius:6px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📲 Cobrar</button>
           </td>
         </tr>
       `).join('');
+    }
+
+    function remindCreditWhatsApp(index) {
+      const cred = credits[index];
+      if (!cred) return;
+      const msg = `Hola ${cred.client}, te saludamos de *Papelería Maki*. Te recordamos que tienes un saldo pendiente en libreta de *$${Number(cred.balance).toFixed(2)}* (${cred.description}). ¡Gracias!`;
+      sendWhatsAppMessage(cred.phone, msg);
     }
 
     function addManualCredit() {
@@ -2043,8 +2504,17 @@
       cart.forEach(item => {
         if (item.prodId !== null) {
           const prod = products.find(p => Number(p.id) === Number(item.prodId));
-          if (prod && prod.category !== 'servicios' && prod.stock > 0) {
-            prod.stock = Math.max(0, Number(prod.stock) - 1);
+          if (prod && prod.category !== 'servicios') {
+            if (Array.isArray(prod.comboProductIds) && prod.comboProductIds.length > 0) {
+              prod.comboProductIds.forEach(subId => {
+                const subProd = products.find(sp => Number(sp.id) === Number(subId));
+                if (subProd && subProd.category !== 'servicios' && subProd.stock > 0) {
+                  subProd.stock = Math.max(0, Number(subProd.stock) - 1);
+                }
+              });
+            } else if (prod.stock > 0) {
+              prod.stock = Math.max(0, Number(prod.stock) - 1);
+            }
           }
         }
       });
@@ -2073,10 +2543,11 @@
       if (payment && !isNaN(payment) && payment > 0) {
         const currentUser = getActiveUser();
         if (!cashSessions[currentUser]) {
-          cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+          cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
         }
 
         cashSessions[currentUser].totalIncome = Number((cashSessions[currentUser].totalIncome || 0) + payment);
+        cashSessions[currentUser].totalProfit = Number((cashSessions[currentUser].totalProfit || 0) + payment);
         
         cred.balance = Number(cred.balance) - payment;
         if (cred.balance <= 0.01) {
@@ -2093,7 +2564,7 @@
       }
     }
 
-    function processPendingJob() {
+    function processPendingJob(sendViaWhatsApp = false) {
       if (cart.length === 0) {
         alert('Agrega los productos o impresiones del trabajo al carrito.');
         return;
@@ -2132,6 +2603,7 @@
           <p style="font-size: 0.8rem; font-weight: bold; margin-top: 4px;">Detalle del Encargo:</p>
       `;
 
+      const detailLines = cart.map(item => `• ${item.name}: $${item.price.toFixed(2)}`);
       cart.forEach(item => {
         ticketContent += `
           <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin: 3px 0;">
@@ -2162,6 +2634,18 @@
         processDeductions(0);
       }
 
+      if (sendViaWhatsApp) {
+        const waMsg = [
+          `*PAPELERÍA MAKI* - Encargo #${jobFolio}`,
+          `Cliente: ${clientName}`,
+          ...detailLines,
+          `Total: $${total.toFixed(2)}`,
+          `Anticipo: $${advance.toFixed(2)}`,
+          `*Resta al recoger: $${pendingBalance.toFixed(2)}*`
+        ].join('\n');
+        sendWhatsAppMessage(clientPhone, waMsg);
+      }
+
       closeModal('pending-job-modal');
       document.getElementById('job-client-name').value = '';
       document.getElementById('job-client-phone').value = '';
@@ -2187,11 +2671,15 @@
     function renderAdminStats() {
       let totalSalesHist = 0;
       let totalExpensesHist = 0;
+      let totalProfitHist = 0;
       const productCounts = {};
 
       historicalClosures.forEach(closure => {
-        totalSalesHist += Number(closure.rawIncome || closure.netCash || 0);
-        totalExpensesHist += Number(closure.totalExpenses || 0);
+        const raw = Number(closure.rawIncome || closure.netCash || 0);
+        const exp = Number(closure.totalExpenses || 0);
+        totalSalesHist += raw;
+        totalExpensesHist += exp;
+        totalProfitHist += Number(closure.totalProfit !== undefined ? closure.totalProfit : (raw - exp));
 
         (closure.salesHistory || []).forEach(sale => {
           (sale.items || []).forEach(item => {
@@ -2212,6 +2700,7 @@
       }
 
       document.getElementById('stat-total-historical').textContent = `$${totalSalesHist.toFixed(2)}`;
+      document.getElementById('stat-profit-historical').textContent = `$${totalProfitHist.toFixed(2)}`;
       document.getElementById('stat-expenses-historical').textContent = `$${totalExpensesHist.toFixed(2)}`;
       document.getElementById('stat-closures-count').textContent = `${historicalClosures.length} cierres`;
 
@@ -2308,15 +2797,22 @@
 
     function openClosureModal() {
       const currentUser = getActiveUser();
-      const userSession = cashSessions[currentUser] || { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+      const userSession = cashSessions[currentUser] || { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
       const currentFolioNum = userSession.folio || 1;
       
       const rawIncome = Number(userSession.totalIncome || 0);
+      const totalProfit = Number(userSession.totalProfit || 0);
       const expensesList = userSession.expenses || [];
       const totalExpenses = expensesList.reduce((sum, e) => sum + Number(e.amount), 0);
       const netCash = rawIncome - totalExpenses;
 
-      if (confirm(`¿Estás seguro de cerrar la caja del día (Folio #${currentFolioNum})?\n\nAtendido por: ${currentUser.toUpperCase()}\nVentas Totales: $${rawIncome.toFixed(2)}\nGastos Retirados: -$${totalExpenses.toFixed(2)}\nEfectivo Neto a Entregar: $${netCash.toFixed(2)}\n\nEsto enviará el reporte a tu correo, guardará el histórico y aumentará el folio en 1 para el siguiente turno.`)) {
+      const lowStockList = products
+        .filter(p => p.category !== 'servicios' && p.category !== 'combos' && p.stock <= 5)
+        .map(p => `• ${p.name} (${p.stock} pzs)`);
+
+      const lowStockSummary = lowStockList.length > 0 ? lowStockList.join('\n') : "Sin alertas de stock bajo.";
+
+      if (confirm(`¿Estás seguro de cerrar la caja del día (Folio #${currentFolioNum})?\n\nAtendido por: ${currentUser.toUpperCase()}\nVentas Totales: $${rawIncome.toFixed(2)}\nGastos Retirados: -$${totalExpenses.toFixed(2)}\nEfectivo Neto a Entregar: $${netCash.toFixed(2)}\n\nStock bajo a surtir:\n${lowStockSummary}`)) {
         
         const attendanceList = userSession.attendance || [];
         const lastAttendance = attendanceList.length > 0 ? attendanceList[attendanceList.length - 1] : null;
@@ -2349,6 +2845,7 @@
           user: currentUser.toUpperCase(),
           initialCash: initialCashVal,
           rawIncome: rawIncome,
+          totalProfit: totalProfit,
           totalExpenses: totalExpenses,
           netCash: netCash,
           openTime: openTimeVal,
@@ -2371,13 +2868,13 @@
           closeTime: closeTimeVal,
           initialCash: initialCashVal,
           folio: currentFolioNum,
-          summaryText: `VENTAS:\n${formattedSummaryText}\n\n----------------------------------------\nGASTOS RETIRADOS:\n${formattedExpensesText}`,
+          summaryText: `VENTAS:\n${formattedSummaryText}\n\n----------------------------------------\nGASTOS RETIRADOS:\n${formattedExpensesText}\n\n----------------------------------------\nSTOCK BAJO A SURTIR:\n${lowStockSummary}`,
           totalIncome: netCash.toFixed(2)
         };
 
         const resetSessionAndPromptLogin = () => {
           const nextFolio = currentFolioNum + 1;
-          cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: nextFolio };
+          cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: nextFolio };
           syncUserSession(currentUser);
 
           localStorage.removeItem('maki_active_user');
@@ -2404,9 +2901,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
-
-### Cómo verificar que ya quedó
-1. Agrega uno o más productos al carrito y presiona **Cargar a Libreta (Vender a Crédito)**[cite: 1].
-2. Escribe el nombre del cliente (y teléfono si deseas) y acepta[cite: 1].
-3. **Verificación:** Se descontará el inventario, se limpiará el carrito y se abrirá automáticamente la ventana de **Libreta Digital** mostrando ya la fila con el cliente, los productos y el monto pendiente sin tener que llenarlo a mano[cite: 1].
