@@ -11,7 +11,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
-    /* Keyframes de Animaciones */
     @keyframes modalFadeIn {
       from { opacity: 0; transform: scale(0.88) translateY(-20px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
@@ -45,7 +44,6 @@
       100% { opacity: 1; transform: translateY(0) scaleY(1); }
     }
 
-    /* Variables de la Paleta Pastel (Modo Claro) */
     :root {
       --pastel-rosa: #FFB7B2;
       --pastel-durazno: #F5D6C6;
@@ -75,7 +73,6 @@
       --badge-warning-text: #856404;
     }
 
-    /* Variables (Modo Oscuro Cyber-Pastel) */
     body.dark-mode {
       --bg-principal: linear-gradient(135deg, #0F0E17 0%, #1A192B 50%, #13111C 100%);
       --bg-tarjeta: #161524;
@@ -115,7 +112,6 @@
       transition: background 0.4s ease, color 0.4s ease;
     }
 
-    /* Modales y Capas Overlays */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -145,9 +141,7 @@
       animation: modalFadeIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    .modal-card.wide-modal {
-      max-width: 780px;
-    }
+    .modal-card.wide-modal { max-width: 780px; }
 
     .modal-card h2 {
       color: var(--pastel-lila);
@@ -156,7 +150,6 @@
       text-align: center;
     }
 
-    /* Header Pastel Gradiente con Botón de Tema */
     .navbar {
       background: var(--navbar-bg);
       color: var(--navbar-text);
@@ -214,7 +207,6 @@
       padding: 0 15px;
     }
 
-    /* Panel de Métricas Privado */
     .dashboard-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -255,7 +247,6 @@
       color: var(--texto-principal);
     }
 
-    /* Barra de Control */
     .admin-bar {
       background: var(--bg-tarjeta);
       padding: 16px;
@@ -297,7 +288,6 @@
     .btn-stats { background: linear-gradient(135deg, var(--pastel-lila) 0%, var(--pastel-cyan) 100%); color: #1F1535; }
     .btn-logout { background: var(--pastel-durazno); color: #5C0E18; }
 
-    /* Buscador */
     .search-box {
       width: 100%;
       margin-bottom: 15px;
@@ -320,7 +310,6 @@
       box-shadow: 0 0 12px rgba(192, 132, 252, 0.3);
     }
 
-    /* Categorías */
     .category-menu {
       display: flex;
       gap: 10px;
@@ -350,7 +339,6 @@
       transform: translateY(-2px);
     }
 
-    /* Grilla de Productos Animados */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -503,7 +491,6 @@
     }
     .delete-btn:hover { transform: translateY(-1px); }
 
-    /* Cajones Plegables */
     .modal-form {
       background: var(--bg-tarjeta);
       padding: 22px;
@@ -551,7 +538,6 @@
       margin-bottom: 15px;
     }
 
-    /* Cotizador y Carrito Colorido */
     .calculator-section {
       background: var(--bg-tarjeta);
       padding: 22px;
@@ -676,7 +662,6 @@
       transition: transform 0.2s;
     }
 
-    /* Tablas Generales */
     .credit-table {
       width: 100%;
       border-collapse: collapse;
@@ -693,7 +678,6 @@
       color: var(--pastel-lila);
     }
 
-    /* Estilos del Módulo de Estadísticas */
     .top-products-list {
       list-style: none;
       display: flex;
@@ -814,7 +798,6 @@
         <button class="delete-btn" style="padding: 4px 10px;" onclick="closeModal('credit-modal')">✕ Cerrar</button>
       </div>
       
-      <!-- Registrar nuevo deudor manualmente -->
       <div style="background: var(--bg-secundario); padding: 12px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--borde-suave);">
         <h4 style="font-size:0.9rem; margin-bottom:8px; color:var(--pastel-lila);">➕ Registrar Nueva Cuenta de Crédito</h4>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -877,7 +860,6 @@
         <button class="delete-btn" style="padding: 4px 10px;" onclick="closeModal('stats-admin-modal')">✕ Cerrar</button>
       </div>
 
-      <!-- Resumen General -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 20px;">
         <div style="background:var(--bg-secundario); padding:12px; border-radius:12px; border:1px solid var(--borde-suave); text-align:center;">
           <small style="color:var(--texto-secundario);">Total Ventas Históricas</small>
@@ -893,7 +875,6 @@
         </div>
       </div>
 
-      <!-- Gráfica de Ventas -->
       <div style="background:var(--bg-secundario); padding:15px; border-radius:16px; margin-bottom:20px; border:1px solid var(--borde-suave);">
         <h4 style="color:var(--pastel-lila); margin-bottom:10px;">📊 Histórico de Ingresos Netos por Turno</h4>
         <div style="height: 220px; position: relative;">
@@ -901,7 +882,6 @@
         </div>
       </div>
 
-      <!-- Top 5 Productos Más Vendidos -->
       <div style="margin-bottom: 20px;">
         <h4 style="color:var(--pastel-amarillo); margin-bottom:8px;">🔥 Top 5 Productos Más Vendidos</h4>
         <ul class="top-products-list" id="top-products-container">
@@ -909,7 +889,6 @@
         </ul>
       </div>
 
-      <!-- Historial Acordeón de Cierres de Caja -->
       <div>
         <h4 style="color:var(--pastel-cyan); margin-bottom:8px;">🗂️ Historial de Cierres de Caja Anteriores</h4>
         <div id="closures-history-container" style="max-height: 250px; overflow-y: auto;">
@@ -934,7 +913,6 @@
 
   <main class="container">
 
-    <!-- Panel de Métricas Privado / Dashboard -->
     <div class="dashboard-grid" id="dashboard-metrics-container">
       <div class="dash-card orange" id="card-prod-count-box">
         <h4>Tipos de Productos</h4>
@@ -958,7 +936,6 @@
       </div>
     </div>
 
-    <!-- Barra de Control Empresarial -->
     <div class="admin-bar" id="admin-bar-container">
       <h2 style="color: var(--pastel-lila); font-size: 1.05rem; margin: 0;" id="panel-title-text">Panel de Operaciones</h2>
       <div class="admin-actions">
@@ -972,12 +949,10 @@
       </div>
     </div>
 
-    <!-- Buscador -->
     <div class="search-box">
       <input type="text" id="search-input" placeholder="🔍 Buscar producto o servicio (ej: tijeras, cuaderno, agua)..." oninput="renderProducts()">
     </div>
 
-    <!-- Cajón Formulario: Surtir / Nuevo Producto -->
     <div class="modal-form" id="new-product-form">
       <div class="inventory-header">
         <h3>Surtir Nuevo Producto o Servicio</h3>
@@ -1038,7 +1013,6 @@
       </div>
     </div>
 
-    <!-- Cajón Formulario: Gestión de Usuarios -->
     <div class="modal-form" id="new-user-form">
       <div class="inventory-header">
         <h3>Gestión Empresarial de Usuarios</h3>
@@ -1068,7 +1042,6 @@
       </div>
     </div>
 
-    <!-- Categorías -->
     <div class="category-menu">
       <button class="cat-btn active" onclick="filterCategory('todos', event)">Todos</button>
       <button class="cat-btn" onclick="filterCategory('papeleria', event)">Papelería</button>
@@ -1076,10 +1049,8 @@
       <button class="cat-btn" onclick="filterCategory('computo', event)">Cómputo / Accesorios</button>
     </div>
 
-    <!-- Catálogo de Productos -->
     <div class="products-grid" id="products-container"></div>
 
-    <!-- Cotizador (Solo Vendedores) -->
     <section class="calculator-section" id="seller-calculator-section">
       <h2>🖨️ Cotizador de Impresiones / Copias</h2>
       <div class="calc-box">
@@ -1103,14 +1074,12 @@
       </div>
     </section>
 
-    <!-- Carrito / Venta (Solo Vendedores) -->
     <section class="cart-section" id="seller-cart-section">
       <h2>🛒 Pedido Actual</h2>
       <ul class="cart-items" id="cart-items-list">
         <li style="color: var(--texto-secundario);">No has agregado productos aún.</li>
       </ul>
 
-      <!-- Descuento -->
       <div class="discount-box">
         <span style="font-size:0.85rem; font-weight:bold; color:var(--texto-secundario);">🏷️ Descuento:</span>
         <select id="discount-type" style="padding:6px; border-radius:8px; border:1px solid var(--borde-suave);" onchange="updateCartUI()">
@@ -1123,14 +1092,12 @@
         <input type="number" id="discount-fixed-val" placeholder="$0.00" value="0" min="0" style="width:80px; padding:6px; border-radius:8px; border:1px solid var(--borde-suave); display:none;" oninput="updateCartUI()">
       </div>
 
-      <!-- Totales -->
       <div class="cart-total-box">
         <div class="cart-total-row"><span>Subtotal:</span><span>$<span id="cart-subtotal">0.00</span></span></div>
         <div class="cart-total-row" id="row-discount" style="display:none; color:var(--pastel-rosa);"><span>Descuento:</span><span>-$<span id="cart-discount">0.00</span></span></div>
         <div class="cart-total-row final"><span>Total:</span><span>$<span id="cart-total-price">0.00</span></span></div>
       </div>
 
-      <!-- Calculadora de Cambio -->
       <div class="change-box">
         <label>Efectivo Recibido ($):</label>
         <input type="number" id="cash-received" placeholder="Ej: 100, 200, 500" oninput="calculateChange()">
@@ -1167,8 +1134,15 @@
       appId: "1:123456789:web:abcdef"
     };
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
+    let db = null;
+    let firebaseReady = false;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      firebaseReady = true;
+    } catch (e) {
+      firebaseReady = false;
+    }
 
     emailjs.init("0eBsCXChatbc349IZ");
 
@@ -1190,14 +1164,14 @@
       { id: 301, name: "Memoria USB 32GB", price: 120.00, stock: 2, category: "computo", icon: "💾" }
     ];
 
-    let products = [];
-    let users = { 
+    let products = JSON.parse(localStorage.getItem('maki_products_backup') || 'null') || defaultProducts;
+    let users = JSON.parse(localStorage.getItem('maki_users_backup') || 'null') || { 
       "hervin": { pass: "123", role: "admin" }, 
       "hiromi": { pass: "123", role: "vendedor" } 
     };
-    let cashSessions = {};
-    let credits = [];
-    let historicalClosures = [];
+    let cashSessions = JSON.parse(localStorage.getItem('maki_sessions_backup') || '{}');
+    let credits = JSON.parse(localStorage.getItem('maki_credits_backup') || '[]');
+    let historicalClosures = JSON.parse(localStorage.getItem('maki_closures_backup') || '[]');
 
     let cart = [];
     let currentCategory = 'todos';
@@ -1205,7 +1179,16 @@
     let isAdmin = false;
     let salesChartInstance = null;
 
-    // Tema Claro / Oscuro
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem('maki_products_backup', JSON.stringify(products));
+        localStorage.setItem('maki_users_backup', JSON.stringify(users));
+        localStorage.setItem('maki_sessions_backup', JSON.stringify(cashSessions));
+        localStorage.setItem('maki_credits_backup', JSON.stringify(credits));
+        localStorage.setItem('maki_closures_backup', JSON.stringify(historicalClosures));
+      } catch (e) {}
+    }
+
     function initTheme() {
       const savedTheme = localStorage.getItem('maki_theme') || 'light';
       if (savedTheme === 'dark') {
@@ -1236,11 +1219,20 @@
       return tempActiveUser.toLowerCase();
     }
 
-    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+      if (id === 'credit-modal') {
+        renderCreditsList();
+      }
+    }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
     window.onload = function() {
       initTheme();
+      renderProducts();
+      renderUsersList();
+      renderCreditsList();
+      updateDashboard();
 
       const savedUser = localStorage.getItem('maki_active_user');
       const savedRole = localStorage.getItem('maki_user_role');
@@ -1255,78 +1247,91 @@
     };
 
     function syncProductsAndUsers() {
-      db.ref('maki_app/products').set(products);
-      db.ref('maki_app/users').set(users);
+      saveLocalBackup();
+      if (firebaseReady && db) {
+        db.ref('maki_app/products').set(products).catch(() => {});
+        db.ref('maki_app/users').set(users).catch(() => {});
+      }
     }
 
     function syncCredits() {
-      const creditsObj = {};
-      credits.forEach((c, index) => {
-        creditsObj['c_' + (c.id || index)] = c;
-      });
-      db.ref('maki_app/credits').set(creditsObj);
+      saveLocalBackup();
+      if (firebaseReady && db) {
+        db.ref('maki_app/credits').set(credits).catch(() => {});
+      }
     }
 
     function syncUserSession(username) {
       if (!username) return;
-      const uKey = username.toLowerCase();
-      const userCash = cashSessions[uKey] || { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
-      db.ref(`maki_app/cash_sessions/${uKey}`).set(userCash);
+      saveLocalBackup();
+      if (firebaseReady && db) {
+        const uKey = username.toLowerCase();
+        const userCash = cashSessions[uKey] || { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+        db.ref(`maki_app/cash_sessions/${uKey}`).set(userCash).catch(() => {});
+      }
     }
 
-    // Escuchador Firebase en tiempo real
-    db.ref('maki_app').on('value', (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        products = data.products || defaultProducts;
-        let rawUsers = data.users || { "hervin": { pass: "123", role: "admin" }, "hiromi": { pass: "123", role: "vendedor" } };
-        users = {};
-        for (let u in rawUsers) {
-          if (typeof rawUsers[u] === 'string') {
-            users[u] = { pass: rawUsers[u], role: (u === 'hervin' ? 'admin' : 'vendedor') };
-          } else {
-            users[u] = rawUsers[u];
+    if (firebaseReady && db) {
+      db.ref('maki_app').on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          if (data.products && Array.isArray(data.products) && data.products.length > 0) {
+            products = data.products;
           }
-        }
-        
-        const remoteSessions = data.cash_sessions || {};
-        for (let u in remoteSessions) {
-          if (!cashSessions[u] || (remoteSessions[u].totalIncome >= (cashSessions[u].totalIncome || 0))) {
-            cashSessions[u] = remoteSessions[u];
+          if (data.users) {
+            let rawUsers = data.users;
+            let parsedUsers = {};
+            for (let u in rawUsers) {
+              if (typeof rawUsers[u] === 'string') {
+                parsedUsers[u] = { pass: rawUsers[u], role: (u === 'hervin' ? 'admin' : 'vendedor') };
+              } else {
+                parsedUsers[u] = rawUsers[u];
+              }
+            }
+            users = { ...users, ...parsedUsers };
           }
-        }
+          
+          const remoteSessions = data.cash_sessions || {};
+          for (let u in remoteSessions) {
+            if (!cashSessions[u] || (Number(remoteSessions[u].totalIncome || 0) >= Number(cashSessions[u].totalIncome || 0))) {
+              cashSessions[u] = remoteSessions[u];
+            }
+          }
 
-        const remoteCredits = data.credits || {};
-        credits = [];
-        if (Array.isArray(remoteCredits)) {
-          credits = remoteCredits;
+          if (data.credits !== undefined && data.credits !== null) {
+            const remoteCredits = data.credits;
+            let parsedCredits = [];
+            if (Array.isArray(remoteCredits)) {
+              parsedCredits = remoteCredits.filter(Boolean);
+            } else if (typeof remoteCredits === 'object') {
+              for (let key in remoteCredits) {
+                if (remoteCredits[key]) parsedCredits.push(remoteCredits[key]);
+              }
+            }
+            if (parsedCredits.length >= credits.length) {
+              credits = parsedCredits;
+            }
+          }
+
+          if (data.historical_closures && Array.isArray(data.historical_closures)) {
+            historicalClosures = data.historical_closures;
+          }
+
+          saveLocalBackup();
+          document.getElementById('sync-status').textContent = "🟢 Conectado en Tiempo Real";
         } else {
-          for (let key in remoteCredits) {
-            credits.push(remoteCredits[key]);
-          }
+          document.getElementById('sync-status').textContent = "🟡 Guardado Local Activo";
         }
-
-        historicalClosures = data.historical_closures || [];
-      } else {
-        products = defaultProducts;
-        users = { 
-          "hervin": { pass: "123", role: "admin" }, 
-          "hiromi": { pass: "123", role: "vendedor" } 
-        };
-        cashSessions = {};
-        credits = [];
-        historicalClosures = [];
-        syncProductsAndUsers();
-        syncCredits();
-      }
-      renderProducts();
-      renderUsersList();
-      renderCreditsList();
-      updateDashboard();
-      document.getElementById('sync-status').textContent = "🟢 Conectado en Tiempo Real";
-    }, (error) => {
-      document.getElementById('sync-status').textContent = "🔴 Error de Conexión";
-    });
+        renderProducts();
+        renderUsersList();
+        renderCreditsList();
+        updateDashboard();
+      }, (error) => {
+        document.getElementById('sync-status').textContent = "🟡 Modo Local Activo";
+      });
+    } else {
+      document.getElementById('sync-status').textContent = "🟡 Modo Local Activo";
+    }
 
     function verifyLogin() {
       const user = document.getElementById('login-user').value.trim().toLowerCase();
@@ -1354,7 +1359,7 @@
             } else {
               applyUserPermissions();
             }
-          }, 300);
+          }, 200);
         }
       } else {
         alert("Usuario o contraseña incorrectos.");
@@ -1411,6 +1416,7 @@
         sellerCart.style.display = 'block';
       }
       renderProducts();
+      renderCreditsList();
       updateDashboard();
     }
 
@@ -1640,7 +1646,6 @@
       a.click();
     }
 
-    // Renderizado de Catálogo de Productos con Detección de Stock Bajo
     function renderProducts() {
       const container = document.getElementById('products-container');
       const searchTerm = document.getElementById('search-input').value.toLowerCase();
@@ -1816,7 +1821,6 @@
       updateCartUI();
     }
 
-    // Procesa descontar stock y registra la transacción
     function processDeductions(overrideAmount = null) {
       const currentUser = getActiveUser();
       const { total } = calculateCartTotals();
@@ -1873,7 +1877,6 @@
       alert(`✅ ¡Venta registrada con éxito!\nSe cobraron $${amount.toFixed(2)} y se acumuló en caja.`);
     }
 
-    // Impresión de Ticket de Venta
     function printTicket() {
       if (cart.length === 0) {
         alert('No hay productos en el carrito para imprimir un ticket.');
@@ -1935,7 +1938,6 @@
       printWin.close();
     }
 
-    // GASTOS DE CAJA
     function saveExpense() {
       const reason = document.getElementById('expense-reason').value.trim();
       const amount = parseFloat(document.getElementById('expense-amount').value);
@@ -1968,12 +1970,12 @@
       alert(`💸 Gasto registrado: -$${amount.toFixed(2)} (${reason}). Se descontó de la caja.`);
     }
 
-    // MÓDULO DE FIADOS / LIBRETA DIGITAL
+    // MÓDULO DE FIADOS / LIBRETA DIGITAL AUTOMÁTICO
     function renderCreditsList() {
       const tbody = document.getElementById('credits-list-body');
       if (!tbody) return;
 
-      if (credits.length === 0) {
+      if (!Array.isArray(credits) || credits.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:12px;">No hay cuentas por cobrar activas.</td></tr>';
         return;
       }
@@ -1982,7 +1984,7 @@
         <tr>
           <td><strong>${c.client}</strong><br><small>${c.phone || 'Sin tel'}</small></td>
           <td>${c.description}</td>
-          <td style="color:var(--pastel-rosa); font-weight:bold;">$${Number(c.balance).toFixed(2)}</td>
+          <td style="color:var(--pastel-rosa); font-weight:bold;">$${Number(c.balance || 0).toFixed(2)}</td>
           <td>
             <button onclick="payCredit(${idx})" style="background:var(--pastel-verde); color:#0F3822; border:none; padding:4px 8px; border-radius:6px; font-size:0.75rem; font-weight:bold; cursor:pointer;">Abonar / Liquidar</button>
           </td>
@@ -2001,6 +2003,7 @@
         return;
       }
 
+      if (!Array.isArray(credits)) credits = [];
       credits.push({ id: Date.now(), client: name, phone: phone, description: desc || 'Varios papelería', balance: amount });
       syncCredits();
       renderCreditsList();
@@ -2018,44 +2021,53 @@
         return;
       }
 
-      const clientName = prompt("Ingresa el Nombre del Cliente que pide fiado:");
-      if (!clientName) return;
-      const clientPhone = prompt("Teléfono de contacto (Opcional):") || "";
+      const rawName = prompt("Ingresa el Nombre del Cliente que pide fiado:");
+      if (rawName === null) return;
+      const clientName = rawName.trim() || "Cliente Mostrador";
+      const clientPhone = (prompt("Teléfono de contacto (Opcional):") || "").trim();
 
       const { total } = calculateCartTotals();
       const itemsText = cart.map(i => i.name).join(', ');
 
-      credits.push({
+      if (!Array.isArray(credits)) credits = [];
+      const newCredit = {
         id: Date.now(),
         client: clientName,
         phone: clientPhone,
         description: itemsText,
-        balance: total
-      });
+        balance: Number(total)
+      };
 
-      // Descuenta inventario pero NO suma al efectivo de hoy (se cobrará luego)
+      credits.push(newCredit);
+
       cart.forEach(item => {
         if (item.prodId !== null) {
           const prod = products.find(p => Number(p.id) === Number(item.prodId));
           if (prod && prod.category !== 'servicios' && prod.stock > 0) {
-            prod.stock -= 1;
+            prod.stock = Math.max(0, Number(prod.stock) - 1);
           }
         }
       });
 
       cart = [];
+      document.getElementById('cash-received').value = '';
+      if (document.getElementById('discount-type')) document.getElementById('discount-type').value = 'none';
+      if (document.getElementById('discount-fixed-val')) document.getElementById('discount-fixed-val').value = '0';
+
       syncProductsAndUsers();
       syncCredits();
+      
       updateCartUI();
+      renderProducts();
       renderCreditsList();
-      alert(`📖 Venta a crédito registrada a nombre de "${clientName}" por $${total.toFixed(2)}.`);
+      openModal('credit-modal');
     }
 
     function payCredit(index) {
       const cred = credits[index];
       if (!cred) return;
 
-      const payAmount = prompt(`Saldo adeudado por ${cred.client}: $${cred.balance.toFixed(2)}\n\n¿Cuánto dinero abonará/ingresará a la caja hoy?`, cred.balance);
+      const payAmount = prompt(`Saldo adeudado por ${cred.client}: $${Number(cred.balance).toFixed(2)}\n\n¿Cuánto dinero abonará/ingresará a la caja hoy?`, cred.balance);
       const payment = parseFloat(payAmount);
 
       if (payment && !isNaN(payment) && payment > 0) {
@@ -2064,10 +2076,9 @@
           cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
         }
 
-        // Ingresa el abono a la caja
         cashSessions[currentUser].totalIncome = Number((cashSessions[currentUser].totalIncome || 0) + payment);
         
-        cred.balance -= payment;
+        cred.balance = Number(cred.balance) - payment;
         if (cred.balance <= 0.01) {
           credits.splice(index, 1);
           alert(`🎉 ¡Cuenta de ${cred.client} liquidada por completo!`);
@@ -2082,7 +2093,6 @@
       }
     }
 
-    // TICKET DE ENCARGO / TRABAJO PENDIENTE
     function processPendingJob() {
       if (cart.length === 0) {
         alert('Agrega los productos o impresiones del trabajo al carrito.');
@@ -2146,7 +2156,6 @@
         </div>
       `;
 
-      // Si pagó un anticipo, ingresa a la caja de hoy y descuenta productos
       if (advance > 0) {
         processDeductions(advance);
       } else {
@@ -2166,7 +2175,6 @@
       printWin.close();
     }
 
-    // MÓDULO EXCLUSIVO DE ADMINISTRADOR: ESTADÍSTICAS Y GRÁFICAS
     function openAdminStatsModal() {
       if (!isAdmin) {
         alert('⛔ Acceso exclusivo para el administrador / dueño.');
@@ -2181,12 +2189,10 @@
       let totalExpensesHist = 0;
       const productCounts = {};
 
-      // 1. Procesar Cierres Históricos
       historicalClosures.forEach(closure => {
         totalSalesHist += Number(closure.rawIncome || closure.netCash || 0);
         totalExpensesHist += Number(closure.totalExpenses || 0);
 
-        // Contar productos vendidos
         (closure.salesHistory || []).forEach(sale => {
           (sale.items || []).forEach(item => {
             const itemName = item.name.trim();
@@ -2195,7 +2201,6 @@
         });
       });
 
-      // 2. Incluir también las ventas del turno actual sin cerrar
       for (let u in cashSessions) {
         const currentSales = cashSessions[u].salesHistory || [];
         currentSales.forEach(sale => {
@@ -2210,7 +2215,6 @@
       document.getElementById('stat-expenses-historical').textContent = `$${totalExpensesHist.toFixed(2)}`;
       document.getElementById('stat-closures-count').textContent = `${historicalClosures.length} cierres`;
 
-      // Render Top 5 Productos
       const sortedProducts = Object.keys(productCounts)
         .map(name => ({ name, qty: productCounts[name] }))
         .sort((a, b) => b.qty - a.qty)
@@ -2231,7 +2235,6 @@
         `).join('');
       }
 
-      // Render Historial Acordeón
       const closuresContainer = document.getElementById('closures-history-container');
       if (historicalClosures.length === 0) {
         closuresContainer.innerHTML = '<div style="color:var(--texto-secundario); font-size:0.85rem; padding:10px; text-align:center;">No hay cierres de caja guardados aún.</div>';
@@ -2252,7 +2255,6 @@
         `).join('');
       }
 
-      // Render Gráfica Chart.js
       renderSalesChart();
     }
 
@@ -2304,7 +2306,6 @@
       });
     }
 
-    // CORTE DE CAJA CON DESGLOSE COMPLETO VÍA EMAILJS Y GUARDADO HISTÓRICO
     function openClosureModal() {
       const currentUser = getActiveUser();
       const userSession = cashSessions[currentUser] || { initialCash: 0, totalIncome: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
@@ -2315,7 +2316,7 @@
       const totalExpenses = expensesList.reduce((sum, e) => sum + Number(e.amount), 0);
       const netCash = rawIncome - totalExpenses;
 
-      if (confirm(`¿Estás seguro de cerrar la caja del día (Folio #${currentFolioNum})?\n\nAtendido por: ${currentUser.toUpperCase()}\nVentas Totales: $${rawIncome.toFixed(2)}\nGastos Retirados: -$${totalExpenses.toFixed(2)}\nEfectivo Neto a Entregar: $${netCash.toFixed(2)}\n\nEsto enviará el reporte a tu correo, guardará el histórico en Firebase y aumentará el folio en 1 para el siguiente turno.`)) {
+      if (confirm(`¿Estás seguro de cerrar la caja del día (Folio #${currentFolioNum})?\n\nAtendido por: ${currentUser.toUpperCase()}\nVentas Totales: $${rawIncome.toFixed(2)}\nGastos Retirados: -$${totalExpenses.toFixed(2)}\nEfectivo Neto a Entregar: $${netCash.toFixed(2)}\n\nEsto enviará el reporte a tu correo, guardará el histórico y aumentará el folio en 1 para el siguiente turno.`)) {
         
         const attendanceList = userSession.attendance || [];
         const lastAttendance = attendanceList.length > 0 ? attendanceList[attendanceList.length - 1] : null;
@@ -2328,7 +2329,6 @@
         const closeTimeVal = new Date().toLocaleString();
         const userSalesHistory = userSession.salesHistory || [];
 
-        // Texto plano limpio para EmailJS (sin HTML crudo)
         let formattedSummaryText = "Sin ventas registradas en este turno.";
         if (userSalesHistory.length > 0) {
           formattedSummaryText = userSalesHistory.map(s => {
@@ -2342,7 +2342,6 @@
           formattedExpensesText = expensesList.map(e => ` • ${e.reason} (${e.date}): -$${Number(e.amount).toFixed(2)}`).join('\n');
         }
 
-        // Guardar Cierre en la base de datos de Firebase
         const closureRecord = {
           id: Date.now(),
           folio: currentFolioNum,
@@ -2359,7 +2358,10 @@
         };
 
         historicalClosures.push(closureRecord);
-        db.ref('maki_app/historical_closures').set(historicalClosures);
+        saveLocalBackup();
+        if (firebaseReady && db) {
+          db.ref('maki_app/historical_closures').set(historicalClosures).catch(() => {});
+        }
 
         const templateParams = {
           email: "hervinguillen8@gmail.com",
@@ -2402,3 +2404,9 @@
   </script>
 </body>
 </html>
+```[cite: 1]
+
+### Cómo verificar que ya quedó
+1. Agrega uno o más productos al carrito y presiona **Cargar a Libreta (Vender a Crédito)**[cite: 1].
+2. Escribe el nombre del cliente (y teléfono si deseas) y acepta[cite: 1].
+3. **Verificación:** Se descontará el inventario, se limpiará el carrito y se abrirá automáticamente la ventana de **Libreta Digital** mostrando ya la fila con el cliente, los productos y el monto pendiente sin tener que llenarlo a mano[cite: 1].
