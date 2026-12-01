@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Papelería Maki - Control Empresarial Avanzado</title>
+  <!-- Ícono del navegador / acceso directo (guarda tu logo como logo-maki.png junto a este archivo) -->
+  <link rel="icon" type="image/png" href="logo-maki.png">
+  <link rel="apple-touch-icon" href="logo-maki.png">
   
   <!-- SDK de EmailJS -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -141,7 +144,7 @@
       animation: modalFadeIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    .modal-card.wide-modal { max-width: 780px; }
+    .modal-card.wide-modal { max-width: 820px; }
 
     .modal-card h2 {
       color: var(--pastel-lila);
@@ -154,7 +157,7 @@
       background: var(--navbar-bg);
       color: var(--navbar-text);
       text-align: center;
-      padding: 18px 15px;
+      padding: 14px 18px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -162,25 +165,44 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       transition: background 0.4s ease;
     }
 
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 120px;
+    }
+
+    .brand-logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      background: #FCEECB;
+      flex-shrink: 0;
+    }
+
     .navbar-title { flex: 1; }
-    .navbar h1 { color: var(--navbar-text); font-size: 1.6rem; }
+    .navbar h1 { color: var(--navbar-text); font-size: 1.55rem; }
     .navbar h1 span {
       color: #FF7A00;
       text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
     .theme-toggle-btn {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: var(--navbar-text);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 20px;
       cursor: pointer;
       font-weight: bold;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       backdrop-filter: blur(6px);
       transition: all 0.25s ease;
     }
@@ -193,7 +215,7 @@
       font-size: 0.8rem;
       margin-top: 4px;
       opacity: 0.95;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: var(--navbar-text);
       display: inline-block;
       padding: 3px 12px;
@@ -286,12 +308,12 @@
     .btn-excel { background: var(--pastel-lima); color: #1E4627; }
     .btn-expense { background: var(--pastel-rosa); color: #5C0E18; }
     .btn-credit { background: var(--pastel-amarillo); color: #4A3B00; }
+    .btn-orders { background: linear-gradient(135deg, var(--pastel-cyan) 0%, var(--pastel-lavanda) 100%); color: #161524; }
     .btn-stats { background: linear-gradient(135deg, var(--pastel-lila) 0%, var(--pastel-cyan) 100%); color: #1F1535; }
     .btn-logout { background: var(--pastel-durazno); color: #5C0E18; }
     .btn-whatsapp { background: #25D366; color: #FFFFFF; }
     .btn-combo { background: linear-gradient(135deg, var(--pastel-malva) 0%, var(--pastel-amarillo) 100%); color: #3A1D2B; }
 
-    /* Barra de Productos Frecuentes / Hotkeys */
     .quick-bar {
       background: var(--bg-tarjeta);
       padding: 12px 15px;
@@ -642,10 +664,21 @@
     .cart-item {
       display: flex;
       justify-content: space-between;
-      padding: 8px 0;
+      align-items: flex-start;
+      padding: 10px 0;
       border-bottom: 1px dashed var(--borde-suave);
       font-weight: 500;
       animation: slideInRight 0.25s ease-out;
+    }
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cart-item-subtext {
+      font-size: 0.78rem;
+      color: var(--pastel-lila);
+      font-weight: normal;
     }
 
     .cart-total-box {
@@ -754,6 +787,22 @@
       color: var(--pastel-lila);
     }
 
+    .status-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    .status-pending {
+      background: var(--badge-warning-bg);
+      color: var(--badge-warning-text);
+    }
+    .status-delivered {
+      background: var(--pastel-verde);
+      color: #0F3822;
+    }
+
     .top-products-list {
       list-style: none;
       display: flex;
@@ -833,6 +882,9 @@
   <!-- Modal Inicio de Sesión -->
   <div id="login-overlay" class="modal-overlay" style="display: none;">
     <div class="modal-card">
+      <div style="text-align:center; margin-bottom:10px;">
+        <img src="logo-maki.png" alt="Logo Papelería Maki" class="brand-logo-img" style="width:68px; height:68px; margin:0 auto;">
+      </div>
       <h2>Iniciar Sesión</h2>
       <div class="form-group">
         <label>Usuario:</label>
@@ -911,6 +963,41 @@
           </thead>
           <tbody id="credits-list-body">
             <tr><td colspan="4" style="text-align:center;">No hay cuentas activas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Registro de Encargos / Pedidos Pendientes -->
+  <div id="pending-orders-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card wide-modal">
+      <div class="inventory-header">
+        <h2>📌 Encargos y Pedidos Registrados</h2>
+        <button class="delete-btn" style="padding: 4px 10px;" onclick="closeModal('pending-orders-modal')">✕ Cerrar</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <input type="text" id="orders-search-input" placeholder="Buscar por folio, cliente o producto..." oninput="renderPendingOrders()" style="flex:1; min-width:200px; padding:9px 12px; border-radius:10px; border:1px solid var(--borde-suave); background:var(--bg-secundario); color:var(--texto-principal);">
+        <label style="font-size:0.85rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="show-delivered-orders" onchange="renderPendingOrders()">
+          <span>Mostrar entregados</span>
+        </label>
+      </div>
+
+      <div style="max-height: 380px; overflow-y: auto;">
+        <table class="credit-table">
+          <thead>
+            <tr>
+              <th>Folio / Fecha</th>
+              <th>Cliente</th>
+              <th>Pedido</th>
+              <th>Total / Anticipo / Resta</th>
+              <th>Estado y Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="pending-orders-body">
+            <tr><td colspan="5" style="text-align:center;">No hay encargos registrados.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1016,13 +1103,15 @@
 
   <!-- Header -->
   <header class="navbar">
-    <div style="width: 100px;"></div>
+    <div class="brand-logo-wrap">
+      <img src="logo-maki.png" alt="Logo Papelería Maki" class="brand-logo-img">
+    </div>
     <div class="navbar-title">
       <h1>Papelería <span>Maki</span></h1>
       <p id="system-subtitle" style="font-size:0.85rem; opacity:0.9;">Sistema Empresarial y Punto de Venta</p>
       <div class="sync-status" id="sync-status">🟢 Conectado en Tiempo Real</div>
     </div>
-    <div style="width: 100px; text-align: right;">
+    <div style="min-width: 120px; text-align: right;">
       <button class="theme-toggle-btn" id="theme-btn" onclick="toggleTheme()">🌙 Oscuro</button>
     </div>
   </header>
@@ -1063,6 +1152,7 @@
         <button class="btn-action btn-combo" id="btn-admin-combo" onclick="openComboModal()" style="display: none;">🎁 Crear Combo</button>
         <button class="btn-action btn-expense" onclick="openModal('expense-modal')">💸 Registrar Gasto</button>
         <button class="btn-action btn-credit" onclick="openModal('credit-modal')">📖 Libreta Fiados</button>
+        <button class="btn-action btn-orders" id="btn-view-orders" onclick="openModal('pending-orders-modal')">📌 Ver Encargos (<span id="pending-orders-count">0</span>)</button>
         <button class="btn-action btn-excel" id="btn-export-excel" onclick="exportInventoryExcel()" style="display: none;">📊 Exportar Stock</button>
         <button class="btn-action btn-create" id="btn-admin-create" onclick="toggleSection('new-product-form')" style="display: none;">➕ Surtir Item</button>
         <button class="btn-action btn-users" id="btn-admin-users" onclick="toggleSection('new-user-form')" style="display: none;">👥 Usuarios</button>
@@ -1379,6 +1469,7 @@
     };
     let cashSessions = JSON.parse(localStorage.getItem('maki_sessions_backup') || '{}');
     let credits = JSON.parse(localStorage.getItem('maki_credits_backup') || '[]');
+    let pendingOrders = JSON.parse(localStorage.getItem('maki_orders_backup') || '[]');
     let historicalClosures = JSON.parse(localStorage.getItem('maki_closures_backup') || '[]');
     let loyaltyClients = JSON.parse(localStorage.getItem('maki_loyalty_backup') || '{}');
 
@@ -1394,6 +1485,7 @@
         localStorage.setItem('maki_users_backup', JSON.stringify(users));
         localStorage.setItem('maki_sessions_backup', JSON.stringify(cashSessions));
         localStorage.setItem('maki_credits_backup', JSON.stringify(credits));
+        localStorage.setItem('maki_orders_backup', JSON.stringify(pendingOrders));
         localStorage.setItem('maki_closures_backup', JSON.stringify(historicalClosures));
         localStorage.setItem('maki_loyalty_backup', JSON.stringify(loyaltyClients));
       } catch (e) {}
@@ -1433,6 +1525,8 @@
       document.getElementById(id).style.display = 'flex';
       if (id === 'credit-modal') {
         renderCreditsList();
+      } else if (id === 'pending-orders-modal') {
+        renderPendingOrders();
       }
     }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
@@ -1442,6 +1536,7 @@
       renderProducts();
       renderUsersList();
       renderCreditsList();
+      renderPendingOrders();
       updateDashboard();
 
       const savedUser = localStorage.getItem('maki_active_user');
@@ -1469,6 +1564,13 @@
       saveLocalBackup();
       if (firebaseReady && db) {
         db.ref('maki_app/credits').set(credits).catch(() => {});
+      }
+    }
+
+    function syncPendingOrders() {
+      saveLocalBackup();
+      if (firebaseReady && db) {
+        db.ref('maki_app/pending_orders').set(pendingOrders).catch(() => {});
       }
     }
 
@@ -1527,6 +1629,21 @@
             }
           }
 
+          if (data.pending_orders !== undefined && data.pending_orders !== null) {
+            const remoteOrders = data.pending_orders;
+            let parsedOrders = [];
+            if (Array.isArray(remoteOrders)) {
+              parsedOrders = remoteOrders.filter(Boolean);
+            } else if (typeof remoteOrders === 'object') {
+              for (let key in remoteOrders) {
+                if (remoteOrders[key]) parsedOrders.push(remoteOrders[key]);
+              }
+            }
+            if (parsedOrders.length >= pendingOrders.length) {
+              pendingOrders = parsedOrders;
+            }
+          }
+
           if (data.historical_closures && Array.isArray(data.historical_closures)) {
             historicalClosures = data.historical_closures;
           }
@@ -1539,6 +1656,7 @@
         renderProducts();
         renderUsersList();
         renderCreditsList();
+        renderPendingOrders();
         updateDashboard();
       }, (error) => {
         document.getElementById('sync-status').textContent = "🟡 Modo Local Activo";
@@ -1640,6 +1758,7 @@
       }
       renderProducts();
       renderCreditsList();
+      renderPendingOrders();
       updateDashboard();
     }
 
@@ -1776,6 +1895,10 @@
         }
       }
       document.getElementById('dash-income-total').textContent = `$${currentIncome.toFixed(2)}`;
+
+      const pendingCount = (pendingOrders || []).filter(o => o.status !== 'entregado').length;
+      const countBadge = document.getElementById('pending-orders-count');
+      if (countBadge) countBadge.textContent = pendingCount;
     }
 
     function saveNewProduct() {
@@ -1805,7 +1928,6 @@
       toggleSection('new-product-form');
     }
 
-    // Crear Paquete / Combo Escolar que descuenta componentes
     function openComboModal() {
       if (!isAdmin) return;
       const checklist = document.getElementById('combo-products-checklist');
@@ -1958,10 +2080,21 @@
         let stockDisplay = isService ? 'Servicio Ilimitado' : (isOut ? 'Agotado' : 'Stock: ' + product.stock + ' pzs');
         let stockClass = isOut ? 'out' : (isLowStock ? 'warning' : '');
 
+        let comboSubTextHtml = '';
+        if (product.category === 'combos' && Array.isArray(product.comboProductIds) && product.comboProductIds.length > 0) {
+          const names = products
+            .filter(sub => product.comboProductIds.includes(Number(sub.id)))
+            .map(sub => `${sub.icon} ${sub.name}`);
+          if (names.length > 0) {
+            comboSubTextHtml = `<div style="font-size:0.75rem; color:var(--pastel-lila); margin-bottom:6px;">Incluye: ${names.join(', ')}</div>`;
+          }
+        }
+
         card.innerHTML = `
           <div class="product-icon">${product.icon}</div>
           <div class="product-title">${product.name}</div>
           <div class="product-price">$${Number(product.price).toFixed(2)}</div>
+          ${comboSubTextHtml}
           ${isAdmin && !isService ? `<div class="product-cost-tag">Costo: $${Number(product.cost || 0).toFixed(2)}</div>` : ''}
           <div class="product-stock ${stockClass}">
             ${isLowStock ? '⚠️ ' : ''}${stockDisplay}
@@ -1982,7 +2115,6 @@
       updateDashboard();
     }
 
-    // Lectura automática con pistola lectora de código de barras (Enter)
     function handleBarcodeEnter(event) {
       if (event.key === 'Enter' && !isAdmin) {
         const code = event.target.value.trim().toLowerCase();
@@ -1997,7 +2129,7 @@
     }
 
     function quickAddService(name, unitPrice, count) {
-      cart.push({ prodId: null, name: `${name} (${count} ud)`, price: unitPrice * count, cost: 0 });
+      cart.push({ prodId: null, name: `${name} (${count} ud)`, price: unitPrice * count, cost: 0, subText: null });
       updateCartUI();
     }
 
@@ -2029,11 +2161,22 @@
         return;
       }
 
+      let subText = null;
+      if (prod.category === 'combos' && Array.isArray(prod.comboProductIds) && prod.comboProductIds.length > 0) {
+        const componentsNames = products
+          .filter(sub => prod.comboProductIds.includes(Number(sub.id)))
+          .map(sub => `${sub.icon} ${sub.name}`);
+        if (componentsNames.length > 0) {
+          subText = `Incluye: ${componentsNames.join(', ')}`;
+        }
+      }
+
       cart.push({
         prodId: prod.id,
         name: prod.name,
         price: Number(prod.price),
         cost: Number(prod.cost || 0),
+        subText: subText,
         comboProductIds: prod.comboProductIds || null
       });
       updateCartUI();
@@ -2077,7 +2220,7 @@
         labelExtra = ' -5% Mayoreo';
       }
 
-      cart.push({ prodId: null, name: `${optionName} (${count} uds${labelExtra})`, price: Number(subtotal.toFixed(2)), cost: 0 });
+      cart.push({ prodId: null, name: `${optionName} (${count} uds${labelExtra})`, price: Number(subtotal.toFixed(2)), cost: 0, subText: null });
       document.getElementById('page-count').value = '1';
       updateVolumeHint();
       updateCartUI();
@@ -2100,7 +2243,7 @@
         desc = `Enmicado ${size.toUpperCase()} (${qty} pzs)`;
       }
 
-      cart.push({ prodId: null, name: desc, price: Number(total.toFixed(2)), cost: 0 });
+      cart.push({ prodId: null, name: desc, price: Number(total.toFixed(2)), cost: 0, subText: null });
       updateCartUI();
     }
 
@@ -2111,7 +2254,7 @@
         alert('Ingresa una tarifa válida para el servicio de diseño o trámite.');
         return;
       }
-      cart.push({ prodId: null, name: `${svcName}`, price: Number(price.toFixed(2)), cost: 0 });
+      cart.push({ prodId: null, name: `${svcName}`, price: Number(price.toFixed(2)), cost: 0, subText: null });
       document.getElementById('design-price').value = '';
       updateCartUI();
     }
@@ -2174,7 +2317,10 @@
         const li = document.createElement('li');
         li.className = 'cart-item';
         li.innerHTML = `
-          <span>${item.name}</span>
+          <div class="cart-item-details">
+            <span>${item.name}</span>
+            ${item.subText ? `<span class="cart-item-subtext">↳ ${item.subText}</span>` : ''}
+          </div>
           <span>$${item.price.toFixed(2)} <button onclick="removeFromCart(${index})" style="color:var(--pastel-rosa); background:none; border:none; cursor:pointer; font-weight:bold; margin-left:6px;">✕</button></span>
         `;
         list.appendChild(li);
@@ -2225,7 +2371,8 @@
       let totalSaleCost = 0;
       
       cart.forEach(item => {
-        itemsList.push({ name: item.name, price: item.price });
+        const itemFullName = item.subText ? `${item.name} (${item.subText})` : item.name;
+        itemsList.push({ name: itemFullName, price: item.price });
         totalSaleCost += Number(item.cost || 0);
 
         if (item.prodId !== null) {
@@ -2245,7 +2392,6 @@
         }
       });
 
-      // Recalcular stock de combos si se vendió un componente
       products.forEach(p => {
         if (p.category === 'combos' && Array.isArray(p.comboProductIds) && p.comboProductIds.length > 0) {
           const components = products.filter(sp => p.comboProductIds.includes(Number(sp.id)));
@@ -2255,7 +2401,6 @@
         }
       });
 
-      // Sumar puntos de cliente frecuente (1 punto por cada $10)
       const phoneClean = (document.getElementById('loyalty-phone')?.value || '').replace(/\D/g, '');
       if (phoneClean.length >= 7 && totalSale > 0) {
         const earnedPts = Math.max(1, Math.floor(totalSale / 10));
@@ -2335,6 +2480,9 @@
 
       let ticketContent = `
         <div style="font-family: monospace; width: 280px; padding: 10px; color: #000; animation: ticketPrint 0.6s ease-out; transform-origin: top center;">
+          <div style="text-align:center; margin-bottom:4px;">
+            <img src="logo-maki.png" alt="Papelería Maki" style="width:52px; height:52px; object-fit:cover; border-radius:10px;">
+          </div>
           <h2 style="text-align: center; margin-bottom: 2px;">PAPELERÍA MAKI</h2>
           <p style="text-align: center; font-size: 0.8rem; margin-bottom: 10px;">Ticket de Venta Directa<br>${now.toLocaleDateString()} ${now.toLocaleTimeString()}</p>
           <hr style="border-top: 1px dashed #000;">
@@ -2343,13 +2491,16 @@
       let waLines = [`*PAPELERÍA MAKI* - Ticket de Compra`, `Fecha: ${now.toLocaleDateString()}`, `----------------`];
 
       cart.forEach(item => {
+        const displayName = item.subText ? `${item.name}<br><small style="font-size:0.75rem;">↳ ${item.subText}</small>` : item.name;
+        const displayWaName = item.subText ? `${item.name} (${item.subText})` : item.name;
+
         ticketContent += `
           <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin: 4px 0;">
-            <span>${item.name}</span>
+            <span>${displayName}</span>
             <span>$${item.price.toFixed(2)}</span>
           </div>
         `;
-        waLines.push(`• ${item.name}: $${item.price.toFixed(2)}`);
+        waLines.push(`• ${displayWaName}: $${item.price.toFixed(2)}`);
       });
 
       ticketContent += `
@@ -2423,7 +2574,6 @@
       alert(`💸 Gasto registrado: -$${amount.toFixed(2)} (${reason}). Se descontó de la caja.`);
     }
 
-    // MÓDULO DE FIADOS / LIBRETA DIGITAL AUTOMÁTICO + COBRO WHATSAPP
     function renderCreditsList() {
       const tbody = document.getElementById('credits-list-body');
       if (!tbody) return;
@@ -2488,7 +2638,7 @@
       const clientPhone = (prompt("Teléfono de contacto (Opcional):") || "").trim();
 
       const { total } = calculateCartTotals();
-      const itemsText = cart.map(i => i.name).join(', ');
+      const itemsText = cart.map(i => i.subText ? `${i.name} (${i.subText})` : i.name).join(', ');
 
       if (!Array.isArray(credits)) credits = [];
       const newCredit = {
@@ -2564,6 +2714,121 @@
       }
     }
 
+    function renderPendingOrders() {
+      const tbody = document.getElementById('pending-orders-body');
+      if (!tbody) return;
+
+      const query = (document.getElementById('orders-search-input')?.value || '').toLowerCase().trim();
+      const showDelivered = Boolean(document.getElementById('show-delivered-orders')?.checked);
+
+      if (!Array.isArray(pendingOrders)) pendingOrders = [];
+
+      const filtered = pendingOrders.filter(o => {
+        if (!showDelivered && o.status === 'entregado') return false;
+        if (!query) return true;
+        const hay = `${o.folio} ${o.client} ${o.phone || ''} ${o.summary || ''}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:14px;">No hay encargos para mostrar.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice().reverse().map(order => {
+        const isDelivered = order.status === 'entregado';
+        const remaining = Number(order.remaining || 0);
+        const badgeHtml = isDelivered
+          ? `<span class="status-badge status-delivered">✅ Entregado</span>`
+          : `<span class="status-badge status-pending">⏳ Pendiente</span>`;
+
+        const deliverBtn = !isDelivered
+          ? `<button onclick="deliverOrder(${order.id})" style="background:var(--pastel-verde); color:#0F3822; border:none; padding:5px 9px; border-radius:7px; font-size:0.75rem; font-weight:bold; cursor:pointer;">Cobrar/Entregar</button>`
+          : '';
+
+        const waBtn = `<button onclick="notifyOrderReadyWhatsApp(${order.id})" style="background:#25D366; color:#fff; border:none; padding:5px 9px; border-radius:7px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📲 Avisar</button>`;
+
+        return `
+          <tr>
+            <td><strong>#${order.folio}</strong><br><small>${order.date}</small><br><small>Por: ${order.createdBy || 'N/A'}</small></td>
+            <td><strong>${order.client}</strong><br><small>${order.phone || 'Sin tel'}</small></td>
+            <td style="max-width:220px;">${order.summary}</td>
+            <td>
+              Total: <b>$${Number(order.total || 0).toFixed(2)}</b><br>
+              Anticipo: $${Number(order.advance || 0).toFixed(2)}<br>
+              Resta: <b style="color:${remaining > 0 ? 'var(--pastel-rosa)' : 'var(--pastel-verde)'};">$${remaining.toFixed(2)}</b>
+            </td>
+            <td>
+              <div style="margin-bottom:5px;">${badgeHtml}</div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                ${deliverBtn}
+                ${waBtn}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function deliverOrder(orderId) {
+      const idx = pendingOrders.findIndex(o => Number(o.id) === Number(orderId));
+      if (idx === -1) return;
+      const order = pendingOrders[idx];
+      if (order.status === 'entregado') return;
+
+      const remaining = Number(order.remaining || 0);
+      let finalPayment = 0;
+
+      if (remaining > 0) {
+        const inputVal = prompt(`Entregar encargo #${order.folio} de ${order.client}.\nSaldo restante por cobrar: $${remaining.toFixed(2)}\n\n¿Cuánto efectivo ingresa hoy a caja?`, remaining.toFixed(2));
+        if (inputVal === null) return;
+        finalPayment = parseFloat(inputVal);
+        if (isNaN(finalPayment) || finalPayment < 0) {
+          alert('Monto no válido.');
+          return;
+        }
+      } else {
+        if (!confirm(`¿Marcar el encargo #${order.folio} de ${order.client} como entregado?`)) return;
+      }
+
+      if (finalPayment > 0) {
+        const currentUser = getActiveUser();
+        if (!cashSessions[currentUser]) {
+          cashSessions[currentUser] = { initialCash: 0, totalIncome: 0, totalProfit: 0, salesHistory: [], expenses: [], attendance: [], folio: 1 };
+        }
+        cashSessions[currentUser].totalIncome = Number((cashSessions[currentUser].totalIncome || 0) + finalPayment);
+        cashSessions[currentUser].totalProfit = Number((cashSessions[currentUser].totalProfit || 0) + finalPayment);
+        if (!cashSessions[currentUser].salesHistory) cashSessions[currentUser].salesHistory = [];
+        cashSessions[currentUser].salesHistory.push({
+          date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+          items: [{ name: `Liquidación Encargo #${order.folio} (${order.client})`, price: finalPayment }],
+          total: finalPayment,
+          profit: finalPayment
+        });
+        syncUserSession(currentUser);
+      }
+
+      order.remaining = Math.max(0, Number((remaining - finalPayment).toFixed(2)));
+      order.status = 'entregado';
+      order.deliveredAt = new Date().toLocaleString();
+
+      syncPendingOrders();
+      renderPendingOrders();
+      updateDashboard();
+      alert(`✅ Encargo #${order.folio} marcado como entregado.`);
+    }
+
+    function notifyOrderReadyWhatsApp(orderId) {
+      const order = pendingOrders.find(o => Number(o.id) === Number(orderId));
+      if (!order) return;
+      const msg = [
+        `Hola ${order.client}, te saludamos de *Papelería Maki*.`,
+        `Tu encargo *#${order.folio}* (${order.summary}) ya está listo.`,
+        `Saldo pendiente por pagar al recoger: *$${Number(order.remaining || 0).toFixed(2)}*.`
+      ].join('\n');
+      sendWhatsAppMessage(order.phone, msg);
+    }
+
     function processPendingJob(sendViaWhatsApp = false) {
       if (cart.length === 0) {
         alert('Agrega los productos o impresiones del trabajo al carrito.');
@@ -2588,9 +2853,14 @@
       const pendingBalance = total - advance;
       const now = new Date();
       const jobFolio = Math.floor(1000 + Math.random() * 9000);
+      const detailLines = cart.map(item => `• ${item.subText ? `${item.name} (${item.subText})` : item.name}: $${item.price.toFixed(2)}`);
+      const summaryText = cart.map(item => item.subText ? `${item.name} (${item.subText})` : item.name).join(', ');
 
       let ticketContent = `
         <div style="font-family: monospace; width: 280px; padding: 10px; color: #000; animation: ticketPrint 0.6s ease-out; transform-origin: top center;">
+          <div style="text-align:center; margin-bottom:4px;">
+            <img src="logo-maki.png" alt="Papelería Maki" style="width:52px; height:52px; object-fit:cover; border-radius:10px;">
+          </div>
           <h2 style="text-align: center; margin-bottom: 2px;">PAPELERÍA MAKI</h2>
           <h3 style="text-align: center; margin-bottom: 6px;">COMPROBANTE DE ENCARGO</h3>
           <p style="font-size: 0.8rem; margin-bottom: 8px;">
@@ -2603,11 +2873,11 @@
           <p style="font-size: 0.8rem; font-weight: bold; margin-top: 4px;">Detalle del Encargo:</p>
       `;
 
-      const detailLines = cart.map(item => `• ${item.name}: $${item.price.toFixed(2)}`);
       cart.forEach(item => {
+        const displayName = item.subText ? `${item.name}<br><small style="font-size:0.75rem;">↳ ${item.subText}</small>` : item.name;
         ticketContent += `
           <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin: 3px 0;">
-            <span>${item.name}</span>
+            <span>${displayName}</span>
             <span>$${item.price.toFixed(2)}</span>
           </div>
         `;
@@ -2628,11 +2898,31 @@
         </div>
       `;
 
+      if (!Array.isArray(pendingOrders)) pendingOrders = [];
+      pendingOrders.push({
+        id: Date.now(),
+        folio: jobFolio,
+        date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+        createdBy: getActiveUser().toUpperCase(),
+        client: clientName,
+        phone: clientPhone,
+        summary: summaryText,
+        items: detailLines,
+        total: Number(total.toFixed(2)),
+        advance: Number(advance.toFixed(2)),
+        remaining: Number(pendingBalance.toFixed(2)),
+        status: 'pendiente'
+      });
+      syncPendingOrders();
+
       if (advance > 0) {
         processDeductions(advance);
       } else {
         processDeductions(0);
       }
+
+      renderPendingOrders();
+      updateDashboard();
 
       if (sendViaWhatsApp) {
         const waMsg = [
