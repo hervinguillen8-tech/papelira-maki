@@ -1006,6 +1006,58 @@
     .ret-sale header { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; margin-bottom: 6px; }
     .ret-sale li { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; padding: 3px 0; list-style: none; }
     #list-text { width: 100%; min-height: 140px; padding: 12px; border-radius: 14px; border: 2px solid var(--borde-suave); background: var(--bg-secundario); color: var(--texto-principal); font-size: 1rem; }
+
+    /* ===== Módulo Inventario ===== */
+    .inv-card { max-width: 1020px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .inv-head { background: var(--navbar-bg); color: var(--navbar-text); padding: 12px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 3px solid rgba(90,45,37,.12); }
+    .inv-head img { width: 46px; height: 46px; object-fit: contain; }
+    .inv-head h2 { margin: 0; color: var(--navbar-text); text-align: left; font-size: 1.05rem; flex: 1; letter-spacing: .6px; }
+    .inv-head h2 small { display: block; font-size: .72rem; opacity: .75; letter-spacing: 1px; font-weight: 700; }
+    .inv-head .btn-action { padding: 7px 11px; font-size: .78rem; }
+    .inv-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 16px; background: var(--bg-secundario); border-bottom: 1px solid var(--borde-suave); }
+    .inv-tabs button { border: 2px solid var(--borde-suave); background: var(--bg-tarjeta); color: var(--texto-principal); border-radius: 999px; padding: 7px 16px; font-weight: 800; font-size: .85rem; cursor: pointer; transition: all .18s ease; }
+    .inv-tabs button.active, .inv-tabs button:hover { background: var(--pastel-lila); color: #3B1B14; border-color: transparent; }
+    .inv-body { padding: 16px; overflow-y: auto; max-height: 68vh; }
+    .inv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .inv-kpi { background: var(--bg-secundario); border-radius: 16px; padding: 10px 12px; border-top: 5px solid var(--pastel-lila); }
+    .inv-kpi small { color: var(--texto-secundario); font-weight: 700; font-size: .75rem; display: block; }
+    .inv-kpi b { font-size: 1.25rem; font-weight: 800; }
+    .inv-kpi.g { border-top-color: #7BC98F; } .inv-kpi.r { border-top-color: #F08A84; } .inv-kpi.y { border-top-color: #F2C94C; }
+    .inv-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .inv-chart { background: var(--bg-tarjeta); border: 1px solid var(--borde-suave); border-radius: 14px; overflow: hidden; }
+    .inv-chart-title, .inv-band { background: #5A2D25; color: #FFF6EC; font-weight: 800; text-align: center; padding: 7px; font-size: .8rem; letter-spacing: .6px; text-transform: uppercase; }
+    .inv-band { border-radius: 12px 12px 0 0; margin-top: 4px; }
+    .inv-chart-box { position: relative; height: 190px; padding: 8px; }
+    .inv-search { width: 100%; padding: 11px 14px; border-radius: 14px; border: 2px solid var(--borde-suave); background: var(--bg-tarjeta); color: var(--texto-principal); font-size: .95rem; margin-bottom: 10px; }
+    .inv-tbl-wrap { overflow-x: auto; border: 1px solid var(--borde-suave); border-top: 0; border-radius: 0 0 12px 12px; }
+    .inv-tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .inv-tbl th { background: var(--bg-secundario); color: var(--acento-texto); padding: 8px; text-align: left; white-space: nowrap; border-bottom: 2px solid var(--borde-suave); }
+    .inv-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--borde-suave); }
+    .inv-tbl tr.cat td { background: var(--bg-secundario); font-weight: 800; color: var(--acento-texto); }
+    .mv { display: inline-block; font-weight: 800; border-radius: 999px; padding: 2px 10px; font-size: .8rem; }
+    .mv.up { background: #BFE3B4; color: #0F3822; } .mv.down { background: #FFB7B2; color: #5C0E18; }
+    .st { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .75rem; font-weight: 800; }
+    .st.ok { background: #BFE3B4; color: #0F3822; } .st.low { background: #FAF0CA; color: #856404; } .st.out { background: #FFB7B2; color: #5C0E18; }
+    .inv-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid var(--borde-suave); border-radius: 16px; margin-bottom: 8px; background: var(--bg-tarjeta); transition: border-color .18s ease, background-color .18s ease; flex-wrap: wrap; }
+    .inv-row.ok { border-color: #7BC98F; background: rgba(191,227,180,.25); }
+    .inv-row.falta { border-color: #F08A84; background: rgba(255,183,178,.25); }
+    .inv-ic { font-size: 1.7rem; width: 46px; height: 46px; display: grid; place-items: center; background: var(--bg-secundario); border-radius: 14px; flex-shrink: 0; }
+    .inv-info { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 2px; }
+    .inv-info small { color: var(--texto-secundario); }
+    .inv-act { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .inv-ok, .inv-no { border: 0; border-radius: 12px; padding: 10px 16px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: transform .15s ease, filter .15s ease; }
+    .inv-ok { background: #BFE3B4; color: #17612F; } .inv-ok.on { background: #2F9E55; color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    .inv-no { background: #FAF0CA; color: #8A5A00; } .inv-no.on { background: #E0524A; color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    .inv-ok:hover, .inv-no:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .inv-miss { display: flex; align-items: center; gap: 6px; font-weight: 800; color: #B23A32; font-size: .85rem; }
+    .inv-miss input, .inv-qty-in { width: 64px; padding: 8px; border-radius: 10px; border: 2px solid var(--borde-suave); background: var(--bg-secundario); color: var(--texto-principal); font-weight: 800; text-align: center; }
+    .inv-pm { width: 38px; height: 38px; border-radius: 12px; border: 0; font-weight: 800; font-size: 1.2rem; cursor: pointer; }
+    .inv-pm.plus { background: #BFE3B4; color: #17612F; } .inv-pm.minus { background: #FFB7B2; color: #8A1F1A; }
+    .inv-prog { background: var(--bg-secundario); border-radius: 999px; height: 12px; overflow: hidden; margin: 6px 0 12px; }
+    .inv-prog i { display: block; height: 100%; background: linear-gradient(90deg, #7BC98F, #2F9E55); transition: width .3s ease; }
+    .inv-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .inv-conteo { border: 2px solid var(--borde-suave); border-radius: 16px; padding: 12px; margin-bottom: 10px; background: var(--bg-tarjeta); }
+    @media (max-width: 600px) { .inv-head h2 { font-size: .9rem; } .inv-body { padding: 10px; } }
   </style>
 </head>
 <body>
@@ -1284,7 +1336,7 @@
         <button class="btn-action btn-expense" onclick="openModal('expense-modal')">💸 Registrar Gasto</button>
         <button class="btn-action btn-credit" onclick="openModal('credit-modal')">📖 Libreta Fiados</button>
         <button class="btn-action btn-orders" id="btn-view-orders" onclick="openModal('pending-orders-modal')">📌 Ver Encargos (<span id="pending-orders-count">0</span>)</button>
-        <button class="btn-action btn-excel" id="btn-export-excel" onclick="exportInventoryExcel()" style="display: none;">📊 Exportar Stock</button>
+        <button class="btn-action btn-excel" id="btn-export-excel" onclick="openInventory()" style="display: none;">📦 Inventario</button>
         <button class="btn-action btn-create" id="btn-admin-create" onclick="toggleSection('new-product-form')" style="display: none;">➕ Surtir Item</button>
         <button class="btn-action btn-users" id="btn-admin-users" onclick="toggleSection('new-user-form')" style="display: none;">👥 Usuarios</button>
         <button class="btn-action btn-logout" onclick="logoutSession()">🚪 Salir</button>
@@ -1597,7 +1649,7 @@
 
     let products = JSON.parse(localStorage.getItem('maki_products_backup') || 'null') || defaultProducts;
     let users = JSON.parse(localStorage.getItem('maki_users_backup') || 'null') || { 
-      "hervin": { pass: "123", role: "admin" }, 
+      "hervin": { pass: "hervin21", role: "admin" }, 
       "hiromi": { pass: "123", role: "vendedor" } 
     };
     let cashSessions = JSON.parse(localStorage.getItem('maki_sessions_backup') || '{}');
@@ -3783,6 +3835,204 @@
   g('install-btn').onclick = () => { if (ip) { ip.prompt(); ip = null; g('install-btn').style.display = 'none'; } };
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   payChange(); strips();
+})();
+</script>
+
+<div id="inv-modal" class="modal-overlay" style="display:none"><div class="modal-card wide-modal inv-card">
+  <div class="inv-head">
+    <img id="inv-logo" alt="Logo Papelería Maki">
+    <h2>CONTROL DE INVENTARIO<small>DASHBOARD · PAPELERÍA MAKI</small></h2>
+    <button class="btn-action btn-excel" onclick="invExport(false)">⬇ Excel</button>
+    <button class="btn-action btn-excel" onclick="invExport(true)">⬇ CSV</button>
+    <button class="delete-btn" style="padding:6px 12px" onclick="closeModal('inv-modal')">✕ Cerrar</button>
+  </div>
+  <div id="inv-tabs" class="inv-tabs"></div>
+  <div id="inv-body" class="inv-body"></div>
+</div></div>
+<script>
+(function () {
+  const g = id => document.getElementById(id);
+  const money = n => '$' + Number(n || 0).toFixed(2);
+  const CAT = { papeleria: 'Papelería', computo: 'Cómputo / Accesorios' };
+  let invLog = [], invChecks = [], tab = 'resumen', charts = {};
+  try { invLog = JSON.parse(localStorage.getItem('maki_invlog') || '[]'); } catch (e) {}
+  try { invChecks = JSON.parse(localStorage.getItem('maki_invchecks') || '[]'); } catch (e) {}
+  const toast = m => { const t = g('toast') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'toast' })); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+  const phys = () => products.filter(p => p.category !== 'servicios' && p.category !== 'combos');
+  const arr = v => (Array.isArray(v) ? v : Object.values(v || {})).filter(Boolean);
+
+  function persist() {
+    invLog = invLog.slice(-1000); invChecks = invChecks.slice(-60);
+    try { localStorage.setItem('maki_invlog', JSON.stringify(invLog)); localStorage.setItem('maki_invchecks', JSON.stringify(invChecks)); } catch (e) {}
+    if (firebaseReady && db) { db.ref('maki_app/inv_log').set(invLog).catch(() => {}); db.ref('maki_app/inv_checks').set(invChecks).catch(() => {}); }
+  }
+  if (firebaseReady && db) {
+    db.ref('maki_app/inv_log').on('value', s => { const v = arr(s.val()); if (v.length >= invLog.length) { invLog = v; try { localStorage.setItem('maki_invlog', JSON.stringify(invLog)); } catch (e) {} relive(); } });
+    db.ref('maki_app/inv_checks').on('value', s => { const v = arr(s.val()); if (v.length >= invChecks.length) { invChecks = v; try { localStorage.setItem('maki_invchecks', JSON.stringify(invChecks)); } catch (e) {} relive(); } });
+  }
+  const isOpen = () => g('inv-modal').style.display === 'flex';
+  function relive() { if (isOpen() && tab !== 'conteo') render(); }
+
+  /* ---- Registro de movimientos (+ verde / − rojo) ---- */
+  function addLog(p, delta, reason) {
+    invLog.push({ id: Date.now() + Math.random(), ts: Date.now(), prodId: p.id, name: p.name, icon: p.icon, delta, reason, by: (typeof getActiveUser === 'function' ? getActiveUser() : '').toUpperCase() });
+  }
+  const snap = () => { const m = {}; phys().forEach(p => m[p.id] = { id: p.id, s: Number(p.stock), name: p.name, icon: p.icon }); return m; };
+  function diffLog(b, reason) {
+    const a = snap(); let ch = false;
+    Object.keys(a).forEach(id => { const x = a[id], o = b[id];
+      if (!o) { if (x.s) { addLog(x, x.s, 'Producto nuevo'); ch = true; } }
+      else if (x.s !== o.s) { addLog(x, x.s - o.s, reason); ch = true; } });
+    Object.keys(b).forEach(id => { if (!a[id] && b[id].s) { addLog(b[id], -b[id].s, 'Producto eliminado'); ch = true; } });
+    if (ch) persist();
+  }
+  const track = (n, reason) => { const o = window[n]; window[n] = function (...a) { const b = snap(), r = o.apply(this, a); diffLog(b, reason); relive(); return r; }; };
+  track('processDeductions', 'Venta'); track('checkoutCreditSale', 'Venta a crédito'); track('saveNewProduct', 'Surtido');
+  track('deleteProduct', 'Baja de producto'); track('editStock', 'Ajuste de stock'); track('returnItems', 'Devolución');
+
+  function combos() { products.forEach(c => { if (c.category === 'combos' && Array.isArray(c.comboProductIds)) { const k = products.filter(s => c.comboProductIds.includes(Number(s.id))); if (k.length) c.stock = Math.max(0, Math.min(...k.map(x => Number(x.stock || 0)))); } }); }
+
+  /* ---- Utilidades de datos ---- */
+  const stats = () => { const m = {}; invLog.forEach(l => { const o = m[l.prodId] = m[l.prodId] || { in: 0, out: 0, last: null }; if (l.delta > 0) o.in += l.delta; else o.out += -l.delta; o.last = l; }); return m; };
+  const status = p => Number(p.stock) <= 0 ? ['out', 'Agotado'] : Number(p.stock) <= 5 ? ['low', 'Bajo'] : ['ok', 'OK'];
+  const mvBadge = l => l ? `<span class="mv ${l.delta > 0 ? 'up' : 'down'}" title="${esc(l.reason)} · ${esc(new Date(l.ts).toLocaleDateString())}">${l.delta > 0 ? '+' : '−'}${Math.abs(l.delta)}</span>` : '<span class="muted" style="padding:0">—</span>';
+  const fl = () => { const q = ((g('inv-q') || {}).value || '').toLowerCase().trim(); return phys().filter(p => !q || p.name.toLowerCase().includes(q) || String(p.barcode || '').toLowerCase().includes(q)).sort((a, b) => (a.category + a.name).localeCompare(b.category + b.name)); };
+  const search = () => '<input id="inv-q" class="inv-search" placeholder="🔍 Buscar producto o código de barras..." oninput="invFilter()">';
+  const pending = () => invChecks.reduce((a, c) => a + (c.missing || []).filter(m => !m.applied).length, 0);
+
+  /* ---- Sesión de conteo (vendedor) ---- */
+  const skey = () => 'maki_invsess_' + getActiveUser();
+  const getSess = () => { try { return JSON.parse(localStorage.getItem(skey()) || 'null') || { items: {} }; } catch (e) { return { items: {} }; } };
+  const putSess = s => { try { localStorage.setItem(skey(), JSON.stringify(s)); } catch (e) {} };
+
+  const V = {
+    resumen: {
+      head() {
+        const P = phys(), units = P.reduce((a, p) => a + Number(p.stock), 0), low = P.filter(p => p.stock <= 5).length, t0 = new Date().setHours(0, 0, 0, 0);
+        const inT = invLog.filter(l => l.ts >= t0 && l.delta > 0).reduce((a, l) => a + l.delta, 0), outT = invLog.filter(l => l.ts >= t0 && l.delta < 0).reduce((a, l) => a - l.delta, 0);
+        const val = P.reduce((a, p) => a + p.price * p.stock, 0), cost = P.reduce((a, p) => a + Number(p.cost || 0) * p.stock, 0);
+        let k = `<div class="inv-kpi"><small>Tipos de producto</small><b>${P.length}</b></div><div class="inv-kpi"><small>Unidades en stock</small><b>${units}</b></div><div class="inv-kpi y"><small>Por reordenar</small><b>${low}</b></div><div class="inv-kpi g"><small>Entradas hoy</small><b>+${inT}</b></div><div class="inv-kpi r"><small>Salidas hoy</small><b>−${outT}</b></div>`;
+        if (isAdmin) k += `<div class="inv-kpi"><small>Valor inventario</small><b>${money(val)}</b></div><div class="inv-kpi g"><small>Ganancia potencial</small><b>${money(Math.max(0, val - cost))}</b></div><div class="inv-kpi r"><small>Faltantes sin ajustar</small><b>${pending()}</b></div>`;
+        return `<div class="inv-kpis">${k}</div><div class="inv-charts"><div class="inv-chart"><div class="inv-chart-title">Stock por categoría</div><div class="inv-chart-box"><canvas id="invC1"></canvas></div></div><div class="inv-chart"><div class="inv-chart-title">Entradas vs salidas · 7 días</div><div class="inv-chart-box"><canvas id="invC2"></canvas></div></div></div><div class="inv-band">Reporte general de inventario</div>` + search();
+      },
+      list() {
+        const st = stats(), l = fl(); if (!l.length) return '<p class="empty">No encontramos productos con esa búsqueda.</p>';
+        let cat = '', rows = '';
+        l.forEach(p => { if (p.category !== cat) { cat = p.category; rows += `<tr class="cat"><td colspan="${isAdmin ? 10 : 6}">${CAT[cat] || cat}</td></tr>`; }
+          const s = st[p.id] || { in: 0, out: 0 }, S = status(p);
+          rows += `<tr><td>${p.icon} ${esc(p.name)}</td><td style="color:#2F9E55;font-weight:800">+${s.in}</td><td style="color:#E0524A;font-weight:800">−${s.out}</td><td><b>${p.stock}</b></td><td><span class="st ${S[0]}">${S[1]}</span></td><td>${mvBadge(s.last)}</td>` + (isAdmin ? `<td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${money(p.price * p.stock)}</td><td>${money((p.price - p.cost) * p.stock)}</td>` : '') + '</tr>'; });
+        return `<div class="inv-tbl-wrap"><table class="inv-tbl"><thead><tr><th>Producto</th><th>Entradas</th><th>Salidas</th><th>Stock</th><th>Estado</th><th>Último mov.</th>${isAdmin ? '<th>Costo</th><th>Precio</th><th>Valor inv.</th><th>Ganancia</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+    },
+    productos: {
+      head() { return `<div class="inv-toolbar"><b>Cantidad a mover:</b><input id="inv-qty" class="inv-qty-in" type="number" min="1" value="1"><button class="btn-action btn-create" onclick="invNew()">➕ Producto nuevo</button></div><p class="muted" style="text-align:left;padding:0 0 8px">Usa ➕ para entradas (+ verde) y ➖ para salidas (− rojo). Todo queda en Movimientos.</p>` + search(); },
+      list() {
+        const st = stats(), l = fl(); if (!l.length) return '<p class="empty">No encontramos productos con esa búsqueda.</p>';
+        return l.map(p => { const S = status(p);
+          return `<div class="inv-row"><div class="inv-ic">${p.icon}</div><div class="inv-info"><b>${esc(p.name)}</b><small>${CAT[p.category] || ''} · Stock: <b>${p.stock}</b> pzs <span class="st ${S[0]}">${S[1]}</span></small></div><div class="inv-act">${mvBadge((st[p.id] || {}).last)}<button class="inv-pm minus" onclick="invAdj(${p.id},-1)" aria-label="Quitar">−</button><button class="inv-pm plus" onclick="invAdj(${p.id},1)" aria-label="Agregar">+</button></div></div>`; }).join('');
+      }
+    },
+    mov: {
+      head() { return '<div class="inv-band">Movimientos de inventario (últimos 100)</div>'; },
+      list() {
+        const l = invLog.slice(-100).reverse(); if (!l.length) return '<p class="empty">Aún no hay movimientos. Cada entrada, salida o venta aparecerá aquí.</p>';
+        return `<div class="inv-tbl-wrap"><table class="inv-tbl"><thead><tr><th>Fecha</th><th>Producto</th><th>Mov.</th><th>Motivo</th><th>Por</th></tr></thead><tbody>${l.map(x => `<tr><td>${esc(new Date(x.ts).toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }))}</td><td>${x.icon || ''} ${esc(x.name)}</td><td>${mvBadge(x)}</td><td>${esc(x.reason)}</td><td>${esc(x.by)}</td></tr>`).join('')}</tbody></table></div>`;
+      }
+    },
+    conteo: {
+      head() { return `<div id="inv-prog-box"></div><div class="inv-toolbar"><button class="btn-action btn-create" onclick="invAllOk()">✔ Marcar pendientes como completos</button><button class="btn-action btn-orders" onclick="invFinish()">🏁 Finalizar conteo</button></div>` + search(); },
+      list() {
+        const s = getSess(), l = fl(); if (!l.length) return '<p class="empty">No encontramos productos con esa búsqueda.</p>';
+        return l.map(p => { const x = s.items[p.id];
+          return `<div class="inv-row ${x ? x.st : ''}"><div class="inv-ic">${p.icon}</div><div class="inv-info"><b>${esc(p.name)}</b><small>Debe haber: <b>${p.stock}</b> pzs</small></div><div class="inv-act">${x && x.st === 'falta' ? `<label class="inv-miss">Faltan <input type="number" min="1" max="${Math.max(1, p.stock)}" value="${x.miss}" onchange="invSetMiss(${p.id},this.value)"></label>` : ''}<button class="inv-ok ${x && x.st === 'ok' ? 'on' : ''}" onclick="invMark(${p.id},'ok')" aria-label="Completo">✔</button><button class="inv-no ${x && x.st === 'falta' ? 'on' : ''}" onclick="invMark(${p.id},'falta')">✖ Falta</button></div></div>`; }).join('');
+      }
+    },
+    conteos: {
+      head() { return `<div class="inv-band">Conteos de los vendedores</div>`; },
+      list() {
+        const l = invChecks.slice().reverse(); if (!l.length) return '<p class="empty">Todavía no hay conteos. Cuando un vendedor termine uno, aparecerá aquí con lo que falta.</p>';
+        return l.map(c => `<div class="inv-conteo"><b>🗓️ ${esc(c.date)} · ${esc(c.user)}</b><br><small class="muted" style="padding:0">${c.ok} de ${c.checked} revisados completos · ${(c.missing || []).length} con faltante</small>${(c.missing || []).length ? `<div style="margin-top:8px">${c.missing.map((m, i) => `<div class="inv-row falta"><div class="inv-ic">${m.icon || ''}</div><div class="inv-info"><b>${esc(m.name)}</b><small>Sistema: ${m.expected} · Faltan: <b>${m.miss}</b></small></div><div class="inv-act">${m.applied ? '<span class="st ok">Ajustado</span>' : `<button class="btn-action btn-create" onclick="invApply(${c.id},${i})">Ajustar stock a ${Math.max(0, m.expected - m.miss)}</button>`}</div></div>`).join('')}</div>` : '<p style="margin-top:6px">✅ Todo estaba completo.</p>'}</div>`).join('');
+      }
+    }
+  };
+
+  function render() {
+    const T = isAdmin ? [['resumen', '📊 Resumen'], ['productos', '📦 Productos (+/−)'], ['mov', '🔁 Movimientos'], ['conteos', '✅ Conteos' + (pending() ? ` (${pending()})` : '')]] : [['conteo', '✅ Hacer conteo'], ['resumen', '📊 Resumen'], ['mov', '🔁 Movimientos']];
+    if (!T.some(t => t[0] === tab)) tab = T[0][0];
+    g('inv-tabs').innerHTML = T.map(([k, l]) => `<button class="${k === tab ? 'active' : ''}" onclick="invTab('${k}')">${l}</button>`).join('');
+    g('inv-body').innerHTML = V[tab].head() + '<div id="inv-list">' + V[tab].list() + '</div>';
+    if (tab === 'resumen') drawCharts();
+    if (tab === 'conteo') prog();
+  }
+  function prog() { const b = g('inv-prog-box'); if (!b) return; const n = phys().length, d = Object.keys(getSess().items).filter(id => phys().some(p => String(p.id) === id)).length; b.innerHTML = `<b>Revisados ${d} de ${n}</b><div class="inv-prog"><i style="width:${n ? d / n * 100 : 0}%"></i></div>`; }
+  const relist = () => { const l = g('inv-list'); if (l) l.innerHTML = V[tab].list(); if (tab === 'conteo') prog(); };
+
+  function drawCharts() {
+    if (typeof Chart === 'undefined') return;
+    const tc = document.body.classList.contains('dark-mode') ? '#F3DCCB' : '#5A2D25';
+    Object.values(charts).forEach(c => c.destroy()); charts = {};
+    const P = phys(), cats = Object.keys(CAT);
+    charts.a = new Chart(g('invC1'), { type: 'bar', data: { labels: cats.map(c => CAT[c]), datasets: [{ label: 'Unidades', data: cats.map(c => P.filter(p => p.category === c).reduce((a, p) => a + Number(p.stock), 0)), backgroundColor: ['#E8896B', '#7BC98F'], borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tc } }, y: { ticks: { color: tc }, beginAtZero: true } } } });
+    const days = [...Array(7).keys()].map(i => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (6 - i)); return d; });
+    const sum = (d, pos) => invLog.filter(l => l.ts >= d.getTime() && l.ts < d.getTime() + 864e5 && (pos ? l.delta > 0 : l.delta < 0)).reduce((a, l) => a + Math.abs(l.delta), 0);
+    charts.b = new Chart(g('invC2'), { type: 'bar', data: { labels: days.map(d => d.toLocaleDateString([], { weekday: 'short' })), datasets: [{ label: 'Entradas', data: days.map(d => sum(d, true)), backgroundColor: '#7BC98F', borderRadius: 6 }, { label: 'Salidas', data: days.map(d => sum(d, false)), backgroundColor: '#F08A84', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tc } } }, scales: { x: { ticks: { color: tc } }, y: { ticks: { color: tc, precision: 0 }, beginAtZero: true } } } });
+  }
+
+  /* ---- Acciones ---- */
+  window.openInventory = () => { g('inv-logo').src = document.querySelector('.brand-logo-img').src; tab = isAdmin ? 'resumen' : 'conteo'; openModal('inv-modal'); render(); };
+  window.invTab = k => { tab = k; render(); };
+  window.invFilter = relist;
+  window.invNew = () => { closeModal('inv-modal'); toggleSection('new-product-form'); const f = g('new-product-form'); if (f) f.scrollIntoView({ behavior: 'smooth' }); };
+  window.invAdj = (id, sign) => {
+    if (!isAdmin) return; const p = products.find(x => Number(x.id) === Number(id)); if (!p) return;
+    let n = Math.max(1, parseInt(g('inv-qty').value) || 1), reason = 'Entrada / surtido';
+    if (sign < 0) { n = Math.min(n, Number(p.stock)); if (n <= 0) { toast('No hay stock que quitar'); return; } reason = prompt('Motivo de la salida (merma, dañado, devuelto al proveedor...):', 'Salida manual'); if (reason === null) return; reason = reason.trim() || 'Salida manual'; }
+    p.stock = Number(p.stock) + sign * n; combos(); addLog(p, sign * n, reason); syncProductsAndUsers(); persist(); relist(); renderProducts();
+    toast(`${p.name}: ${sign > 0 ? '+' : '−'}${n}`);
+  };
+  window.invMark = (id, st) => {
+    const s = getSess(), p = products.find(x => Number(x.id) === Number(id)); if (!p) return;
+    if (s.items[id] && s.items[id].st === st) delete s.items[id]; else s.items[id] = { st, miss: st === 'falta' ? 1 : 0 };
+    putSess(s); relist();
+  };
+  window.invSetMiss = (id, v) => { const s = getSess(), p = products.find(x => Number(x.id) === Number(id)); if (!s.items[id] || !p) return; s.items[id].miss = Math.min(Math.max(1, parseInt(v) || 1), Math.max(1, Number(p.stock))); putSess(s); relist(); };
+  window.invAllOk = () => { const s = getSess(); phys().forEach(p => { if (!s.items[p.id]) s.items[p.id] = { st: 'ok', miss: 0 }; }); putSess(s); relist(); };
+  window.invFinish = () => {
+    const P = phys(), s = getSess(), done = P.filter(p => s.items[p.id]);
+    if (!done.length) { alert('Marca al menos un producto antes de finalizar.'); return; }
+    if (done.length < P.length && !confirm(`Te faltan ${P.length - done.length} producto(s) por revisar. ¿Finalizar de todos modos?`)) return;
+    const falt = done.filter(p => s.items[p.id].st === 'falta').map(p => ({ id: p.id, name: p.name, icon: p.icon, expected: Number(p.stock), miss: s.items[p.id].miss }));
+    invChecks.push({ id: Date.now(), ts: Date.now(), date: new Date().toLocaleString([], { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }), user: getActiveUser().toUpperCase(), total: P.length, checked: done.length, ok: done.length - falt.length, missing: falt });
+    persist(); try { localStorage.removeItem(skey()); } catch (e) {}
+    if (falt.length && window.addNote) window.addNote(('Conteo: faltan ' + falt.map(f => `${f.name} (${f.miss})`).join(', ')).slice(0, 140));
+    g('inv-body').innerHTML = `<div class="inv-conteo" style="text-align:center"><h3>🏁 Conteo enviado</h3><p style="margin:8px 0">${done.length - falt.length} completos · ${falt.length} con faltante</p>${falt.map(f => `<div>${f.icon || ''} ${esc(f.name)}: faltan <b>${f.miss}</b></div>`).join('')}<p class="muted">El dueño ya puede ver los faltantes.</p><button class="btn-action btn-create" onclick="invTab('conteo')">Nuevo conteo</button></div>`;
+  };
+  window.invApply = (cid, i) => {
+    if (!isAdmin) return; const c = invChecks.find(x => x.id === cid), m = c && c.missing[i]; if (!m || m.applied) return;
+    const p = products.find(x => Number(x.id) === Number(m.id)); if (!p) { m.applied = true; persist(); render(); return; }
+    const nv = Math.max(0, m.expected - m.miss), d = nv - Number(p.stock);
+    p.stock = nv; combos(); if (d) addLog(p, d, 'Ajuste por conteo'); m.applied = true;
+    syncProductsAndUsers(); persist(); render(); renderProducts(); toast('Stock ajustado');
+  };
+
+  /* ---- Exportar (Excel / WPS / LibreOffice / Google Sheets) ---- */
+  window.invExport = csv => {
+    const st = stats(), H = ['Categoría', 'Producto', 'Código', 'Entradas', 'Salidas', 'Stock'].concat(isAdmin ? ['Costo', 'Precio', 'Valor inventario', 'Ganancia potencial'] : []);
+    const R = phys().sort((a, b) => (a.category + a.name).localeCompare(b.category + b.name)).map(p => { const s = st[p.id] || { in: 0, out: 0 };
+      return [CAT[p.category] || p.category, p.name, p.barcode || '', s.in, s.out, p.stock].concat(isAdmin ? [Number(p.cost || 0).toFixed(2), Number(p.price).toFixed(2), (p.price * p.stock).toFixed(2), ((p.price - p.cost) * p.stock).toFixed(2)] : []); });
+    let blob, ext;
+    if (csv) { blob = new Blob(['\ufeff' + [H].concat(R).map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }); ext = 'csv'; }
+    else { const h = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h2>Inventario - Papelería Maki</h2><table border="1"><thead><tr style="background:#F6C3AA">${H.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${R.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('')}</tbody></table></body></html>`; blob = new Blob([h], { type: 'application/vnd.ms-excel;charset=utf-8' }); ext = 'xls'; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Inventario_Papeleria_Maki_' + new Date().toISOString().slice(0, 10) + '.' + ext; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  };
+
+  /* ---- Clave por defecto del dueño (una sola vez) ---- */
+  try { if (!localStorage.getItem('maki_hervin21')) { users.hervin = { role: 'admin', pass: 'hervin21' }; syncProductsAndUsers(); localStorage.setItem('maki_hervin21', '1'); } } catch (e) {}
+
+  /* ---- Botón visible para todos ---- */
+  const oap = window.applyUserPermissions;
+  window.applyUserPermissions = function (...a) { const r = oap.apply(this, a); const b = g('btn-export-excel'); b.style.display = 'inline-block'; return r; };
+  const b0 = g('btn-export-excel'); if (localStorage.getItem('maki_active_user')) b0.style.display = 'inline-block';
 })();
 </script>
 </body>
