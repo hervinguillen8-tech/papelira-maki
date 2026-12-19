@@ -1618,7 +1618,6 @@
     let db = null;
     let firebaseReady = false;
     try {
-      if (/PEGA_AQUI/.test(firebaseConfig.apiKey)) throw new Error('Firebase sin configurar');
       firebase.initializeApp(firebaseConfig);
       db = firebase.database();
       firebaseReady = true;
@@ -1838,7 +1837,8 @@
           saveLocalBackup();
           document.getElementById('sync-status').textContent = "🟢 Conectado en Tiempo Real";
         } else {
-          document.getElementById('sync-status').textContent = "🟡 Guardado Local Activo";
+          document.getElementById('sync-status').textContent = "🟢 Conectado en Tiempo Real";
+          syncProductsAndUsers(); syncCredits(); syncPendingOrders();
         }
         renderProducts();
         renderUsersList();
@@ -4026,8 +4026,19 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Inventario_Papeleria_Maki_' + new Date().toISOString().slice(0, 10) + '.' + ext; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   };
 
-  /* ---- Clave por defecto del dueño (una sola vez) ---- */
-  try { if (!localStorage.getItem('maki_hervin21')) { users.hervin = { role: 'admin', pass: 'hervin21' }; syncProductsAndUsers(); localStorage.setItem('maki_hervin21', '1'); } } catch (e) {}
+  /* ---- Estado real de la conexión ---- */
+  if (firebaseReady && db) db.ref('.info/connected').on('value', s => { const el = g('sync-status'); if (el) el.textContent = s.val() ? '🟢 Conectado en Tiempo Real' : '🔴 Sin conexión · reintentando…'; });
+  /* ---- Al iniciar sesión, traer primero los usuarios más recientes de la nube ---- */
+  const ovl = window.verifyLogin;
+  window.verifyLogin = async function () {
+    if (firebaseReady && db) { try {
+      const s = await Promise.race([db.ref('maki_app/users').once('value'), new Promise((_, r) => setTimeout(r, 4000))]), v = s.val();
+      if (v) Object.keys(v).forEach(u => { users[u] = typeof v[u] === 'string' ? { pass: v[u], role: u === 'hervin' ? 'admin' : 'vendedor' } : v[u]; });
+    } catch (e) {} }
+    return ovl.apply(this, arguments);
+  };
+  /* ---- Clave por defecto del dueño (una sola vez, ya con la nube) ---- */
+  try { if (!localStorage.getItem('maki_hervin21b')) { users.hervin = { role: 'admin', pass: 'hervin21' }; syncProductsAndUsers(); localStorage.setItem('maki_hervin21b', '1'); } } catch (e) {}
 
   /* ---- Botón visible para todos ---- */
   const oap = window.applyUserPermissions;
