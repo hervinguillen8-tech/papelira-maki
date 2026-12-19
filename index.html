@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Papelería Maki - Control Empresarial Avanzado</title>
-  <!-- Ícono del navegador / acceso directo (guarda tu logo como logo-maki.png junto a este archivo) -->
-  <link rel="icon" type="image/png" href="logo-maki.png">
-  <link rel="apple-touch-icon" href="logo-maki.png">
+  <title>Papelería Maki · Punto de venta</title>
+  <meta name="description" content="Sistema de punto de venta e inventario de Papelería Maki">
+  <meta name="theme-color" content="#FAD3B9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Ícono del navegador / acceso directo (guarda tu logo como data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyBzdHJva2U9IiM1QTJEMjUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGVsbGlwc2UgY3g9IjEwMiIgY3k9IjE4NyIgcng9IjUyIiByeT0iNSIgZmlsbD0iIzVBMkQyNSIgZmlsbC1vcGFjaXR5PSIuMTIiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MCIgeT0iNjIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGNEE1OEEiLz4KPHJlY3QgeD0iNTUiIHk9IjU3IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExNiIgcng9IjE2IiBmaWxsPSIjRkZGNkVDIi8+CjxwYXRoIGQ9Ik01NCA3MiBMNjAgMjAgTDk4IDU0IFoiIGZpbGw9IiNGQUQzQjkiLz48cGF0aCBkPSJNMTQ2IDcyIEwxNDAgMjAgTDEwMiA1NCBaIiBmaWxsPSIjRkFEM0I5Ii8+CjxwYXRoIGQ9Ik02NSA1NiBMNjcgMzcgTDgyIDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMzUgNTYgTDEzMyAzNyBMMTE4IDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0OCIgeT0iNTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGQUQzQjkiLz4KPGcgZmlsbD0iI0ZGRjZFQyI+PHJlY3QgeD0iMzQiIHk9IjY4IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9Ijg5IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjM0IiB5PSIxMzEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIzNCIgeT0iMTUyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PC9nPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNUEyRDI1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExMCAxMDYgUTExOCA5NyAxMjYgMTA2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkzIDExOCBROTggMTI1IDEwMyAxMTggUTEwOCAxMjUgMTEzIDExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzQiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwOCBMNzcgMTExIE02NCAxMjAgTDc3IDExOCBNMTM1IDExMSBMMTQ4IDEwOCBNMTM1IDExOCBMMTQ4IDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNzYgMzAgbDMgOCA4IDMgLTggMyAtMyA4IC0zIC04IC04IC0zIDggLTN6IiBmaWxsPSIjRjRBNThBIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9zdmc+ junto a este archivo) -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyBzdHJva2U9IiM1QTJEMjUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGVsbGlwc2UgY3g9IjEwMiIgY3k9IjE4NyIgcng9IjUyIiByeT0iNSIgZmlsbD0iIzVBMkQyNSIgZmlsbC1vcGFjaXR5PSIuMTIiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MCIgeT0iNjIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGNEE1OEEiLz4KPHJlY3QgeD0iNTUiIHk9IjU3IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExNiIgcng9IjE2IiBmaWxsPSIjRkZGNkVDIi8+CjxwYXRoIGQ9Ik01NCA3MiBMNjAgMjAgTDk4IDU0IFoiIGZpbGw9IiNGQUQzQjkiLz48cGF0aCBkPSJNMTQ2IDcyIEwxNDAgMjAgTDEwMiA1NCBaIiBmaWxsPSIjRkFEM0I5Ii8+CjxwYXRoIGQ9Ik02NSA1NiBMNjcgMzcgTDgyIDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMzUgNTYgTDEzMyAzNyBMMTE4IDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0OCIgeT0iNTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGQUQzQjkiLz4KPGcgZmlsbD0iI0ZGRjZFQyI+PHJlY3QgeD0iMzQiIHk9IjY4IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9Ijg5IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjM0IiB5PSIxMzEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIzNCIgeT0iMTUyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PC9nPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNUEyRDI1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExMCAxMDYgUTExOCA5NyAxMjYgMTA2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkzIDExOCBROTggMTI1IDEwMyAxMTggUTEwOCAxMjUgMTEzIDExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzQiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwOCBMNzcgMTExIE02NCAxMjAgTDc3IDExOCBNMTM1IDExMSBMMTQ4IDEwOCBNMTM1IDExOCBMMTQ4IDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNzYgMzAgbDMgOCA4IDMgLTggMyAtMyA4IC0zIC04IC04IC0zIDggLTN6IiBmaWxsPSIjRjRBNThBIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9zdmc+">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyBzdHJva2U9IiM1QTJEMjUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGVsbGlwc2UgY3g9IjEwMiIgY3k9IjE4NyIgcng9IjUyIiByeT0iNSIgZmlsbD0iIzVBMkQyNSIgZmlsbC1vcGFjaXR5PSIuMTIiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MCIgeT0iNjIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGNEE1OEEiLz4KPHJlY3QgeD0iNTUiIHk9IjU3IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExNiIgcng9IjE2IiBmaWxsPSIjRkZGNkVDIi8+CjxwYXRoIGQ9Ik01NCA3MiBMNjAgMjAgTDk4IDU0IFoiIGZpbGw9IiNGQUQzQjkiLz48cGF0aCBkPSJNMTQ2IDcyIEwxNDAgMjAgTDEwMiA1NCBaIiBmaWxsPSIjRkFEM0I5Ii8+CjxwYXRoIGQ9Ik02NSA1NiBMNjcgMzcgTDgyIDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMzUgNTYgTDEzMyAzNyBMMTE4IDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0OCIgeT0iNTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGQUQzQjkiLz4KPGcgZmlsbD0iI0ZGRjZFQyI+PHJlY3QgeD0iMzQiIHk9IjY4IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9Ijg5IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjM0IiB5PSIxMzEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIzNCIgeT0iMTUyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PC9nPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNUEyRDI1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExMCAxMDYgUTExOCA5NyAxMjYgMTA2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkzIDExOCBROTggMTI1IDEwMyAxMTggUTEwOCAxMjUgMTEzIDExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzQiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwOCBMNzcgMTExIE02NCAxMjAgTDc3IDExOCBNMTM1IDExMSBMMTQ4IDEwOCBNMTM1IDExOCBMMTQ4IDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNzYgMzAgbDMgOCA4IDMgLTggMyAtMyA4IC0zIC04IC04IC0zIDggLTN6IiBmaWxsPSIjRjRBNThBIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9zdmc+">
   
   <!-- SDK de EmailJS -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3.11.0/dist/email.min.js"></script>
   <!-- Chart.js para Estadísticas de Administrador -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <style>
     @keyframes modalFadeIn {
@@ -875,6 +881,131 @@
       color: #A0AEC0;
       font-size: 0.85rem;
     }
+
+    /* ===== Rediseño Maki: paleta tomada del logo ===== */
+    :root {
+      --bg-principal: #FFF6EC; --bg-tarjeta: #FFFDF9; --bg-modal: #FFFDF9; --bg-secundario: #FFF0E2;
+      --texto-principal: #4A2A22; --texto-secundario: #7A5A50; --borde-suave: #F2D4C0;
+      --shadow-tarjeta: 0 2px 0 rgba(90,45,37,.06), 0 8px 20px rgba(90,45,37,.07);
+      --navbar-bg: linear-gradient(135deg, #FBDCC5 0%, #F8C3A6 100%); --navbar-text: #5A2D25;
+      --pastel-lila: #E8896B; --pastel-azul: #F6C3AA; --pastel-verde: #BFE3B4;
+      --acento-texto: #A8472E; --precio: #2F7A4D; --marca: #5A2D25;
+    }
+    body.dark-mode {
+      --bg-principal: #1E1411; --bg-tarjeta: #2A1C17; --bg-modal: #33231D; --bg-secundario: #3A2923;
+      --texto-principal: #FBEBDD; --texto-secundario: #D9BFB0; --borde-suave: rgba(244,165,138,.28);
+      --navbar-bg: linear-gradient(135deg, #4A2A22 0%, #2E1B16 100%); --navbar-text: #FBEBDD;
+      --pastel-lila: #F4A58A; --pastel-azul: #F7C4A8; --glow-card: 0 0 14px rgba(244,165,138,.14);
+      --acento-texto: #F4A58A; --precio: #8FE0A8; --marca: #FBEBDD;
+    }
+    * { font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg-principal); }
+    .navbar { padding: 12px 20px; border-bottom: 3px solid rgba(90,45,37,.12); box-shadow: none; }
+    .brand-logo-img { width: 58px; height: 58px; object-fit: contain; border: 0; box-shadow: none; background: transparent; border-radius: 0; }
+    .navbar h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.3px; }
+    .navbar h1 span { color: #B4472B; text-shadow: none; }
+    body.dark-mode .navbar h1 span { color: #F4A58A; }
+    .modal-card h2, .cart-section h2, .calculator-section h2, .admin-bar h2, .quick-bar-title, .credit-table th { color: var(--acento-texto); }
+    .modal-card h2 { font-weight: 800; }
+    .product-price, .cart-total-row.final { color: var(--precio); }
+    .dash-card h4 { text-transform: none; letter-spacing: 0; font-size: .88rem; font-weight: 700; }
+    .dash-card .number { font-weight: 800; font-size: 1.6rem; }
+    .dash-card, .product-card, .cart-section, .calculator-section, .admin-bar, .quick-bar { border-radius: 22px; }
+    .dash-card { animation: popIn .4s ease-out both; border-left-width: 0; border-top: 6px solid var(--pastel-azul); }
+    .dash-card.green { border-top-color: var(--pastel-verde); } .dash-card.orange { border-top-color: var(--pastel-durazno); }
+    .dash-card.purple { border-top-color: var(--pastel-lila); } .dash-card.red { border-top-color: var(--pastel-rosa); } .dash-card.cyan { border-top-color: var(--pastel-cyan); }
+    .product-card { border: 2px solid var(--borde-suave); }
+    .product-card:hover { border-color: var(--pastel-lila); transform: translateY(-3px); }
+    .product-stock.warning { animation: alertPulse 2.4s ease-in-out infinite; }
+    .btn-action, .add-btn, .sell-btn, .btn-ticket, .btn-job { font-weight: 800; border-radius: 14px; }
+    .add-btn { background: var(--pastel-lila); color: #3B1B14; box-shadow: 0 3px 0 rgba(90,45,37,.25); }
+    .add-btn:hover { opacity: 1; filter: brightness(1.05); }
+    .cat-btn.active, .cat-btn:hover { background: var(--pastel-lila); color: #3B1B14; box-shadow: 0 3px 0 rgba(90,45,37,.2); }
+    .search-box input:focus { box-shadow: 0 0 0 4px rgba(232,137,107,.25); }
+    .modal-overlay { background: rgba(58,28,22,.6); }
+    footer { background: #3A211B; color: #F3DCCB; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #E8896B; outline-offset: 2px; }
+    @media (max-width: 600px) { .navbar h1 { font-size: 1.25rem; } .brand-logo-wrap, .navbar > div:last-child { min-width: 0 !important; } .brand-logo-img { width: 44px; height: 44px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    /* ===== v3: fluidez + look moderno ===== */
+    .modal-overlay, .theme-toggle-btn { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .btn-action, .cat-btn, .hotkey-btn, .add-btn, .sell-btn, .btn-ticket, .btn-job, .dash-card { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, filter .18s ease; }
+    .product-card { animation: none; transition: transform .22s ease, box-shadow .22s ease, border-color .2s ease; content-visibility: auto; contain-intrinsic-size: auto 260px; }
+    .product-card.enter { animation: popIn .4s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+    .product-icon { width: 66px; height: 66px; margin: 0 auto 8px; display: grid; place-items: center; border-radius: 22px; background: var(--bg-secundario); font-size: 2.2rem; }
+    .ghost-btn { background: transparent; border: 1.5px dashed var(--borde-suave); color: var(--texto-secundario); padding: 6px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: .78rem; }
+    .ghost-btn:hover { border-color: var(--pastel-lila); color: var(--acento-texto); }
+    .combo-sub { font-size: .75rem; color: var(--acento-texto); margin-bottom: 6px; }
+    .empty, .muted { color: var(--texto-secundario); text-align: center; padding: 18px; font-size: .9rem; list-style: none; }
+    .empty { grid-column: 1 / -1; }
+    .shift-card { background: var(--bg-tarjeta); border-radius: 22px; padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow-tarjeta); border: 2px solid var(--borde-suave); animation: popIn .4s ease-out both; }
+    .shift-card h2 { font-size: 1.1rem; color: var(--acento-texto); margin-bottom: 12px; }
+    .shift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .shift-grid div { background: var(--bg-secundario); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .shift-grid small { color: var(--texto-secundario); font-size: .78rem; }
+    .shift-grid b { font-size: 1.25rem; font-weight: 800; }
+    .shift-grid .hl { background: var(--pastel-lila); color: #3B1B14; } .shift-grid .hl small { color: #5A2D25; }
+    .shift-last { list-style: none; margin-top: 10px; font-size: .85rem; }
+    .shift-last li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--borde-suave); }
+    .float-cart { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(92vw, 520px); display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-radius: 999px; border: 0; background: #5A2D25; color: #FFF6EC; font-size: 1rem; font-weight: 700; cursor: pointer; z-index: 90; box-shadow: 0 10px 28px rgba(58,28,22,.35); animation: floatUp .35s cubic-bezier(.2,.8,.2,1) both; }
+    body.dark-mode .float-cart { background: #F4A58A; color: #2A1C17; }
+    @keyframes floatUp { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .bills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bills button { border: 1.5px solid var(--borde-suave); background: var(--bg-tarjeta); color: var(--texto-principal); border-radius: 999px; padding: 6px 14px; font-weight: 800; cursor: pointer; }
+    .bills button:hover { background: var(--pastel-lila); color: #3B1B14; }
+    .notes-banner { display: flex; align-items: center; gap: 12px; background: var(--badge-warning-bg); color: var(--badge-warning-text); border-radius: 18px; padding: 12px 16px; margin-bottom: 16px; animation: slideInRight .3s ease-out; }
+    .notes-banner div { flex: 1; display: flex; flex-direction: column; } .notes-banner small { opacity: .8; }
+    .notes-banner button { border: 0; background: rgba(90,45,37,.15); color: inherit; padding: 6px 14px; border-radius: 999px; font-weight: 800; cursor: pointer; }
+    #notes-list { list-style: none; max-height: 300px; overflow-y: auto; margin-top: 12px; }
+    #notes-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 9px 4px; border-bottom: 1px dashed var(--borde-suave); }
+    #notes-list li.done span { text-decoration: line-through; opacity: .55; }
+    #notes-list label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; } #notes-list small { display: block; color: var(--texto-secundario); }
+    #notes-list button { background: none; border: 0; color: var(--pastel-rosa); cursor: pointer; font-weight: 800; }
+    .note-row { display: flex; gap: 8px; } .note-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--borde-suave); background: var(--bg-secundario); color: var(--texto-principal); }
+    .owner-total { background: var(--bg-secundario); padding: 12px 14px; border-radius: 14px; margin: 12px 0; }
+    .low-margin { color: var(--pastel-rosa); font-weight: 800; }
+    #toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); background: #3A211B; color: #FFF6EC; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 2000; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ===== v4 ===== */
+    .nu-card { position: relative; overflow: hidden; aspect-ratio: 1.586; max-width: 380px; width: 100%; margin: 0 auto; border-radius: 22px; padding: 18px 22px; color: #fff; background: linear-gradient(135deg, #9B26D6 0%, #7A12C0 45%, #5A0E9B 100%); box-shadow: 0 14px 30px rgba(90,14,155,.35); display: flex; flex-direction: column; justify-content: space-between; animation: popIn .45s ease-out both; }
+    .nu-card::after { content: ""; position: absolute; top: -45%; right: -25%; width: 75%; height: 130%; background: radial-gradient(closest-side, rgba(255,255,255,.2), transparent); pointer-events: none; }
+    .nu-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .nu-logo { font-size: 2.4rem; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+    .nu-bank { font-size: .78rem; font-weight: 700; opacity: .9; text-align: right; line-height: 1.25; }
+    .nu-mid { display: flex; align-items: center; gap: 12px; }
+    .nu-chip { width: 46px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #EEEAF5, #B9B1C9); position: relative; }
+    .nu-chip::before { content: ""; position: absolute; inset: 6px 11px; border: 1.5px solid rgba(90,14,155,.35); border-radius: 4px; }
+    .nu-label { font-size: .68rem; opacity: .8; margin-bottom: 2px; }
+    .nu-clabe { font-size: clamp(1.02rem, 4.8vw, 1.35rem); font-weight: 800; letter-spacing: 1.2px; font-variant-numeric: tabular-nums; cursor: pointer; background: none; border: 0; color: #fff; text-align: left; padding: 0; }
+    .nu-name { font-weight: 800; letter-spacing: .6px; font-size: .92rem; margin-top: 6px; text-transform: uppercase; }
+    .pay-box { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .pay-box label { font-weight: 800; font-size: .85rem; color: var(--texto-secundario); }
+    .pay-box select, .pay-box input { padding: 10px; border-radius: 12px; border: 2px solid var(--borde-suave); background: var(--bg-secundario); color: var(--texto-principal); font-weight: 700; }
+    .nu-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; justify-content: center; }
+    .nu-amount { font-weight: 800; font-size: 1.1rem; width: 100%; text-align: center; }
+    .nu-note { font-size: .78rem; color: var(--texto-secundario); text-align: center; width: 100%; }
+    .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; }
+    .qty button { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--borde-suave); background: var(--bg-secundario); color: var(--texto-principal); font-weight: 800; cursor: pointer; }
+    .cart-item .x { color: var(--pastel-rosa); background: none; border: 0; cursor: pointer; font-weight: 800; margin-left: 6px; }
+    .goal-strip { background: var(--bg-tarjeta); border: 2px solid var(--borde-suave); border-radius: 18px; padding: 12px 16px; margin-bottom: 16px; }
+    .goal-strip > div:first-child { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .9rem; }
+    .goal-bar { height: 10px; border-radius: 99px; background: var(--bg-secundario); margin-top: 8px; overflow: hidden; }
+    .goal-bar i { display: block; height: 100%; background: linear-gradient(90deg, #F4A58A, #E8896B); border-radius: 99px; transition: width .6s ease; }
+    .bars { display: flex; align-items: flex-end; gap: 4px; height: 130px; padding: 6px 0 0; }
+    .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+    .bar i { width: 100%; max-width: 26px; min-height: 2px; background: var(--pastel-lila); border-radius: 6px 6px 0 0; }
+    .bar small { font-size: .65rem; color: var(--texto-secundario); }
+    #owner-body h4, #ret-body h4 { margin: 14px 0 6px; color: var(--acento-texto); }
+    .scan-btn { border: 2px solid var(--borde-suave); background: var(--bg-tarjeta); border-radius: 16px; padding: 0 16px; font-size: 1.3rem; cursor: pointer; }
+    .search-box { display: flex; gap: 8px; }
+    .search-box input { flex: 1; }
+    #scan-video { width: 100%; border-radius: 16px; background: #000; max-height: 50vh; }
+    .ret-sale { border: 1px solid var(--borde-suave); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+    .ret-sale header { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; margin-bottom: 6px; }
+    .ret-sale li { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; padding: 3px 0; list-style: none; }
+    #list-text { width: 100%; min-height: 140px; padding: 12px; border-radius: 14px; border: 2px solid var(--borde-suave); background: var(--bg-secundario); color: var(--texto-principal); font-size: 1rem; }
   </style>
 </head>
 <body>
@@ -883,7 +1014,7 @@
   <div id="login-overlay" class="modal-overlay" style="display: none;">
     <div class="modal-card">
       <div style="text-align:center; margin-bottom:10px;">
-        <img src="logo-maki.png" alt="Logo Papelería Maki" class="brand-logo-img" style="width:68px; height:68px; margin:0 auto;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyBzdHJva2U9IiM1QTJEMjUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGVsbGlwc2UgY3g9IjEwMiIgY3k9IjE4NyIgcng9IjUyIiByeT0iNSIgZmlsbD0iIzVBMkQyNSIgZmlsbC1vcGFjaXR5PSIuMTIiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MCIgeT0iNjIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGNEE1OEEiLz4KPHJlY3QgeD0iNTUiIHk9IjU3IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExNiIgcng9IjE2IiBmaWxsPSIjRkZGNkVDIi8+CjxwYXRoIGQ9Ik01NCA3MiBMNjAgMjAgTDk4IDU0IFoiIGZpbGw9IiNGQUQzQjkiLz48cGF0aCBkPSJNMTQ2IDcyIEwxNDAgMjAgTDEwMiA1NCBaIiBmaWxsPSIjRkFEM0I5Ii8+CjxwYXRoIGQ9Ik02NSA1NiBMNjcgMzcgTDgyIDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMzUgNTYgTDEzMyAzNyBMMTE4IDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0OCIgeT0iNTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGQUQzQjkiLz4KPGcgZmlsbD0iI0ZGRjZFQyI+PHJlY3QgeD0iMzQiIHk9IjY4IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9Ijg5IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjM0IiB5PSIxMzEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIzNCIgeT0iMTUyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PC9nPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNUEyRDI1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExMCAxMDYgUTExOCA5NyAxMjYgMTA2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkzIDExOCBROTggMTI1IDEwMyAxMTggUTEwOCAxMjUgMTEzIDExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzQiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwOCBMNzcgMTExIE02NCAxMjAgTDc3IDExOCBNMTM1IDExMSBMMTQ4IDEwOCBNMTM1IDExOCBMMTQ4IDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNzYgMzAgbDMgOCA4IDMgLTggMyAtMyA4IC0zIC04IC04IC0zIDggLTN6IiBmaWxsPSIjRjRBNThBIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9zdmc+" alt="Logo Papelería Maki" class="brand-logo-img" style="width:68px; height:68px; margin:0 auto;">
       </div>
       <h2>Iniciar Sesión</h2>
       <div class="form-group">
@@ -1104,7 +1235,7 @@
   <!-- Header -->
   <header class="navbar">
     <div class="brand-logo-wrap">
-      <img src="logo-maki.png" alt="Logo Papelería Maki" class="brand-logo-img">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyBzdHJva2U9IiM1QTJEMjUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGVsbGlwc2UgY3g9IjEwMiIgY3k9IjE4NyIgcng9IjUyIiByeT0iNSIgZmlsbD0iIzVBMkQyNSIgZmlsbC1vcGFjaXR5PSIuMTIiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MCIgeT0iNjIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGNEE1OEEiLz4KPHJlY3QgeD0iNTUiIHk9IjU3IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExNiIgcng9IjE2IiBmaWxsPSIjRkZGNkVDIi8+CjxwYXRoIGQ9Ik01NCA3MiBMNjAgMjAgTDk4IDU0IFoiIGZpbGw9IiNGQUQzQjkiLz48cGF0aCBkPSJNMTQ2IDcyIEwxNDAgMjAgTDEwMiA1NCBaIiBmaWxsPSIjRkFEM0I5Ii8+CjxwYXRoIGQ9Ik02NSA1NiBMNjcgMzcgTDgyIDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMzUgNTYgTDEzMyAzNyBMMTE4IDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0OCIgeT0iNTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGQUQzQjkiLz4KPGcgZmlsbD0iI0ZGRjZFQyI+PHJlY3QgeD0iMzQiIHk9IjY4IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9Ijg5IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjM0IiB5PSIxMzEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIzNCIgeT0iMTUyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PC9nPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNUEyRDI1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExMCAxMDYgUTExOCA5NyAxMjYgMTA2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkzIDExOCBROTggMTI1IDEwMyAxMTggUTEwOCAxMjUgMTEzIDExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzQiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwOCBMNzcgMTExIE02NCAxMjAgTDc3IDExOCBNMTM1IDExMSBMMTQ4IDEwOCBNMTM1IDExOCBMMTQ4IDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNzYgMzAgbDMgOCA4IDMgLTggMyAtMyA4IC0zIC04IC04IC0zIDggLTN6IiBmaWxsPSIjRjRBNThBIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9zdmc+" alt="Logo Papelería Maki" class="brand-logo-img">
     </div>
     <div class="navbar-title">
       <h1>Papelería <span>Maki</span></h1>
@@ -1164,7 +1295,7 @@
     <div class="quick-bar" id="quick-bar-section">
       <div class="quick-bar-title">
         <span>⚡ Venta Rápida (1 Clic)</span>
-        <span style="font-size:0.75rem; opacity:0.8;">🔍 Escáner de código de barras activo en buscador</span>
+        <span style="font-size:0.75rem; opacity:0.8;">Atajos: / buscar · Ctrl+Enter cobrar</span>
       </div>
       <div class="quick-buttons">
         <button class="hotkey-btn" onclick="quickAddService('Copia / Impresión B/N', 2, 1)">📄 Copia B/N ($2)</button>
@@ -1435,6 +1566,7 @@
     let db = null;
     let firebaseReady = false;
     try {
+      if (/PEGA_AQUI/.test(firebaseConfig.apiKey)) throw new Error('Firebase sin configurar');
       firebase.initializeApp(firebaseConfig);
       db = firebase.database();
       firebaseReady = true;
@@ -1442,7 +1574,8 @@
       firebaseReady = false;
     }
 
-    emailjs.init("0eBsCXChatbc349IZ");
+    if (typeof emailjs !== 'undefined') emailjs.init("0eBsCXChatbc349IZ");
+    function safeEmailSend(...a) { return typeof emailjs === 'undefined' ? Promise.reject('EmailJS no cargó (¿sin internet?)') : emailjs.send(...a); }
 
     let defaultProducts = [
       { id: 101, name: "Carpeta de Argollas", barcode: "750101", cost: 30.00, price: 50.00, stock: 16, category: "papeleria", icon: "📁" },
@@ -1478,6 +1611,7 @@
     let tempActiveUser = '';
     let isAdmin = false;
     let salesChartInstance = null;
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     function saveLocalBackup() {
       try {
@@ -1503,6 +1637,7 @@
     }
 
     function toggleTheme() {
+      setTimeout(() => { const m = document.getElementById('stats-admin-modal'); if (m && m.style.display === 'flex') renderSalesChart(); }, 0);
       const isDark = document.body.classList.toggle('dark-mode');
       const themeBtn = document.getElementById('theme-btn');
       if (isDark) {
@@ -1684,7 +1819,7 @@
         } else {
           setTimeout(() => {
             const userSession = cashSessions[tempActiveUser];
-            if (!userSession || userSession.initialCash === undefined || userSession.initialCash === 0) {
+            if (!userSession || !(userSession.attendance && userSession.attendance.length)) {
               const currentFolio = (userSession && userSession.folio) ? userSession.folio : 1;
               document.getElementById('cash-modal-title').textContent = `Fondo de Caja Inicial (Folio #${currentFolio})`;
               document.getElementById('cash-overlay').style.display = 'flex';
@@ -1821,13 +1956,13 @@
       container.innerHTML = Object.keys(users).map(u => {
         const roleName = users[u].role === 'admin' ? '⭐ Dueño (Admin)' : '👤 Vendedor';
         const deleteOption = (u !== 'hervin') ? `<button onclick="deleteUser('${u}')" style="background:var(--pastel-rosa); color:#5C0E18; border:none; padding:2px 8px; border-radius:6px; margin-left:8px; cursor:pointer; font-size:0.75rem; font-weight:bold;">Eliminar</button>` : '';
-        return `<div style="background:var(--bg-secundario); padding:8px 12px; border-radius:10px; margin:6px 0; display:flex; justify-content:space-between; align-items:center; border: 1px solid var(--borde-suave); animation: slideInRight 0.2s;"><span><strong>${u}</strong> (${roleName})</span> ${deleteOption}</div>`;
+        return `<div style="background:var(--bg-secundario); padding:8px 12px; border-radius:10px; margin:6px 0; display:flex; justify-content:space-between; align-items:center; border: 1px solid var(--borde-suave); animation: slideInRight 0.2s;"><span><strong>${esc(u)}</strong> (${roleName})</span> ${deleteOption}</div>`;
       }).join('');
     }
 
     function saveNewUser() {
       if (!isAdmin) return;
-      const user = document.getElementById('new-username').value.trim().toLowerCase();
+      const user = document.getElementById('new-username').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '');
       const pass = document.getElementById('new-userpass').value.trim();
       const role = document.getElementById('new-userrole').value;
 
@@ -1935,7 +2070,7 @@
       checklist.innerHTML = physical.map(p => `
         <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
           <input type="checkbox" class="combo-prod-check" value="${p.id}">
-          <span>${p.icon} ${p.name} (Stock: ${p.stock})</span>
+          <span>${p.icon} ${esc(p.name)} (Stock: ${p.stock})</span>
         </label>
       `).join('');
       openModal('combo-modal');
@@ -2015,7 +2150,7 @@
     function exportInventoryExcel() {
       const filteredStock = products.filter(p => p.category === 'papeleria' || p.category === 'computo' || p.category === 'combos');
 
-      let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/1999/xlink">
+      let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
       <head><meta charset="UTF-8"></head>
       <body>
       <h2>Reporte de Existencias - Papelería Maki</h2>
@@ -2033,7 +2168,7 @@
 
       filteredStock.forEach(p => {
         html += `<tr>
-          <td>${p.name}</td>
+          <td>${esc(p.name)}</td>
           <td style="text-transform: capitalize;">${p.category}</td>
           <td>${p.stock}</td>
           <td>$${Number(p.cost || 0).toFixed(2)}</td>
@@ -2049,6 +2184,7 @@
       a.href = url;
       a.download = `Inventario_Papeleria_Maki_${new Date().toISOString().slice(0, 10)}.xls`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     function renderProducts() {
@@ -2086,13 +2222,13 @@
             .filter(sub => product.comboProductIds.includes(Number(sub.id)))
             .map(sub => `${sub.icon} ${sub.name}`);
           if (names.length > 0) {
-            comboSubTextHtml = `<div style="font-size:0.75rem; color:var(--pastel-lila); margin-bottom:6px;">Incluye: ${names.join(', ')}</div>`;
+            comboSubTextHtml = `<div style="font-size:0.75rem; color:var(--pastel-lila); margin-bottom:6px;">Incluye: ${esc(names.join(', '))}</div>`;
           }
         }
 
         card.innerHTML = `
           <div class="product-icon">${product.icon}</div>
-          <div class="product-title">${product.name}</div>
+          <div class="product-title">${esc(product.name)}</div>
           <div class="product-price">$${Number(product.price).toFixed(2)}</div>
           ${comboSubTextHtml}
           ${isAdmin && !isService ? `<div class="product-cost-tag">Costo: $${Number(product.cost || 0).toFixed(2)}</div>` : ''}
@@ -2318,8 +2454,8 @@
         li.className = 'cart-item';
         li.innerHTML = `
           <div class="cart-item-details">
-            <span>${item.name}</span>
-            ${item.subText ? `<span class="cart-item-subtext">↳ ${item.subText}</span>` : ''}
+            <span>${esc(item.name)}</span>
+            ${item.subText ? `<span class="cart-item-subtext">↳ ${esc(item.subText)}</span>` : ''}
           </div>
           <span>$${item.price.toFixed(2)} <button onclick="removeFromCart(${index})" style="color:var(--pastel-rosa); background:none; border:none; cursor:pointer; font-weight:bold; margin-left:6px;">✕</button></span>
         `;
@@ -2466,6 +2602,15 @@
       window.open(url, '_blank');
     }
 
+    function openPrintWindow(title, body) {
+      const w = window.open('', '_blank', 'width=350,height=500');
+      if (!w) { alert('El navegador bloqueó la ventana del ticket. Permite las ventanas emergentes para este sitio e inténtalo de nuevo.'); return; }
+      w.document.write(`<html><head><meta charset="UTF-8"><title>${title}</title><style>@page{size:58mm auto;margin:2mm}body{margin:0;width:54mm}div[style*="width: 280px"]{width:100%!important;padding:0!important}img{max-width:40px}</style></head><body>${body}</body></html>`);
+      w.document.close();
+      w.onafterprint = () => w.close();
+      setTimeout(() => { w.focus(); w.print(); }, 300);
+    }
+
     function printTicket(sendViaWhatsApp = false) {
       if (cart.length === 0) {
         alert('No hay productos en el carrito para generar un ticket.');
@@ -2481,7 +2626,7 @@
       let ticketContent = `
         <div style="font-family: monospace; width: 280px; padding: 10px; color: #000; animation: ticketPrint 0.6s ease-out; transform-origin: top center;">
           <div style="text-align:center; margin-bottom:4px;">
-            <img src="logo-maki.png" alt="Papelería Maki" style="width:52px; height:52px; object-fit:cover; border-radius:10px;">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyBzdHJva2U9IiM1QTJEMjUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGVsbGlwc2UgY3g9IjEwMiIgY3k9IjE4NyIgcng9IjUyIiByeT0iNSIgZmlsbD0iIzVBMkQyNSIgZmlsbC1vcGFjaXR5PSIuMTIiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MCIgeT0iNjIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGNEE1OEEiLz4KPHJlY3QgeD0iNTUiIHk9IjU3IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExNiIgcng9IjE2IiBmaWxsPSIjRkZGNkVDIi8+CjxwYXRoIGQ9Ik01NCA3MiBMNjAgMjAgTDk4IDU0IFoiIGZpbGw9IiNGQUQzQjkiLz48cGF0aCBkPSJNMTQ2IDcyIEwxNDAgMjAgTDEwMiA1NCBaIiBmaWxsPSIjRkFEM0I5Ii8+CjxwYXRoIGQ9Ik02NSA1NiBMNjcgMzcgTDgyIDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMzUgNTYgTDEzMyAzNyBMMTE4IDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0OCIgeT0iNTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGQUQzQjkiLz4KPGcgZmlsbD0iI0ZGRjZFQyI+PHJlY3QgeD0iMzQiIHk9IjY4IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9Ijg5IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjM0IiB5PSIxMzEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIzNCIgeT0iMTUyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PC9nPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNUEyRDI1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExMCAxMDYgUTExOCA5NyAxMjYgMTA2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkzIDExOCBROTggMTI1IDEwMyAxMTggUTEwOCAxMjUgMTEzIDExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzQiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwOCBMNzcgMTExIE02NCAxMjAgTDc3IDExOCBNMTM1IDExMSBMMTQ4IDEwOCBNMTM1IDExOCBMMTQ4IDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNzYgMzAgbDMgOCA4IDMgLTggMyAtMyA4IC0zIC04IC04IC0zIDggLTN6IiBmaWxsPSIjRjRBNThBIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9zdmc+" alt="Papelería Maki" style="width:52px; height:52px; object-fit:cover; border-radius:10px;">
           </div>
           <h2 style="text-align: center; margin-bottom: 2px;">PAPELERÍA MAKI</h2>
           <p style="text-align: center; font-size: 0.8rem; margin-bottom: 10px;">Ticket de Venta Directa<br>${now.toLocaleDateString()} ${now.toLocaleTimeString()}</p>
@@ -2491,7 +2636,7 @@
       let waLines = [`*PAPELERÍA MAKI* - Ticket de Compra`, `Fecha: ${now.toLocaleDateString()}`, `----------------`];
 
       cart.forEach(item => {
-        const displayName = item.subText ? `${item.name}<br><small style="font-size:0.75rem;">↳ ${item.subText}</small>` : item.name;
+        const displayName = item.subText ? `${esc(item.name)}<br><small style="font-size:0.75rem;">↳ ${esc(item.subText)}</small>` : esc(item.name);
         const displayWaName = item.subText ? `${item.name} (${item.subText})` : item.name;
 
         ticketContent += `
@@ -2534,12 +2679,7 @@
         sendWhatsAppMessage(phoneInput, waLines.join('\n'));
       }
 
-      const printWin = window.open('', '_blank', 'width=350,height=500');
-      printWin.document.write(`<html><head><title>Ticket de Venta</title></head><body>${ticketContent}</body></html>`);
-      printWin.document.close();
-      printWin.focus();
-      printWin.print();
-      printWin.close();
+      openPrintWindow('Ticket de Venta', ticketContent);
     }
 
     function saveExpense() {
@@ -2585,8 +2725,8 @@
 
       tbody.innerHTML = credits.map((c, idx) => `
         <tr>
-          <td><strong>${c.client}</strong><br><small>${c.phone || 'Sin tel'}</small></td>
-          <td>${c.description}</td>
+          <td><strong>${esc(c.client)}</strong><br><small>${esc(c.phone || 'Sin tel')}</small></td>
+          <td>${esc(c.description)}</td>
           <td style="color:var(--pastel-rosa); font-weight:bold;">$${Number(c.balance || 0).toFixed(2)}</td>
           <td style="display:flex; gap:4px; flex-wrap:wrap;">
             <button onclick="payCredit(${idx})" style="background:var(--pastel-verde); color:#0F3822; border:none; padding:4px 8px; border-radius:6px; font-size:0.75rem; font-weight:bold; cursor:pointer;">Abonar</button>
@@ -2740,19 +2880,20 @@
         const remaining = Number(order.remaining || 0);
         const badgeHtml = isDelivered
           ? `<span class="status-badge status-delivered">✅ Entregado</span>`
-          : `<span class="status-badge status-pending">⏳ Pendiente</span>`;
+          : (order.ready ? '<span class="status-badge status-delivered">📦 Listo para recoger</span>' : '<span class="status-badge status-pending">⏳ En proceso</span>');
 
         const deliverBtn = !isDelivered
           ? `<button onclick="deliverOrder(${order.id})" style="background:var(--pastel-verde); color:#0F3822; border:none; padding:5px 9px; border-radius:7px; font-size:0.75rem; font-weight:bold; cursor:pointer;">Cobrar/Entregar</button>`
           : '';
 
-        const waBtn = `<button onclick="notifyOrderReadyWhatsApp(${order.id})" style="background:#25D366; color:#fff; border:none; padding:5px 9px; border-radius:7px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📲 Avisar</button>`;
+        const readyBtn = (!isDelivered && !order.ready) ? `<button onclick="markReady(${order.id})" style="background:var(--pastel-lila); color:#3B1B14; border:none; padding:5px 9px; border-radius:7px; font-size:0.75rem; font-weight:bold; cursor:pointer;">✔ Listo</button>` : '';
+        const waBtn = readyBtn + `<button onclick="notifyOrderReadyWhatsApp(${order.id})" style="background:#25D366; color:#fff; border:none; padding:5px 9px; border-radius:7px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📲 Avisar</button>`;
 
         return `
           <tr>
-            <td><strong>#${order.folio}</strong><br><small>${order.date}</small><br><small>Por: ${order.createdBy || 'N/A'}</small></td>
-            <td><strong>${order.client}</strong><br><small>${order.phone || 'Sin tel'}</small></td>
-            <td style="max-width:220px;">${order.summary}</td>
+            <td><strong>#${order.folio}</strong><br><small>${order.date}</small><br><small>Por: ${esc(order.createdBy || 'N/A')}</small>${order.dueDate ? `<br><small>📅 Entrega: ${esc(order.dueDate)}${(!isDelivered && order.dueDate < todayISO()) ? ' ⚠️ atrasado' : ''}</small>` : ''}</td>
+            <td><strong>${esc(order.client)}</strong><br><small>${esc(order.phone || 'Sin tel')}</small></td>
+            <td style="max-width:220px;">${esc(order.summary)}</td>
             <td>
               Total: <b>$${Number(order.total || 0).toFixed(2)}</b><br>
               Anticipo: $${Number(order.advance || 0).toFixed(2)}<br>
@@ -2852,21 +2993,21 @@
 
       const pendingBalance = total - advance;
       const now = new Date();
-      const jobFolio = Math.floor(1000 + Math.random() * 9000);
+      const jobFolio = (Array.isArray(pendingOrders) ? pendingOrders : []).reduce((m, o) => Math.max(m, Number(o.folio) || 0), 1000) + 1;
       const detailLines = cart.map(item => `• ${item.subText ? `${item.name} (${item.subText})` : item.name}: $${item.price.toFixed(2)}`);
       const summaryText = cart.map(item => item.subText ? `${item.name} (${item.subText})` : item.name).join(', ');
 
       let ticketContent = `
         <div style="font-family: monospace; width: 280px; padding: 10px; color: #000; animation: ticketPrint 0.6s ease-out; transform-origin: top center;">
           <div style="text-align:center; margin-bottom:4px;">
-            <img src="logo-maki.png" alt="Papelería Maki" style="width:52px; height:52px; object-fit:cover; border-radius:10px;">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyBzdHJva2U9IiM1QTJEMjUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGVsbGlwc2UgY3g9IjEwMiIgY3k9IjE4NyIgcng9IjUyIiByeT0iNSIgZmlsbD0iIzVBMkQyNSIgZmlsbC1vcGFjaXR5PSIuMTIiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MCIgeT0iNjIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGNEE1OEEiLz4KPHJlY3QgeD0iNTUiIHk9IjU3IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExNiIgcng9IjE2IiBmaWxsPSIjRkZGNkVDIi8+CjxwYXRoIGQ9Ik01NCA3MiBMNjAgMjAgTDk4IDU0IFoiIGZpbGw9IiNGQUQzQjkiLz48cGF0aCBkPSJNMTQ2IDcyIEwxNDAgMjAgTDEwMiA1NCBaIiBmaWxsPSIjRkFEM0I5Ii8+CjxwYXRoIGQ9Ik02NSA1NiBMNjcgMzcgTDgyIDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0xMzUgNTYgTDEzMyAzNyBMMTE4IDUyIFoiIGZpbGw9IiNGNEE1OEEiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0OCIgeT0iNTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTE2IiByeD0iMTYiIGZpbGw9IiNGQUQzQjkiLz4KPGcgZmlsbD0iI0ZGRjZFQyI+PHJlY3QgeD0iMzQiIHk9IjY4IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9Ijg5IiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzQiIHk9IjExMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjM0IiB5PSIxMzEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIzNCIgeT0iMTUyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PC9nPgo8Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNUEyRDI1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExMCAxMDYgUTExOCA5NyAxMjYgMTA2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTkzIDExOCBROTggMTI1IDEwMyAxMTggUTEwOCAxMjUgMTEzIDExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzQiIGN5PSIxMTkiIHI9IjciIGZpbGw9IiNGNEE1OEEiIGZpbGwtb3BhY2l0eT0iLjc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwOCBMNzcgMTExIE02NCAxMjAgTDc3IDExOCBNMTM1IDExMSBMMTQ4IDEwOCBNMTM1IDExOCBMMTQ4IDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xNzYgMzAgbDMgOCA4IDMgLTggMyAtMyA4IC0zIC04IC04IC0zIDggLTN6IiBmaWxsPSIjRjRBNThBIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9zdmc+" alt="Papelería Maki" style="width:52px; height:52px; object-fit:cover; border-radius:10px;">
           </div>
           <h2 style="text-align: center; margin-bottom: 2px;">PAPELERÍA MAKI</h2>
           <h3 style="text-align: center; margin-bottom: 6px;">COMPROBANTE DE ENCARGO</h3>
           <p style="font-size: 0.8rem; margin-bottom: 8px;">
             <b>Folio:</b> #${jobFolio}<br>
-            <b>Cliente:</b> ${clientName}<br>
-            <b>Tel:</b> ${clientPhone || 'N/A'}<br>
+            <b>Cliente:</b> ${esc(clientName)}<br>
+            <b>Tel:</b> ${esc(clientPhone || 'N/A')}<br>
             <b>Fecha:</b> ${now.toLocaleDateString()} ${now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}
           </p>
           <hr style="border-top: 1px dashed #000;">
@@ -2874,7 +3015,7 @@
       `;
 
       cart.forEach(item => {
-        const displayName = item.subText ? `${item.name}<br><small style="font-size:0.75rem;">↳ ${item.subText}</small>` : item.name;
+        const displayName = item.subText ? `${esc(item.name)}<br><small style="font-size:0.75rem;">↳ ${esc(item.subText)}</small>` : esc(item.name);
         ticketContent += `
           <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin: 3px 0;">
             <span>${displayName}</span>
@@ -2941,12 +3082,7 @@
       document.getElementById('job-client-phone').value = '';
       document.getElementById('job-advance').value = '';
 
-      const printWin = window.open('', '_blank', 'width=350,height=500');
-      printWin.document.write(`<html><head><title>Ticket de Encargo #${jobFolio}</title></head><body>${ticketContent}</body></html>`);
-      printWin.document.close();
-      printWin.focus();
-      printWin.print();
-      printWin.close();
+      openPrintWindow(`Ticket de Encargo #${jobFolio}`, ticketContent);
     }
 
     function openAdminStatsModal() {
@@ -3007,7 +3143,7 @@
           <li class="top-prod-item">
             <div style="display:flex; align-items:center;">
               <span class="top-rank-badge">#${idx + 1}</span>
-              <strong>${p.name}</strong>
+              <strong>${esc(p.name)}</strong>
             </div>
             <span style="background:var(--pastel-verde); color:#0F3822; padding:4px 10px; border-radius:12px; font-weight:bold; font-size:0.85rem;">${p.qty} vendida(s)</span>
           </li>
@@ -3021,13 +3157,14 @@
         closuresContainer.innerHTML = historicalClosures.slice().reverse().map((c, idx) => `
           <div class="closure-accordion">
             <div class="closure-header" onclick="toggleAccordion('closure-item-${idx}')">
-              <span>🗓️ Folio #${c.folio} - ${c.date} (Atendió: ${c.user})</span>
+              <span>🗓️ Folio #${c.folio} - ${c.date} (Atendió: ${esc(c.user)})</span>
               <span style="color:var(--pastel-verde); font-weight:bold;">$${Number(c.netCash).toFixed(2)}</span>
             </div>
             <div class="closure-details" id="closure-item-${idx}">
               <p><b>Fondo Inicial:</b> $${Number(c.initialCash).toFixed(2)}</p>
               <p><b>Ingresos Brutos:</b> $${Number(c.rawIncome).toFixed(2)}</p>
               <p><b>Gastos Retirados:</b> -$${Number(c.totalExpenses).toFixed(2)}</p>
+              <p><b>Arqueo:</b> ${c.arqueo ? `contado $${Number(c.arqueo.counted).toFixed(2)} · esperado $${Number(c.arqueo.expected).toFixed(2)} · dif. $${Number(c.arqueo.diff).toFixed(2)}` : 'sin arqueo'}</p>
               <p><b>Hora Apertura:</b> ${c.openTime} | <b>Cierre:</b> ${c.closeTime}</p>
             </div>
           </div>
@@ -3051,6 +3188,7 @@
       const labels = historicalClosures.map(c => `Folio #${c.folio} (${c.date})`);
       const dataValues = historicalClosures.map(c => Number(c.netCash));
 
+      const tc = document.body.classList.contains('dark-mode') ? '#F3DCCB' : '#5A2D25';
       if (salesChartInstance) {
         salesChartInstance.destroy();
       }
@@ -3062,8 +3200,8 @@
           datasets: [{
             label: 'Ventas Netas ($)',
             data: dataValues.length > 0 ? dataValues : [0],
-            borderColor: '#C084FC',
-            backgroundColor: 'rgba(192, 132, 252, 0.2)',
+            borderColor: '#E8896B',
+            backgroundColor: 'rgba(232, 137, 107, 0.2)',
             borderWidth: 3,
             fill: true,
             tension: 0.35,
@@ -3075,11 +3213,11 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { labels: { color: '#CBD5E1' } }
+            legend: { labels: { color: tc } }
           },
           scales: {
-            x: { ticks: { color: '#CBD5E1', font: { size: 11 } } },
-            y: { ticks: { color: '#CBD5E1' }, beginAtZero: true }
+            x: { ticks: { color: tc, font: { size: 11 } } },
+            y: { ticks: { color: tc }, beginAtZero: true }
           }
         }
       });
@@ -3094,7 +3232,7 @@
       const totalProfit = Number(userSession.totalProfit || 0);
       const expensesList = userSession.expenses || [];
       const totalExpenses = expensesList.reduce((sum, e) => sum + Number(e.amount), 0);
-      const netCash = rawIncome - totalExpenses;
+      const netCash = rawIncome - Number(userSession.nonCash || 0) - totalExpenses;
 
       const lowStockList = products
         .filter(p => p.category !== 'servicios' && p.category !== 'combos' && p.stock <= 5)
@@ -3137,7 +3275,7 @@
           rawIncome: rawIncome,
           totalProfit: totalProfit,
           totalExpenses: totalExpenses,
-          netCash: netCash,
+          netCash: netCash, arqueo: window._arq || null,
           openTime: openTimeVal,
           closeTime: closeTimeVal,
           salesHistory: userSalesHistory,
@@ -3158,7 +3296,7 @@
           closeTime: closeTimeVal,
           initialCash: initialCashVal,
           folio: currentFolioNum,
-          summaryText: `VENTAS:\n${formattedSummaryText}\n\n----------------------------------------\nGASTOS RETIRADOS:\n${formattedExpensesText}\n\n----------------------------------------\nSTOCK BAJO A SURTIR:\n${lowStockSummary}`,
+          summaryText: `${window._arqTxt || ''}VENTAS:\n${formattedSummaryText}\n\n----------------------------------------\nGASTOS RETIRADOS:\n${formattedExpensesText}\n\n----------------------------------------\nSTOCK BAJO A SURTIR:\n${lowStockSummary}`,
           totalIncome: netCash.toFixed(2)
         };
 
@@ -3178,7 +3316,7 @@
           document.getElementById('login-overlay').style.display = 'flex';
         };
 
-        emailjs.send("default_service", "template_iy8j3e2", templateParams)
+        safeEmailSend("default_service", "template_iy8j3e2", templateParams)
           .then((response) => {
              alert('🔒 Caja cerrada exitosamente. ¡El reporte completo ha sido enviado a tu Gmail y guardado en el historial de Administrador!');
              resetSessionAndPromptLogin();
@@ -3188,6 +3326,464 @@
           });
       }
     }
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      document.querySelectorAll('.modal-overlay').forEach(m => {
+        if (m.style.display === 'flex' && m.id !== 'login-overlay' && m.id !== 'cash-overlay') m.style.display = 'none';
+      });
+    });
   </script>
+
+<div id="notes-modal" class="modal-overlay" style="display:none"><div class="modal-card">
+  <div class="inventory-header"><h2>📝 Tablero de avisos</h2><button class="delete-btn" style="padding:4px 10px" onclick="closeModal('notes-modal')">✕ Cerrar</button></div>
+  <div class="note-row"><input id="note-input" maxlength="140" placeholder="Ej: Falta papel bond, llega proveedor el jueves" onkeydown="if(event.key==='Enter')addNote()"><button class="btn-action btn-create" onclick="addNote()">Publicar</button></div>
+  <ul id="notes-list"></ul></div></div>
+<div id="owner-modal" class="modal-overlay" style="display:none"><div class="modal-card wide-modal">
+  <div class="inventory-header"><h2>🧰 Panel del dueño</h2><button class="delete-btn" style="padding:4px 10px" onclick="closeModal('owner-modal')">✕ Cerrar</button></div>
+  <div id="owner-tabs" class="service-tabs"></div><div id="owner-body" style="max-height:60vh;overflow-y:auto"></div></div></div>
+<button id="float-cart" class="float-cart" type="button" onclick="document.getElementById('seller-cart-section').scrollIntoView({behavior:'smooth'})"></button>
+<script>
+(function () {
+  const g = id => document.getElementById(id);
+  const money = n => '$' + Number(n || 0).toFixed(2);
+  let animateNext = true, ownerTab = 'compras', notes = [];
+  try { notes = JSON.parse(localStorage.getItem('maki_notes') || '[]'); } catch (e) {}
+  const toast = m => { const t = g('toast') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'toast' })); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+
+  /* --- Rendimiento: guardado y pintado agrupados --- */
+  function saveNow() { try {
+    localStorage.setItem('maki_products_backup', JSON.stringify(products)); localStorage.setItem('maki_users_backup', JSON.stringify(users));
+    localStorage.setItem('maki_sessions_backup', JSON.stringify(cashSessions)); localStorage.setItem('maki_credits_backup', JSON.stringify(credits));
+    localStorage.setItem('maki_orders_backup', JSON.stringify(pendingOrders)); localStorage.setItem('maki_closures_backup', JSON.stringify(historicalClosures));
+    localStorage.setItem('maki_loyalty_backup', JSON.stringify(loyaltyClients)); } catch (e) {} }
+  let bt; window.saveLocalBackup = () => { clearTimeout(bt); bt = setTimeout(saveNow, 400); };
+  addEventListener('pagehide', saveNow);
+
+  function cardHTML(p, i) {
+    const svc = p.category === 'servicios', out = !svc && p.stock <= 0, low = !svc && p.category !== 'combos' && p.stock > 0 && p.stock <= 5;
+    let sub = '';
+    if (p.category === 'combos' && Array.isArray(p.comboProductIds) && p.comboProductIds.length) {
+      const n = products.filter(s => p.comboProductIds.includes(Number(s.id))).map(s => s.icon + ' ' + s.name);
+      if (n.length) sub = `<div class="combo-sub">Incluye: ${esc(n.join(', '))}</div>`;
+    }
+    const stock = svc ? 'Servicio ilimitado' : out ? 'Agotado' : 'Stock: ' + p.stock + ' pzs';
+    const acts = isAdmin
+      ? `${!svc ? `<button class="edit-btn" onclick="editStock(${p.id})">📦 Stock: ${p.stock}</button>` : ''}<button class="edit-btn" onclick="editPrice(${p.id})">✏️ Cambiar precio</button><button class="delete-btn" onclick="deleteProduct(${p.id})">🗑️ Borrar</button>`
+      : `<button class="add-btn" onclick="addToCart(${p.id})" ${out ? 'disabled' : ''}>+ Agregar</button>${(out || low) ? `<button class="ghost-btn" onclick="reportLow(${p.id})">🔔 Avisar que falta</button>` : ''}`;
+    return `<div class="product-card${p.category === 'combos' ? ' combo-card' : ''}${low ? ' low-stock' : ''}${animateNext ? ' enter' : ''}" style="--d:${Math.min(i, 12) * .03}s"><div class="product-icon">${p.icon}</div><div class="product-title">${esc(p.name)}</div><div class="product-price">${money(p.price)}</div>${sub}${isAdmin && !svc ? `<div class="product-cost-tag">Costo: ${money(p.cost)}</div>` : ''}<div class="product-stock ${out ? 'out' : low ? 'warning' : ''}">${low ? '⚠️ ' : ''}${stock}</div><div class="card-actions">${acts}</div></div>`;
+  }
+  function paint() {
+    const term = g('search-input').value.toLowerCase().trim();
+    const list = products.filter(p => (currentCategory === 'todos' || p.category === currentCategory) && (p.name.toLowerCase().includes(term) || String(p.barcode || '').toLowerCase().includes(term)));
+    g('products-container').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">No encontramos nada con esa búsqueda. Prueba otra palabra o escanea el código de barras.</div>';
+    animateNext = false; updateDashboard();
+  }
+  let rt; window.renderProducts = () => { clearTimeout(rt); rt = setTimeout(() => requestAnimationFrame(paint), 70); };
+  const _fc = window.filterCategory; window.filterCategory = (c, e) => { animateNext = true; _fc(c, e); };
+  const wrap = (n, fn) => { const o = window[n]; window[n] = function (...a) { const r = o.apply(this, a); fn(); return r; }; };
+
+  /* --- Vendedor: resumen de turno, billetes, carrito flotante, atajos --- */
+  const sc = document.createElement('section'); sc.id = 'shift-card'; sc.className = 'shift-card'; sc.style.display = 'none';
+  g('quick-bar-section').before(sc);
+  function renderShift() {
+    if (isAdmin) return;
+    const s = cashSessions[getActiveUser()] || {}, sales = s.salesHistory || [], inc = Number(s.totalIncome || 0);
+    const exp = (s.expenses || []).reduce((a, e) => a + Number(e.amount), 0), fondo = Number(s.initialCash || 0);
+    const last = sales.slice(-3).reverse().map(v => `<li><span>${esc((v.items || []).map(i => i.name).join(', ').slice(0, 40))}</span><b>${money(v.total)}</b></li>`).join('') || '<li class="muted">Aún no hay ventas en este turno. Tu primera venta aparecerá aquí.</li>';
+    sc.innerHTML = `<h2>📊 Mi turno</h2><div class="shift-grid"><div><small>Ventas</small><b>${sales.length}</b></div><div><small>Ticket promedio</small><b>${money(sales.length ? inc / sales.length : 0)}</b></div><div><small>Gastos</small><b>${money(exp)}</b></div><div class="hl"><small>Efectivo esperado en caja</small><b>${money(fondo + inc - exp)}</b></div></div><ul class="shift-last">${last}</ul>`;
+  }
+  g('cash-received').insertAdjacentHTML('afterend', '<div class="bills">' + [20, 50, 100, 200, 500].map(v => `<button type="button" onclick="setCash(${v})">$${v}</button>`).join('') + '<button type="button" onclick="setCash(0)">Exacto</button></div>');
+  window.setCash = v => { g('cash-received').value = v === 0 ? calculateCartTotals().total.toFixed(2) : v; calculateChange(); };
+  function updFloat() {
+    const f = g('float-cart'), show = !isAdmin && cart.length && localStorage.getItem('maki_active_user');
+    f.style.display = show ? 'flex' : 'none';
+    if (show) f.innerHTML = `<span>🛒 ${cart.length} artículo${cart.length === 1 ? '' : 's'}</span><b>${money(calculateCartTotals().total)}</b><span>Cobrar ›</span>`;
+  }
+  addEventListener('keydown', e => {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); g('search-input').focus(); }
+    if (e.ctrlKey && e.key === 'Enter' && !isAdmin && cart.length) checkoutDirectSale();
+  });
+  window.reportLow = id => {
+    const p = products.find(x => Number(x.id) === Number(id)); if (!p) return;
+    const t = `Falta o queda poco: ${p.name} (${p.stock} pzs)`;
+    if (notes.some(n => !n.done && n.text === t)) return toast('Ese aviso ya está publicado');
+    addNote(t); toast('Aviso enviado al dueño');
+  };
+
+  /* --- Avisos (todos) --- */
+  function saveNotes() {
+    try { localStorage.setItem('maki_notes', JSON.stringify(notes)); } catch (e) {}
+    if (firebaseReady && db) db.ref('maki_app/notes').set(notes).catch(() => {});
+    renderNotes();
+  }
+  function renderNotes() {
+    const open = notes.filter(n => !n.done), b = g('notes-btn'), ban = g('notes-banner'), l = g('notes-list');
+    if (b) b.textContent = '📝 Avisos' + (open.length ? ` (${open.length})` : '');
+    if (ban) { const n = open[open.length - 1]; ban.style.display = n ? 'flex' : 'none';
+      ban.innerHTML = n ? `<span>📝</span><div><b>${esc(n.text)}</b><small>${esc(n.by)}${open.length > 1 ? ` · y ${open.length - 1} aviso(s) más` : ''}</small></div><button onclick="openNotes()">Ver</button>` : ''; }
+    if (l) l.innerHTML = notes.length ? notes.slice().reverse().map(n => `<li class="${n.done ? 'done' : ''}"><label><input type="checkbox" ${n.done ? 'checked' : ''} onchange="toggleNote(${n.id})"><span>${esc(n.text)}<small>${esc(n.by)} · ${esc(n.date)}</small></span></label><button onclick="delNote(${n.id})" aria-label="Borrar aviso">✕</button></li>`).join('') : '<li class="muted">No hay avisos. Úsalo para dejar recados entre turnos o avisar qué falta.</li>';
+  }
+  window.addNote = text => {
+    const inp = g('note-input'); text = String(text || (inp && inp.value) || '').trim(); if (!text) return;
+    notes.push({ id: Date.now(), by: getActiveUser().toUpperCase(), text, date: new Date().toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }), done: false });
+    if (inp) inp.value = ''; saveNotes();
+  };
+  window.toggleNote = id => { const n = notes.find(x => x.id === id); if (n) { n.done = !n.done; saveNotes(); } };
+  window.delNote = id => { notes = notes.filter(x => x.id !== id); saveNotes(); };
+  window.openNotes = () => { renderNotes(); openModal('notes-modal'); setTimeout(() => g('note-input').focus(), 60); };
+  if (firebaseReady && db) db.ref('maki_app/notes').on('value', s => { const v = s.val(); if (v) { notes = (Array.isArray(v) ? v : Object.values(v)).filter(Boolean); try { localStorage.setItem('maki_notes', JSON.stringify(notes)); } catch (e) {} renderNotes(); } });
+
+  /* --- Dueño: compras, vendedores, márgenes, respaldo --- */
+  const shopList = () => products.filter(p => p.category !== 'servicios' && p.category !== 'combos' && Number(p.stock) <= 5).map(p => ({ p, q: Math.max(1, 15 - Number(p.stock)) }));
+  const shopText = () => 'Pedido Papelería Maki:\n' + shopList().map(x => `• ${x.p.name}: ${x.q} pzs`).join('\n');
+  window.copyShopping = () => navigator.clipboard.writeText(shopText()).then(() => toast('Lista copiada'), () => alert(shopText()));
+  window.sendShopping = () => sendWhatsAppMessage('', shopText());
+  const tbl = (h, rows) => `<table class="credit-table"><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  const views = window.__views = {
+    compras() {
+      const l = shopList(), tot = l.reduce((a, x) => a + x.q * Number(x.p.cost || 0), 0);
+      if (!l.length) return '<p class="empty">Todo el inventario está surtido. No hay nada que pedir por ahora.</p>';
+      return `<p class="muted">Productos con 5 piezas o menos, sugeridos para completar 15.</p>` + tbl(['Producto', 'Hay', 'Pedir', 'Costo est.'], l.map(x => `<tr><td>${x.p.icon} ${esc(x.p.name)}</td><td>${x.p.stock}</td><td><b>${x.q}</b></td><td>${money(x.q * Number(x.p.cost || 0))}</td></tr>`).join('')) + `<div class="owner-total">Inversión estimada: <b>${money(tot)}</b></div><div class="form-buttons"><button class="btn-action btn-create" onclick="copyShopping()">📋 Copiar lista</button><button class="btn-action btn-whatsapp" onclick="sendShopping()">📲 Enviar por WhatsApp</button></div>`;
+    },
+    vendedores() {
+      const rows = Object.keys(cashSessions).map(u => { const s = cashSessions[u] || {}, inc = Number(s.totalIncome || 0), ex = (s.expenses || []).reduce((a, e) => a + Number(e.amount), 0);
+        return `<tr><td><b>${esc(u)}</b></td><td>${(s.salesHistory || []).length}</td><td>${money(inc)}</td><td>${money(s.totalProfit)}</td><td>${money(ex)}</td><td><b>${money(Number(s.initialCash || 0) + inc - ex)}</b></td></tr>`; }).join('');
+      return rows ? tbl(['Vendedor', 'Ventas', 'Ingresos', 'Ganancia', 'Gastos', 'Caja esperada'], rows) : '<p class="empty">Todavía no hay turnos con ventas registradas.</p>';
+    },
+    margenes() {
+      const l = products.filter(p => Number(p.cost) > 0 && Number(p.price) > 0).map(p => ({ p, m: (p.price - p.cost) / p.price * 100 })).sort((a, b) => a.m - b.m);
+      return '<p class="muted">Del margen más bajo al más alto. En rojo, los que dejan menos del 25%: conviene revisar su precio.</p>' + tbl(['Producto', 'Costo', 'Precio', 'Ganas', 'Margen'], l.map(x => `<tr><td>${x.p.icon} ${esc(x.p.name)}</td><td>${money(x.p.cost)}</td><td>${money(x.p.price)}</td><td>${money(x.p.price - x.p.cost)}</td><td class="${x.m < 25 ? 'low-margin' : ''}">${x.m.toFixed(0)}%</td></tr>`).join(''));
+    },
+    respaldo() {
+      return '<p class="muted" style="text-align:left">Descarga una copia de todo (productos, usuarios, ventas, libreta y encargos). Guárdala en tu correo o en Drive; sirve si cambias de equipo o se borran los datos del navegador.</p><div class="form-buttons"><button class="btn-action btn-create" onclick="exportBackup()">💾 Descargar respaldo</button><label class="btn-action btn-orders" style="cursor:pointer">📂 Restaurar respaldo<input type="file" accept=".json" hidden onchange="importBackup(this)"></label></div>';
+    }
+  };
+  window.openOwner = tab => {
+    if (!isAdmin) return; ownerTab = tab || ownerTab;
+    g('owner-tabs').innerHTML = [['compras', '🛒 Compras'], ['vendedores', '👥 Vendedores'], ['margenes', '💹 Márgenes'], ['analisis', '📈 Análisis'], ['meta', '🎯 Meta'], ['respaldo', '💾 Respaldo']].map(([k, l]) => `<button class="svc-tab-btn${k === ownerTab ? ' active' : ''}" onclick="openOwner('${k}')">${l}</button>`).join('');
+    g('owner-body').innerHTML = views[ownerTab](); openModal('owner-modal');
+  };
+  window.exportBackup = () => {
+    const d = { v: 1, date: new Date().toISOString(), products, users, cashSessions, credits, pendingOrders, historicalClosures, loyaltyClients, notes };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' }));
+    a.download = 'Respaldo_Papeleria_Maki_' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); toast('Respaldo descargado');
+  };
+  window.importBackup = inp => {
+    const f = inp.files[0]; if (!f) return; const r = new FileReader();
+    r.onload = () => { try {
+      const d = JSON.parse(r.result); if (!Array.isArray(d.products)) throw 0;
+      if (!confirm('Esto reemplaza los datos actuales con los del respaldo. ¿Continuar?')) return;
+      products = d.products; users = d.users || users; cashSessions = d.cashSessions || {}; credits = d.credits || []; pendingOrders = d.pendingOrders || [];
+      historicalClosures = d.historicalClosures || []; loyaltyClients = d.loyaltyClients || {}; notes = d.notes || [];
+      syncProductsAndUsers(); syncCredits(); syncPendingOrders(); Object.keys(cashSessions).forEach(syncUserSession);
+      if (firebaseReady && db) db.ref('maki_app/historical_closures').set(historicalClosures).catch(() => {});
+      saveNotes(); renderProducts(); updateDashboard(); toast('Respaldo restaurado');
+    } catch (e) { alert('Ese archivo no es un respaldo válido de Papelería Maki.'); } };
+    r.readAsText(f); inp.value = '';
+  };
+
+  /* --- Botones y permisos por rol --- */
+  const bar = document.querySelector('.admin-actions');
+  bar.insertAdjacentHTML('afterbegin', '<button class="btn-action btn-combo" id="notes-btn" onclick="openNotes()">📝 Avisos</button><button class="btn-action btn-stats" id="owner-btn" onclick="openOwner()" style="display:none">🧰 Panel del dueño</button>');
+  g('dashboard-metrics-container').insertAdjacentHTML('beforebegin', '<div id="notes-banner" class="notes-banner" style="display:none"></div>');
+  function extras() { g('owner-btn').style.display = isAdmin ? '' : 'none'; sc.style.display = isAdmin ? 'none' : ''; animateNext = true; renderNotes(); renderShift(); updFloat(); }
+  wrap('updateCartUI', updFloat); wrap('updateDashboard', renderShift); wrap('applyUserPermissions', extras);
+  renderNotes();
+})();
+</script>
+
+<div id="pay-modal" class="modal-overlay" style="display:none"><div class="modal-card">
+  <div class="inventory-header"><h2>💜 Datos para transferencia</h2><button class="delete-btn" style="padding:4px 10px" onclick="closeModal('pay-modal')">✕ Cerrar</button></div>
+  <div id="pay-modal-card"></div></div></div>
+<div id="ret-modal" class="modal-overlay" style="display:none"><div class="modal-card wide-modal">
+  <div class="inventory-header"><h2>↩️ Devoluciones</h2><button class="delete-btn" style="padding:4px 10px" onclick="closeModal('ret-modal')">✕ Cerrar</button></div>
+  <div id="ret-body" style="max-height:62vh;overflow-y:auto"></div></div></div>
+<div id="list-modal" class="modal-overlay" style="display:none"><div class="modal-card">
+  <div class="inventory-header"><h2>📋 Lista de útiles</h2><button class="delete-btn" style="padding:4px 10px" onclick="closeModal('list-modal')">✕ Cerrar</button></div>
+  <p class="muted" style="text-align:left">Pega la lista del cliente, una cosa por línea. Ej: <i>3 cuadernos profesionales</i> o <i>lápiz x2</i>.</p>
+  <textarea id="list-text" placeholder="2 cuadernos profesionales&#10;lápiz x5&#10;tijeras"></textarea>
+  <div class="form-buttons"><button class="btn-action btn-create" onclick="parseList()">Buscar en el catálogo</button></div>
+  <div id="list-result" style="margin-top:12px"></div></div></div>
+<div id="scan-modal" class="modal-overlay" style="display:none"><div class="modal-card">
+  <div class="inventory-header"><h2>📷 Escanear</h2><button class="delete-btn" style="padding:4px 10px" onclick="closeScan()">✕ Cerrar</button></div>
+  <video id="scan-video" playsinline muted></video><p class="muted">Apunta al código de barras. Cada lectura se agrega al carrito.</p></div></div>
+<div id="pw-modal" class="modal-overlay" style="display:none"><div class="modal-card">
+  <h2>🔑 Cambia tu contraseña</h2><p class="muted" style="text-align:left">Por seguridad, elige una contraseña nueva (mínimo 6 caracteres).</p>
+  <div class="form-group"><input type="password" id="pw-new" placeholder="Contraseña nueva" onkeydown="if(event.key==='Enter')savePass()"></div>
+  <button class="btn-action btn-create" style="width:100%" onclick="savePass()">Guardar contraseña</button></div></div>
+<script>
+(function () {
+  const g = id => document.getElementById(id);
+  const money = n => '$' + Number(n || 0).toFixed(2);
+  const BANK = { banco: 'Nu México', clabe: '638180010128772822', titular: 'HERVIN A HERNANDEZ' };
+  const PT = 0.5, MIN_REDEEM = 20;
+  const clabeFmt = BANK.clabe.replace(/(\d{4})(?=\d)/g, '$1 ').trim();
+  const toast = m => { const t = g('toast') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'toast' })); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+  const wrap = (n, fn) => { const o = window[n]; window[n] = function (...a) { const r = o.apply(this, a); fn(); return r; }; };
+  window.todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const save = () => { syncProductsAndUsers(); };
+
+  /* ===== Seguridad: contraseñas con hash ===== */
+  async function H(u, p) {
+    const s = 'maki:' + u + ':' + p;
+    if (window.crypto && crypto.subtle) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+    return 'x' + btoa(unescape(encodeURIComponent(s)));
+  }
+  const _vl = window.verifyLogin;
+  window.verifyLogin = async function () {
+    const u = g('login-user').value.trim().toLowerCase(), p = g('login-pass').value.trim(), rec = users[u];
+    if (rec && rec.ph) {
+      if (await H(u, p) === rec.ph) { rec.pass = p; try { _vl(); } finally { delete rec.pass; } } else _vl();
+      return;
+    }
+    _vl();
+    if (rec && rec.pass === p && localStorage.getItem('maki_active_user') === u) {
+      const weak = p === '123' || p.length < 6;
+      rec.ph = await H(u, p); delete rec.pass; save();
+      if (weak) openPw();
+    }
+  };
+  window.saveNewUser = async function () {
+    if (!isAdmin) return;
+    const u = g('new-username').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g, ''), p = g('new-userpass').value.trim(), role = g('new-userrole').value;
+    if (!u || p.length < 4) { alert('Escribe un usuario y una contraseña de al menos 4 caracteres.'); return; }
+    users[u] = { ph: await H(u, p), role }; save(); toast('Usuario "' + u + '" creado');
+    g('new-username').value = ''; g('new-userpass').value = ''; renderUsersList(); toggleSection('new-user-form');
+  };
+  window.openPw = () => { g('pw-new').value = ''; openModal('pw-modal'); setTimeout(() => g('pw-new').focus(), 60); };
+  window.savePass = async function () {
+    const p = g('pw-new').value.trim(), u = getActiveUser();
+    if (p.length < 6 || p === '123') { alert('Elige una contraseña de al menos 6 caracteres y distinta de 123.'); return; }
+    users[u] = { ...users[u], ph: await H(u, p) }; delete users[u].pass; save(); closeModal('pw-modal'); toast('Contraseña actualizada');
+  };
+
+  /* ===== Pago: método + tarjeta Nu ===== */
+  function nuCard() {
+    return `<div class="nu-card"><div class="nu-top"><span class="nu-logo">nu</span><span class="nu-bank">Transferencia SPEI<br>${esc(BANK.banco)}</span></div>
+      <div class="nu-mid"><span class="nu-chip"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M16 2.5a14 14 0 0 1 0 19"/></svg></div>
+      <div><div class="nu-label">CLABE interbancaria · toca para copiar</div><button class="nu-clabe" type="button" onclick="copyClabe()">${clabeFmt}</button><div class="nu-name">${esc(BANK.titular)}</div></div></div>`;
+  }
+  const payMsg = amt => `*PAPELERÍA MAKI* - Datos para transferencia\nBanco: ${BANK.banco}\nCLABE: ${BANK.clabe}\nTitular: ${BANK.titular}${amt ? '\nMonto: ' + money(amt) : ''}\n\nEnvíanos tu comprobante, ¡gracias!`;
+  window.copyClabe = () => navigator.clipboard.writeText(BANK.clabe).then(() => toast('CLABE copiada'), () => prompt('Copia la CLABE:', BANK.clabe));
+  window.copyAmount = () => navigator.clipboard.writeText(calculateCartTotals().total.toFixed(2)).then(() => toast('Monto copiado'));
+  window.sendPayData = (withAmt) => sendWhatsAppMessage(g('loyalty-phone').value, payMsg(withAmt ? calculateCartTotals().total : 0));
+  window.openPay = () => { g('pay-modal-card').innerHTML = nuCard() + `<div class="nu-actions"><button class="btn-action btn-create" onclick="copyClabe()">📋 Copiar CLABE</button><button class="btn-action btn-whatsapp" onclick="sendPayData(false)">📲 Enviar por WhatsApp</button></div>`; openModal('pay-modal'); };
+  const cartTotalBox = document.querySelector('.cart-total-box');
+  cartTotalBox.insertAdjacentHTML('afterend', `<div class="pay-box"><label for="pay-method">Método de pago</label><select id="pay-method" onchange="payChange()"><option value="efectivo">💵 Efectivo</option><option value="transferencia">💜 Transferencia (Nu)</option><option value="tarjeta">💳 Tarjeta</option></select></div><div id="nu-inline" style="display:none;margin-bottom:16px"></div>`);
+  window.payChange = () => {
+    const m = g('pay-method').value, box = g('nu-inline'), cb = document.querySelector('.change-box'), bills = document.querySelector('.bills');
+    cb.style.display = bills.style.display = m === 'efectivo' ? '' : 'none';
+    box.style.display = m === 'transferencia' ? 'block' : 'none';
+    if (m === 'transferencia') box.innerHTML = nuCard() + `<div class="nu-actions"><div class="nu-amount">A transferir: ${money(calculateCartTotals().total)}</div><button class="btn-action btn-create" onclick="copyAmount()">Copiar monto</button><button class="btn-action btn-whatsapp" onclick="sendPayData(true)">📲 Enviar datos</button><div class="nu-note">Confirma el comprobante en tu app antes de entregar.</div></div>`;
+  };
+
+  /* ===== Canje de puntos ===== */
+  const _cct = window.calculateCartTotals;
+  window.calculateCartTotals = function () { const t = _cct(); const d = Math.min(window._redeemVal || 0, t.total); return { subtotal: t.subtotal, discount: t.discount + d, total: t.total - d }; };
+  document.querySelectorAll('.discount-box')[0].insertAdjacentHTML('afterend', '<button id="redeem-btn" type="button" class="ghost-btn" style="display:none;width:100%;margin-bottom:12px;padding:9px" onclick="toggleRedeem()"></button>');
+  const phoneDigits = () => (g('loyalty-phone').value || '').replace(/\D/g, '');
+  const balance = () => { const ph = phoneDigits(); return ph.length >= 7 ? (loyaltyClients[ph] || 0) : 0; };
+  function refreshRedeem() {
+    const b = g('redeem-btn'), bal = balance();
+    if (window._redeemPhone && window._redeemPhone !== phoneDigits()) { window._redeemPts = 0; window._redeemVal = 0; window._redeemPhone = ''; }
+    b.style.display = (bal >= MIN_REDEEM && cart.length) ? '' : 'none';
+    b.textContent = window._redeemPts ? `✓ Canje: -${money(window._redeemVal)} (${window._redeemPts} pts) · quitar` : `🪙 Canjear puntos (${bal} pts = ${money(bal * PT)})`;
+  }
+  window.toggleRedeem = () => {
+    if (window._redeemPts) { window._redeemPts = 0; window._redeemVal = 0; window._redeemPhone = ''; }
+    else { const base = _cct().total, bal = balance(), pts = Math.min(bal, Math.ceil(base / PT)); window._redeemPts = pts; window._redeemVal = Math.min(base, pts * PT); window._redeemPhone = phoneDigits(); }
+    updateCartUI();
+  };
+  wrap('checkLoyaltyPoints', refreshRedeem);
+
+  /* ===== Carrito agrupado ===== */
+  function regroup() {
+    const l = g('cart-items-list'); if (!cart.length) return;
+    const gr = {}; cart.forEach((it, i) => { const k = (it.prodId !== null ? 'p' + it.prodId : 'n' + it.name) + '_' + it.price; (gr[k] = gr[k] || { it, idx: [] }).idx.push(i); });
+    l.innerHTML = Object.values(gr).map(x => { const n = x.idx.length, it = x.it;
+      return `<li class="cart-item"><div class="cart-item-details"><span>${esc(it.name)}</span>${it.subText ? `<span class="cart-item-subtext">↳ ${esc(it.subText)}</span>` : ''}<span class="qty"><button onclick="removeFromCart(${x.idx[n - 1]})" aria-label="Quitar una">−</button><b>${n}</b>${it.prodId !== null ? `<button onclick="addToCart(${it.prodId})" aria-label="Agregar otra">+</button>` : ''}</span></div><span>${money(it.price * n)}<button class="x" onclick="cartDel([${x.idx}])" aria-label="Quitar">✕</button></span></li>`; }).join('');
+  }
+  window.cartDel = a => { a.slice().sort((x, y) => y - x).forEach(i => cart.splice(i, 1)); updateCartUI(); };
+  wrap('updateCartUI', () => { if (!cart.length) { window._redeemPts = 0; window._redeemVal = 0; window._redeemPhone = ''; } regroup(); refreshRedeem(); if (g('pay-method').value === 'transferencia') payChange(); });
+
+  /* ===== Registro enriquecido de cada venta ===== */
+  const _pd = window.processDeductions;
+  window.processDeductions = function () {
+    const method = g('pay-method').value, ids = cart.map(i => i.prodId), costs = cart.map(i => Number(i.cost || 0));
+    const ph = phoneDigits(), red = window._redeemPts || 0, redPh = window._redeemPhone, before = loyaltyClients[ph] || 0;
+    const r = _pd.apply(this, arguments);
+    const u = getActiveUser(), s = cashSessions[u], sale = s.salesHistory[s.salesHistory.length - 1];
+    Object.assign(sale, { ts: Date.now(), method, ids, costs, phone: ph.length >= 7 ? ph : '', pts: ph.length >= 7 ? (loyaltyClients[ph] || 0) - before : 0, redeemed: red });
+    if (method !== 'efectivo') s.nonCash = Number(s.nonCash || 0) + r.amount;
+    if (red && redPh === ph) loyaltyClients[ph] = Math.max(0, (loyaltyClients[ph] || 0) - red);
+    window._redeemPts = 0; window._redeemVal = 0; window._redeemPhone = '';
+    if (!localStorage.getItem('maki_track_start')) localStorage.setItem('maki_track_start', Date.now());
+    g('pay-method').value = 'efectivo'; payChange();
+    save(); syncUserSession(u); updateCartUI(); updateDashboard();
+    return r;
+  };
+
+  /* ===== Arqueo ===== */
+  const _ocm = window.openClosureModal;
+  window.openClosureModal = function () {
+    const s = cashSessions[getActiveUser()] || {}, exp = (s.expenses || []).reduce((a, e) => a + Number(e.amount), 0);
+    const expected = Number(s.initialCash || 0) + Number(s.totalIncome || 0) - Number(s.nonCash || 0) - exp;
+    const v = prompt(`ARQUEO DE CAJA\nEfectivo esperado: ${money(expected)}\n\nCuenta el dinero de la caja y escribe cuánto hay realmente:`, expected.toFixed(2));
+    if (v === null) return;
+    const c = parseFloat(v); if (isNaN(c) || c < 0) { alert('Escribe un monto válido.'); return; }
+    const diff = Number((c - expected).toFixed(2));
+    window._arq = { counted: c, expected, diff };
+    window._arqTxt = `ARQUEO: contado ${money(c)}, esperado ${money(expected)}, diferencia ${diff >= 0 ? '+' : ''}${money(diff)}\n\n`;
+    if (diff !== 0) alert(diff > 0 ? `Sobran ${money(diff)} en caja.` : `Faltan ${money(-diff)} en caja.`);
+    _ocm();
+  };
+
+  /* ===== Devoluciones ===== */
+  function restock(id) {
+    const p = products.find(x => Number(x.id) === Number(id)); if (!p || p.category === 'servicios') return;
+    if (Array.isArray(p.comboProductIds) && p.comboProductIds.length) p.comboProductIds.forEach(sid => { const sp = products.find(x => Number(x.id) === Number(sid)); if (sp) sp.stock = Number(sp.stock) + 1; });
+    else p.stock = Number(p.stock) + 1;
+    products.forEach(c => { if (c.category === 'combos' && Array.isArray(c.comboProductIds)) { const comp = products.filter(sp => c.comboProductIds.includes(Number(sp.id))); if (comp.length) c.stock = Math.max(0, Math.min(...comp.map(k => Number(k.stock || 0)))); } });
+  }
+  function refund(u, i, js, reason) {
+    const s = cashSessions[u], sale = s.salesHistory[i], sum = sale.items.reduce((a, x) => a + Number(x.price), 0) || 1, ratio = sale.total / sum;
+    let amt = 0; js.slice().sort((a, b) => b - a).forEach(j => { amt += Number(sale.items[j].price) * ratio; if (sale.ids && sale.ids[j] != null) restock(sale.ids[j]); sale.items.splice(j, 1); if (sale.ids) sale.ids.splice(j, 1); if (sale.costs) sale.costs.splice(j, 1); });
+    amt = Number(amt.toFixed(2)); const oldP = Number(sale.profit || 0);
+    sale.total = Number(Math.max(0, sale.total - amt).toFixed(2));
+    sale.profit = sale.items.length ? Math.max(0, sale.total - (sale.costs || []).reduce((a, c) => a + c, 0)) : 0;
+    s.totalIncome = Number(s.totalIncome || 0) - amt; s.totalProfit = Math.max(0, Number(s.totalProfit || 0) - (oldP - sale.profit));
+    if (sale.method && sale.method !== 'efectivo') s.nonCash = Math.max(0, Number(s.nonCash || 0) - amt);
+    (s.voids = s.voids || []).push({ date: new Date().toLocaleString(), amount: amt, reason, by: getActiveUser() });
+    if (!sale.items.length) { if (sale.phone) loyaltyClients[sale.phone] = Math.max(0, (loyaltyClients[sale.phone] || 0) - (sale.pts || 0) + (sale.redeemed || 0)); s.salesHistory.splice(i, 1); }
+    save(); syncUserSession(u); renderProducts(); updateDashboard(); openReturns();
+    toast(`Devolución registrada: ${money(amt)}${sale.method && sale.method !== 'efectivo' ? ' (regresa por ' + sale.method + ')' : ''}`);
+  }
+  window.returnItems = (u, i, js) => { const r = prompt('Motivo de la devolución:', 'El cliente se arrepintió'); if (r === null) return; refund(u, i, js, r); };
+  window.openReturns = () => {
+    const us = isAdmin ? Object.keys(cashSessions) : [getActiveUser()]; let html = '';
+    us.forEach(u => { const sh = (cashSessions[u] || {}).salesHistory || []; sh.map((sale, i) => ({ sale, i })).reverse().slice(0, 12).forEach(({ sale, i }) => {
+      html += `<div class="ret-sale"><header><span>${esc(sale.date)} · ${esc(u)} · ${esc(sale.method || 'efectivo')}</span><b>${money(sale.total)}</b></header><ul>${sale.items.map((it, j) => `<li><span>${esc(it.name)}</span><span>${money(it.price)} <button class="ghost-btn" onclick="returnItems('${u}',${i},[${j}])">Devolver</button></span></li>`).join('')}</ul>${sale.items.length > 1 ? `<button class="btn-action btn-expense" style="margin-top:6px;padding:6px 10px" onclick="returnItems('${u}',${i},[${sale.items.map((_, j) => j)}])">Cancelar venta completa</button>` : ''}</div>`; }); });
+    g('ret-body').innerHTML = html || '<p class="empty">No hay ventas de este turno para devolver.</p>'; openModal('ret-modal');
+  };
+
+  /* ===== Lista de útiles ===== */
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const STOP = new Set(['de', 'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'para', 'con', 'y']);
+  const stem = w => w.slice(0, 4);
+  function findProd(q) {
+    const qw = norm(q).split(' ').filter(w => w && !STOP.has(w)); if (!qw.length) return null; let best = null, bs = 1e9;
+    products.forEach(p => { if (p.category === 'servicios' || p.category === 'combos') return; const pw = norm(p.name).split(' ');
+      if (qw.every(w => pw.some(x => stem(x) === stem(w)))) { const sc = pw.length; if (sc < bs) { bs = sc; best = p; } } });
+    return best;
+  }
+  let listFound = [];
+  window.openList = () => { g('list-result').innerHTML = ''; openModal('list-modal'); setTimeout(() => g('list-text').focus(), 60); };
+  window.parseList = () => {
+    listFound = []; const miss = [];
+    g('list-text').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+      let q = 1, t = line, m;
+      if ((m = line.match(/^(\d+)\s*[x×]?\s+(.+)$/i))) { q = +m[1]; t = m[2]; } else if ((m = line.match(/^(.+?)\s*[x×]\s*(\d+)$/i))) { q = +m[2]; t = m[1]; }
+      const p = findProd(t); if (p) listFound.push({ p, q }); else miss.push(line);
+    });
+    g('list-result').innerHTML = (listFound.length ? `<table class="credit-table"><tbody>${listFound.map(x => `<tr><td>${x.p.icon} ${esc(x.p.name)}</td><td>× ${x.q}</td><td>${money(x.p.price * x.q)}</td></tr>`).join('')}</tbody></table><button class="btn-action btn-create" style="width:100%;margin-top:10px" onclick="addList()">Agregar todo al carrito</button>` : '<p class="empty">No encontré productos con esa lista.</p>') + (miss.length ? `<p class="muted" style="text-align:left">No encontrados: ${esc(miss.join(', '))}</p>` : '');
+  };
+  window.addList = () => {
+    const short = [];
+    listFound.forEach(({ p, q }) => { const inCart = cart.filter(i => Number(i.prodId) === Number(p.id)).length, avail = Math.max(0, Number(p.stock) - inCart), n = Math.min(q, avail); for (let k = 0; k < n; k++) addToCart(p.id); if (n < q) short.push(`${p.name} (faltan ${q - n})`); });
+    closeModal('list-modal'); toast(short.length ? 'Sin stock suficiente: ' + short.join(', ') : 'Lista agregada al carrito');
+  };
+
+  /* ===== Escáner con cámara ===== */
+  let stream, scanT, lastCode, lastT = 0;
+  window.openScan = async () => {
+    if (!('BarcodeDetector' in window) || !navigator.mediaDevices) { alert('Este navegador no puede escanear con la cámara. Usa Chrome en Android o un lector de código de barras.'); return; }
+    openModal('scan-modal');
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch (e) { closeScan(); alert('No se pudo abrir la cámara. Revisa los permisos del navegador.'); return; }
+    const v = g('scan-video'); v.srcObject = stream; await v.play();
+    const det = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] });
+    const loop = async () => { if (!stream) return;
+      try { const r = await det.detect(v); if (r[0]) { const c = r[0].rawValue, now = Date.now(); if (c !== lastCode || now - lastT > 2000) { lastCode = c; lastT = now; const p = products.find(x => String(x.barcode || '') === c); if (p) { addToCart(p.id); toast('Agregado: ' + p.name); } else toast('Código ' + c + ' no está en el catálogo'); } } } catch (e) {}
+      scanT = setTimeout(loop, 250); };
+    loop();
+  };
+  window.closeScan = () => { clearTimeout(scanT); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; closeModal('scan-modal'); };
+
+  /* ===== Encargos ===== */
+  g('job-advance').closest('.form-group').insertAdjacentHTML('afterend', '<div class="form-group"><label>Fecha de entrega prometida:</label><input type="date" id="job-due"></div>');
+  const _ppj = window.processPendingJob;
+  window.processPendingJob = function (w) { const due = g('job-due').value, n = pendingOrders.length; _ppj(w); if (pendingOrders.length > n) { pendingOrders[pendingOrders.length - 1].dueDate = due; syncPendingOrders(); renderPendingOrders(); } g('job-due').value = ''; };
+  window.markReady = id => { const o = pendingOrders.find(x => Number(x.id) === Number(id)); if (!o) return; o.ready = true; syncPendingOrders(); renderPendingOrders(); if (confirm('Encargo marcado como listo. ¿Avisar al cliente por WhatsApp?')) notifyOrderReadyWhatsApp(id); };
+
+  /* ===== Meta, avisos de atraso, panel de turno ===== */
+  const todayTotal = () => { const t = new Date().toLocaleDateString(); return historicalClosures.filter(c => c.date === t).reduce((a, c) => a + Number(c.rawIncome || 0), 0) + Object.values(cashSessions).reduce((a, s) => a + Number(s.totalIncome || 0), 0); };
+  g('dashboard-metrics-container').insertAdjacentHTML('afterend', '<div id="goal-strip" class="goal-strip" style="display:none"></div>');
+  g('dashboard-metrics-container').insertAdjacentHTML('beforebegin', '<div id="late-banner" class="notes-banner" style="display:none"></div>');
+  function strips() {
+    const gl = Number(localStorage.getItem('maki_goal') || 0), gs = g('goal-strip');
+    if (gl > 0) { const t = todayTotal(); gs.style.display = 'block'; gs.innerHTML = `<div><b>🎯 Meta del día</b><span>${money(t)} de ${money(gl)}${t >= gl ? ' · ¡Meta cumplida! 🎉' : ''}</span></div><div class="goal-bar"><i style="width:${Math.min(100, t / gl * 100)}%"></i></div>`; } else gs.style.display = 'none';
+    const late = (pendingOrders || []).filter(o => o.status !== 'entregado' && o.dueDate && o.dueDate < todayISO()).length, lb = g('late-banner');
+    lb.style.display = late ? 'flex' : 'none'; lb.innerHTML = late ? `<span>⚠️</span><div><b>${late} encargo${late > 1 ? 's' : ''} atrasado${late > 1 ? 's' : ''}</b><small>Revisa la fecha de entrega y avisa al cliente</small></div><button onclick="openModal('pending-orders-modal')">Ver</button>` : '';
+  }
+  window.saveGoal = () => { const v = Number(g('goal-input').value) || 0; localStorage.setItem('maki_goal', v); if (firebaseReady && db) db.ref('maki_app/goal').set(v).catch(() => {}); strips(); toast('Meta guardada'); };
+  if (firebaseReady && db) db.ref('maki_app/goal').on('value', s => { if (s.val() !== null) { localStorage.setItem('maki_goal', s.val()); strips(); } });
+  const sc = g('shift-card');
+  function shift2() {
+    if (isAdmin) return;
+    const s = cashSessions[getActiveUser()] || {}, sales = s.salesHistory || [], inc = +s.totalIncome || 0, nc = +s.nonCash || 0, exp = (s.expenses || []).reduce((a, e) => a + Number(e.amount), 0), fondo = +s.initialCash || 0;
+    const last = sales.slice(-3).reverse().map(v => `<li><span>${esc((v.items || []).map(i => i.name).join(', ').slice(0, 38))}</span><b>${money(v.total)}</b></li>`).join('') || '<li class="muted">Aún no hay ventas en este turno. Tu primera venta aparecerá aquí.</li>';
+    sc.innerHTML = `<h2>📊 Mi turno</h2><div class="shift-grid"><div><small>Ventas</small><b>${sales.length}</b></div><div><small>Ticket promedio</small><b>${money(sales.length ? inc / sales.length : 0)}</b></div><div><small>Transferencia y tarjeta</small><b>${money(nc)}</b></div><div><small>Gastos</small><b>${money(exp)}</b></div><div class="hl"><small>Efectivo esperado en caja</small><b>${money(fondo + inc - nc - exp)}</b></div></div><ul class="shift-last">${last}</ul>`;
+  }
+  function dashInc() { const f = s => (+s.totalIncome || 0) - (+s.nonCash || 0) - (s.expenses || []).reduce((a, e) => a + Number(e.amount), 0); let v = 0; if (isAdmin) Object.values(cashSessions).forEach(s => v += f(s)); else v = f(cashSessions[getActiveUser()] || {}); g('dash-income-total').textContent = money(v); }
+  wrap('updateDashboard', () => { dashInc(); shift2(); strips(); });
+
+  /* ===== Panel del dueño: compras por proveedor, vendedores, análisis, meta ===== */
+  const V = window.__views;
+  const tbl = (h, rows) => `<table class="credit-table"><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  const shop = () => products.filter(p => p.category !== 'servicios' && p.category !== 'combos' && Number(p.stock) <= 5).map(p => ({ p, q: Math.max(1, 15 - Number(p.stock)) }));
+  const SIN = 'Sin proveedor';
+  const shopText = k => { const l = shop().filter(x => (x.p.supplier || SIN) === k); return 'Pedido Papelería Maki' + (k !== SIN ? ' para ' + k : '') + ':\n' + l.map(x => `• ${x.p.name}: ${x.q} pzs`).join('\n'); };
+  window.copyShopping = k => { k = decodeURIComponent(k); navigator.clipboard.writeText(shopText(k)).then(() => toast('Lista copiada'), () => alert(shopText(k))); };
+  window.sendShopping = k => sendWhatsAppMessage('', shopText(decodeURIComponent(k)));
+  window.setSupplier = id => { const p = products.find(x => Number(x.id) === Number(id)); const n = prompt('Proveedor de "' + p.name + '":', p.supplier || ''); if (n === null) return; p.supplier = n.trim(); save(); openOwner('compras'); };
+  V.compras = () => {
+    const l = shop(); if (!l.length) return '<p class="empty">Todo el inventario está surtido. No hay nada que pedir por ahora.</p>';
+    const gr = {}; l.forEach(x => (gr[x.p.supplier || SIN] = gr[x.p.supplier || SIN] || []).push(x));
+    const grand = l.reduce((a, x) => a + x.q * Number(x.p.cost || 0), 0);
+    return '<p class="muted" style="text-align:left">Productos con 5 piezas o menos, sugeridos para completar 15. Asigna un proveedor para separar los pedidos.</p>' + Object.keys(gr).map(k => { const it = gr[k], tot = it.reduce((a, x) => a + x.q * Number(x.p.cost || 0), 0), ek = encodeURIComponent(k);
+      return `<h4>${esc(k)}</h4>` + tbl(['Producto', 'Hay', 'Pedir', 'Costo est.', ''], it.map(x => `<tr><td>${x.p.icon} ${esc(x.p.name)}</td><td>${x.p.stock}</td><td><b>${x.q}</b></td><td>${money(x.q * Number(x.p.cost || 0))}</td><td><button class="ghost-btn" onclick="setSupplier(${x.p.id})">Proveedor</button></td></tr>`).join('')) + `<div class="form-buttons" style="align-items:center"><span style="flex:1">Subtotal: <b>${money(tot)}</b></span><button class="btn-action btn-create" onclick="copyShopping('${ek}')">📋 Copiar</button><button class="btn-action btn-whatsapp" onclick="sendShopping('${ek}')">📲 WhatsApp</button></div>`; }).join('') + `<div class="owner-total">Inversión total estimada: <b>${money(grand)}</b></div>`;
+  };
+  V.vendedores = () => {
+    const rows = Object.keys(cashSessions).map(u => { const s = cashSessions[u] || {}, inc = +s.totalIncome || 0, nc = +s.nonCash || 0, ex = (s.expenses || []).reduce((a, e) => a + Number(e.amount), 0);
+      return `<tr><td><b>${esc(u)}</b></td><td>${(s.salesHistory || []).length}</td><td>${money(inc)}</td><td>${money(nc)}</td><td>${money(ex)}</td><td><b>${money((+s.initialCash || 0) + inc - nc - ex)}</b></td><td>${(s.voids || []).length}</td></tr>`; }).join('');
+    return rows ? tbl(['Vendedor', 'Ventas', 'Ingresos', 'Transf./tarjeta', 'Gastos', 'Efectivo esperado', 'Devoluc.'], rows) : '<p class="empty">Todavía no hay turnos con ventas registradas.</p>';
+  };
+  const allSales = () => { const a = []; historicalClosures.forEach(c => (c.salesHistory || []).forEach(s => a.push(s))); Object.values(cashSessions).forEach(s => (s.salesHistory || []).forEach(v => a.push(v))); return a.filter(s => s.ts); };
+  const bars = (vals, labels) => { const m = Math.max(...vals, 1); return `<div class="bars">${vals.map((v, i) => `<div class="bar" title="${money(v)}"><i style="height:${v / m * 100}%"></i><small>${labels[i]}</small></div>`).join('')}</div>`; };
+  function idle() {
+    const st = Number(localStorage.getItem('maki_track_start') || 0), days = st ? Math.floor((Date.now() - st) / 864e5) : 0;
+    if (days < 30) return `<h4>Productos sin movimiento</h4><p class="muted">Llevo ${days} día(s) registrando ventas. Necesito 30 días para decirte qué productos no se están moviendo.</p>`;
+    const last = {}; allSales().forEach(s => (s.ids || []).forEach(id => { if (id != null) last[id] = Math.max(last[id] || 0, s.ts); }));
+    const cut = Date.now() - 30 * 864e5, l = products.filter(p => p.category !== 'servicios' && p.category !== 'combos' && p.stock > 0 && (last[p.id] || 0) < cut).sort((a, b) => b.stock * b.cost - a.stock * a.cost);
+    return '<h4>Productos sin movimiento (30 días)</h4>' + (l.length ? tbl(['Producto', 'Stock', 'Dinero parado'], l.map(p => `<tr><td>${p.icon} ${esc(p.name)}</td><td>${p.stock}</td><td>${money(p.stock * p.cost)}</td></tr>`).join('')) : '<p class="muted">Todo se está vendiendo. ¡Muy bien!</p>');
+  }
+  V.analisis = () => {
+    const S = allSales(); if (!S.length) return '<p class="empty">Aún no hay ventas con hora registrada. Esta sección se llena sola desde las próximas ventas.</p>' + idle();
+    const Hh = Array(24).fill(0), D = Array(7).fill(0); S.forEach(s => { const d = new Date(s.ts); Hh[d.getHours()] += Number(s.total || 0); D[d.getDay()] += Number(s.total || 0); });
+    const hs = [...Array(15).keys()].map(i => i + 7);
+    return '<h4>Ventas por hora</h4>' + bars(hs.map(h => Hh[h]), hs) + '<h4>Ventas por día de la semana</h4>' + bars(D, ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']) + idle();
+  };
+  V.meta = () => `<p class="muted" style="text-align:left">La meta aparece como barra de progreso en la pantalla principal, para todo el equipo.</p><div class="note-row"><input id="goal-input" type="number" min="0" step="50" placeholder="Ej: 1500" value="${Number(localStorage.getItem('maki_goal') || '') || ''}"><button class="btn-action btn-create" onclick="saveGoal()">Guardar meta</button></div>`;
+
+  /* ===== Botones, roles, PWA ===== */
+  g('search-input').insertAdjacentHTML('afterend', '<button type="button" class="scan-btn only-seller" onclick="openScan()" aria-label="Escanear con la cámara" style="display:none">📷</button>');
+  document.querySelector('.quick-buttons').insertAdjacentHTML('beforeend', '<button class="hotkey-btn only-seller" onclick="openList()">📋 Lista de útiles</button>');
+  document.querySelector('.admin-actions').insertAdjacentHTML('afterbegin', '<button class="btn-action btn-excel" onclick="openPay()">💜 Datos de pago</button><button class="btn-action btn-expense" onclick="openReturns()">↩️ Devoluciones</button><button class="btn-action" onclick="openPw()">🔑 Mi clave</button><button class="btn-action btn-create" id="install-btn" style="display:none">📲 Instalar app</button>');
+  wrap('applyUserPermissions', () => document.querySelectorAll('.only-seller').forEach(e => e.style.display = isAdmin ? 'none' : ''));
+  let ip; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ip = e; g('install-btn').style.display = ''; });
+  g('install-btn').onclick = () => { if (ip) { ip.prompt(); ip = null; g('install-btn').style.display = 'none'; } };
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  payChange(); strips();
+})();
+</script>
 </body>
 </html>
